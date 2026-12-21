@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "id": "kings-cross",
+  "version": 3,
+  "status": "freigegeben",
+  "type": "spiel",
+  "title": "King’s Cross",
+  "summary": "Zwei Teams spielen auf Abwurf oder Korbtreffer. Ein Treffer am gegnerischen Brett holt eine Person aus der eigenen Warteschlange zurück.",
+  "aliases": [
+    "King's Cross",
+    "Kings Cross",
+    "Abwurfspiel mit Korbwurf",
+    "Abwurfspiel",
+    "Korbwurfspiel",
+    "Völkerball mit Korbwurf"
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-19",
+  "sources": [
+    "Spielregeln nach der Beschreibung von Michael Köck vom 10.12.2026.",
+    "Bestehender Hallenplan Kings Cross (Stand 03.12.2026), Plan-ID b6f9259c-9ecb-48e5-baac-d4d898027d58, gesicherter Hallenplanexport im Ordner Wiederherstellung-v234-470sckrk.",
+    "Hallenplan Kings Cross · kleiner Turnsaal (Stand 12.12.2026), Plan-ID ffd1a4db-aa52-49c9-a08c-622768c6522d."
+  ],
+  "rights": "Spielbeschreibung nach Nutzerangaben, redaktionell ausgearbeitet.",
+  "goals": [
+    "Abwurf und Korbwurf situationsgerecht wählen.",
+    "Freie Räume und MitspielerInnen wahrnehmen und Bälle im Team gezielt einsetzen.",
+    "Weiche Bälle gezielt werfen, sicher fangen und Würfen ausweichen."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "sports": [
+      "basketball"
+    ],
+    "areas": [
+      "ballspiele",
+      "zielwurfspiele",
+      "abwurfspiele"
+    ],
+    "fitness": [
+      "schnelligkeit"
+    ],
+    "coordination": [
+      "reaktion",
+      "orientierung",
+      "differenzierung",
+      "umstellung"
+    ],
+    "social": [
+      "kooperation",
+      "kommunikation",
+      "teamfaehigkeit"
+    ],
+    "organization": [
+      "mannschaft"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "hallSize": [
+      "groer-turnsaal",
+      "kleiner-turnsaal"
+    ],
+    "difficulty": [
+      "mittel"
+    ],
+    "intensity": [
+      "hoch"
+    ],
+    "preparation": [
+      "mittel"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "participants": {
+    "min": 12,
+    "max": 20
+  },
+  "minutes": 15,
+  "teams": 2,
+  "guide": {
+    "idea": "Zwei Teams spielen auf Abwurf oder Korbtreffer. Wer alle GegnerInnen abwirft oder in den gegnerischen Korb trifft, gewinnt sofort.",
+    "organization": "Zwei Teams bilden und Hallenhälften zuweisen. Für jedes Team an der Wand in der eigenen Hälfte einen Wartebereich festlegen.",
+    "setup": "Matten und Käseblock als Übergang in der Mitte nach Hallenplan aufbauen. Zwei Turnkästen als Deckung aufstellen und beide Basketballkörbe aktivieren. Im kleinen Turnsaal besteht der Übergang nur aus Matten.",
+    "procedure": "Mit fünf oder sieben Bällen starten.\nAbgeworfene reihen sich an der Wand ihrer Hälfte ein, von der Mittellinie weg in Abschussreihenfolge.\nEin Treffer am gegnerischen Korbbrett holt die erste wartende Person des eigenen Teams zurück.",
+    "rules": "Mit dem Ball frei laufen und im Team passen.\nWurfpflicht bei Ballmehrheit, keine bei Gleichstand.\nÜber den Mattenübergang ins andere Feld wechseln. Im großen Turnsaal gehört der Käseblock zum Übergang.\nEin Abwurf zählt nur ohne vorherigen Kontakt mit Boden, Wand oder Gerät.\nKopftreffer zählen wie andere Körpertreffer.\nWer den Ball fängt, bleibt im Spiel.\nFängt eine Person aus dem Team der getroffenen Person den Ball nach dem Treffer noch aus der Luft, bleibt die getroffene Person im Spiel.\nKästen nur als Deckung nutzen. Aufklettern verboten.",
+    "easier": "Für weniger gleichzeitige Ballaktionen mit fünf Bällen spielen.",
+    "harder": "Für mehr gleichzeitige Ballaktionen mit sieben Bällen spielen.",
+    "safety": "Weiche Bälle verwenden. Geräte auf festen Stand und Lauf-, Lande- und Wartebereiche auf ausreichend Platz prüfen. Übergang ohne Sprint oder Sprung nutzen.",
+    "stop": "Spiel bei Stau am Übergang, verrutschtem Gerät oder unsicherer Wurfdistanz unterbrechen."
+  },
+  "hallSetups": [
+    {
+      "planId": "plan-b6f9259c-9ecb-48e5-baac-d4d898027d58",
+      "preset": "school",
+      "settings": {
+        "Hoops": true
+      },
+      "items": [
+        {
+          "id": "obj-219e3b32-803f-4429-9af9-b733d1e3269b",
+          "kind": "pad",
+          "x": 14.338308072807795,
+          "y": 6.9318213829627435,
+          "z": 0,
+          "end": 0,
+          "height": 0.3,
+          "angle": 0,
+          "color": "#096caf",
+          "label": "",
+          "moveOrder": 9
+        },
+        {
+          "id": "obj-bf1ed0a5-37e1-4a42-b148-5639212b8394",
+          "kind": "cheese",
+          "x": 12.3,
+          "y": 6.9,
+          "z": 0,
+          "end": 0,
+          "height": 0.8,
+          "angle": 90,
+          "color": "#f6cf16",
+          "label": "",
+          "moveOrder": 9
+        },
+        {
+          "id": "obj-0808a151-35fd-4187-9b44-ad68ba485b3f",
+          "kind": "pad",
+          "x": 10.26055193744774,
+          "y": 6.92221038716294,
+          "z": 0,
+          "end": 0,
+          "height": 0.3,
+          "angle": 0,
+          "color": "#096caf",
+          "label": "",
+          "moveOrder": 9
+        },
+        {
+          "id": "obj-7eec9cc3-1712-43b6-a43f-f1e3fda19fa3",
+          "kind": "mat",
+          "x": 8.219013900501675,
+          "y": 6.918928982023413,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 9
+        },
+        {
+          "id": "obj-401e330b-5735-42db-8a19-48376a5e77ec",
+          "kind": "mat",
+          "x": 16.374806647157197,
+          "y": 6.928068231180761,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 9
+        },
+        {
+          "id": "obj-88f3d6a4-0716-4379-a501-b05a160560c0",
+          "kind": "box",
+          "x": 12.3,
+          "y": 2.5,
+          "z": 0,
+          "end": 0,
+          "height": 1.1,
+          "angle": 90,
+          "color": "#bd854c",
+          "label": "",
+          "schoolDevice": true,
+          "length": 1.3,
+          "width": 0.93,
+          "moveOrder": 3
+        },
+        {
+          "id": "obj-0de356b3-ac97-47f3-9385-d64bf3edc653",
+          "kind": "box",
+          "x": 12.301776755852842,
+          "y": 11.475497752926419,
+          "z": 0,
+          "end": 0,
+          "height": 1.1,
+          "angle": 90,
+          "color": "#bd854c",
+          "label": "",
+          "schoolDevice": true,
+          "length": 1.3,
+          "width": 0.93
+        }
+      ]
+    },
+    {
+      "planId": "plan-ffd1a4db-aa52-49c9-a08c-622768c6522d",
+      "preset": "small",
+      "settings": {
+        "Hoops": true
+      },
+      "items": [
+        {
+          "id": "obj-767f85e4-dff7-45f7-ad05-df6ab18e6e32",
+          "kind": "pad",
+          "x": 11.5,
+          "y": 5,
+          "z": 0,
+          "end": 0,
+          "height": 0.3,
+          "angle": 0,
+          "color": "#096caf",
+          "label": "",
+          "moveOrder": 6
+        },
+        {
+          "id": "obj-d3091ff9-ff59-48f8-9f96-6bfd27782676",
+          "kind": "pad",
+          "x": 8.5,
+          "y": 5,
+          "z": 0,
+          "end": 0,
+          "height": 0.3,
+          "angle": 0,
+          "color": "#096caf",
+          "label": "",
+          "moveOrder": 5
+        },
+        {
+          "id": "obj-d33d7231-b111-4c3d-b535-c555405f8134",
+          "kind": "mat",
+          "x": 6.458461963053935,
+          "y": 4.996718594860473,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 5
+        },
+        {
+          "id": "obj-6c717406-97fa-44f2-b835-5d826ad753de",
+          "kind": "mat",
+          "x": 13.536498574349402,
+          "y": 4.996246848218018,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 6
+        },
+        {
+          "id": "obj-81668a8e-66bd-4a61-94d5-2c55f5ac8b2d",
+          "kind": "box",
+          "x": 10,
+          "y": 1.7,
+          "z": 0,
+          "end": 0,
+          "height": 1.1,
+          "angle": 90,
+          "color": "#bd854c",
+          "label": "",
+          "schoolDevice": true,
+          "length": 1.3,
+          "width": 0.93,
+          "moveOrder": 4
+        },
+        {
+          "id": "obj-7f5867ac-0f60-4d3a-9084-cef56c9dca8f",
+          "kind": "box",
+          "x": 10,
+          "y": 8.3,
+          "z": 0,
+          "end": 0,
+          "height": 1.1,
+          "angle": 90,
+          "color": "#bd854c",
+          "label": "",
+          "schoolDevice": true,
+          "length": 1.3,
+          "width": 0.93,
+          "moveOrder": 3
+        }
+      ]
+    }
+  ],
+  "material": [
+    {
+      "name": "Weicher Abwurfball (Mindestmenge; alternativ 7 Stück)",
+      "quantity": 5,
+      "basis": "total"
+    },
+    {
+      "name": "Weichboden",
+      "quantity": 2,
+      "basis": "total",
+      "inventoryId": "pad"
+    },
+    {
+      "name": "Turnmatte",
+      "quantity": 2,
+      "basis": "total",
+      "inventoryId": "mat"
+    },
+    {
+      "name": "Käseblock (nur großer Turnsaal)",
+      "quantity": 1,
+      "basis": "total",
+      "inventoryId": "cheese"
+    },
+    {
+      "name": "Turnkasten",
+      "quantity": 2,
+      "basis": "total",
+      "inventoryId": "box"
+    },
+    {
+      "name": "Basketballkorb mit Brett",
+      "quantity": 2,
+      "basis": "total"
+    }
+  ],
+  "media": [
+    {
+      "id": "kings-cross",
+      "file": "kings-cross-r006.png",
+      "label": "King’s Cross im großen Turnsaal",
+      "role": "hauptvisualisierung"
+    }
+  ]
+}

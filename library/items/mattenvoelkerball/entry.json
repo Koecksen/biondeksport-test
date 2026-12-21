@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "id": "mattenvoelkerball",
+  "version": 4,
+  "status": "freigegeben",
+  "type": "spiel",
+  "title": "Mattenvölkerball",
+  "summary": "Völkerball mit zwei Bällen und je einem aufgestellten Weichboden pro Team. Fällt der eigene Weichboden um, ist die Runde verloren.",
+  "aliases": [
+    "Matten-Völkerball",
+    "Völkerball mit Weichböden"
+  ],
+  "updated": "2026-12-19",
+  "sources": [
+    "Spielbeschreibung nach Michael Köck. Feldaufteilung und Grundregeln aus dem Bibliothekseintrag Völkerball."
+  ],
+  "related": [
+    "voelkerball"
+  ],
+  "goals": [
+    "Gezielt werfen, fangen und ausweichen.",
+    "Das Spielgeschehen auf beiden Seiten des gegnerischen Felds wahrnehmen und sich im Team abstimmen."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "ballspiele",
+      "abwurfspiele"
+    ],
+    "coordination": [
+      "reaktion",
+      "orientierung",
+      "differenzierung"
+    ],
+    "social": [
+      "kooperation",
+      "kommunikation",
+      "teamfaehigkeit"
+    ],
+    "organization": [
+      "mannschaft"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "hallSize": [
+      "groer-turnsaal",
+      "kleiner-turnsaal"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "teams": 2,
+  "guide": {
+    "idea": "Zwei Teams spielen Völkerball und halten ihren eigenen Weichboden aufrecht.",
+    "organization": "Zwei Teams bilden. Pro Team startet eine Person als Freigeist, alle anderen starten in der eigenen Feldhälfte. Je eine Person hält den eigenen Weichboden links und rechts.",
+    "setup": "Die Hallenhälften und Freigeistfelder wie bei Völkerball einteilen. Pro Team einen Weichboden auf seiner langen Kante auf die schwarze Basketball-Freiwurflinie der eigenen Hälfte stellen.",
+    "procedure": "Mit zwei Bällen und den Teams in ihren Startbereichen beginnen.\nWer gültig abgeworfen wird, wechselt ins eigene Freigeistfeld.\nSobald nur noch eine Person des Teams im Hauptfeld steht, kommt der ursprüngliche Freigeist dazu.",
+    "rules": "Ein Abwurf zählt nur ohne vorherigen Kontakt mit Boden, Wand oder Gerät.\nKopftreffer zählen wie andere Körpertreffer.\nWer den Ball fängt, bleibt im Spiel.\nFängt eine Person aus dem Team der getroffenen Person den Ball nach dem Treffer noch aus der Luft, bleibt die getroffene Person im Spiel.\nFür den Freigeist gelten nach dem Einwechseln dieselben Regeln wie für alle anderen.\nDer Weichboden muss von beiden Seiten gehalten werden.",
+    "scoring": "Fällt ein Weichboden um, verliert das zugehörige Team die Runde sofort. Hat ein Team keine Person mehr im Hauptfeld, gewinnt wie bei Völkerball das andere Team.",
+    "variations": "Ohne Freiwerfen: Abgeworfene bleiben im Freigeistfeld.\nMit Freiwerfen: Wer aus dem Freigeistfeld eine gegnerische Person gültig abwirft, darf ins eigene Hauptfeld zurück.",
+    "safety": "Weiche Abwurfbälle verwenden und außerhalb des Volleyballfeldes freie Bewegungsflächen sicherstellen. Den Aufbau mit aufgestellten Matten vor dem Einsatz vor Ort prüfen."
+  },
+  "material": [
+    {
+      "name": "Weicher Abwurfball",
+      "quantity": 2,
+      "basis": "total"
+    },
+    {
+      "name": "Weichboden",
+      "quantity": 2,
+      "basis": "total",
+      "inventoryId": "pad"
+    }
+  ],
+  "media": [
+    {
+      "id": "mattenvoelkerball-hauptbild",
+      "file": "mattenvoelkerball-r005.png",
+      "label": "Mattenvölkerball – Spielszene im großen Turnsaal",
+      "role": "hauptvisualisierung",
+      "hallSize": "groer-turnsaal"
+    }
+  ]
+}

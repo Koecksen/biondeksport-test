@@ -1,0 +1,302 @@
+#peopleView,#profileView,#pupilAnnual {color:var(--bs-ink);min-width:0}
+#peopleView h1,#profileName,#pupilAnnual h1 {font-size:clamp(23px,3vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:4px 0;overflow-wrap:anywhere}
+#peopleView .directoryFilters {margin:12px 0}
+.pupilFilters {margin:8px 0}
+.pupilFilters summary {cursor:pointer;color:var(--bs-accent)}
+#directoryCount,.pupilProfileActions p,.pupilDashboard small,.personChoice span,.pupilReadout {color:var(--bs-muted)}
+#personPicker {gap:16px}
+.pupilClass,.pupilTestCard,.pupilMetrics>div,.pupilHighlight,#profileDataPanel,#profileExemptPanel,#profileResultsPanel,#profileStatsPanel {background:white;border:1px solid var(--bs-chrome-border);border-radius:12px}
+.pupilClass {overflow:hidden}
+.pupilClass h2 {display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600;margin:0;padding:8px 14px;background:color-mix(in srgb,var(--pastel) 24%,white);border-left:4px solid var(--pastel)}
+.pupilClass h2 small {font-weight:500}
+.pupilClass .personChoice {border:0;border-top:1px solid var(--bs-chrome-border);width:100%;border-radius:0;padding:9px 16px;min-height:44px;background:white}
+.pupilClass .personChoice:hover,.pupilTestCard:is(button):hover {background:var(--bs-chrome-hover)}
+.personChoice strong {font-size:17px;font-weight:500}
+.pupilProfileActions,.pupilToolbar {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pupilProfileActions p {margin:0;font-size:14px}.pupilToolbar {margin:0 0 12px}
+#pupilMenuButton {background:transparent;border:0;min-width:44px}
+#profileView .profileNav {display:flex;flex-wrap:nowrap;overflow-x:auto;border-bottom:1px solid var(--bs-chrome-border);gap:4px}
+#profileView .profileNav button {background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;min-height:44px;padding:8px;color:var(--bs-ink)}
+#profileView .profileNav button[aria-pressed=true] {border-bottom-color:var(--bs-accent);color:var(--bs-accent)}
+#profileDataPanel,#profileExemptPanel,#profileResultsPanel,#profileStatsPanel {padding:clamp(12px,2vw,24px)}
+#personResults {list-style:none;padding:0}
+.pupilResult {display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--bs-chrome-border);padding:8px 0}
+.pupilResult span:first-child {margin-right:auto}.pupilPB {color:var(--bs-accent)}
+.pupilDashboard h3 {font-size:17px;font-weight:600;margin:18px 0 8px}
+.pupilMetrics,.pupilTestGrid {display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+.pupilMetrics {grid-template-columns:repeat(4,minmax(0,1fr))}
+.pupilMetrics>div {display:grid;align-content:start;gap:3px;padding:12px}
+.pupilMetrics strong,.pupilTestCard strong {font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}
+.pupilDashboard small {font-size:13px;font-weight:400}
+.pupilTestCard {display:grid;grid-template-columns:minmax(0,1fr) minmax(55px,32%);gap:5px 8px;align-content:start;align-items:center;padding:12px 14px;text-align:left;color:var(--bs-ink);font-weight:400}
+.pupilTestCard>* {grid-column:1/-1}.pupilTestCard strong {grid-column:1}.pupilTestCard .pupilSpark {grid-column:2;width:100%;height:34px}
+.pupilSpark {color:var(--bs-accent);fill:currentColor}.pupilSpark polyline {fill:none;stroke:currentColor;stroke-width:2}
+.pupilTestName {font-size:16px;font-weight:550;overflow-wrap:anywhere}
+.pupilTrend {font-size:15px;color:var(--bs-muted)}.pupilTrend[data-direction=up] {color:var(--bs-accent)}.pupilTrend[data-direction=up]::before {content:none}.pupilTrend[data-direction=down] {color:var(--bs-status-ochre)}.pupilTrend[data-direction=down]::before {content:none}
+.pupilHighlight {margin:12px 0;padding:12px 14px;border-left:3px solid var(--bs-accent)}
+.pupilHighlight h3,.pupilHighlight p {margin:0}.pupilHighlight p {margin-top:4px}
+.pupilTestCard .fitBadge {justify-self:start}
+#pupilAnnual {box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;background:var(--bs-chrome);padding:clamp(16px,4vw,48px);overflow:auto}
+#pupilAnnualContent,#pupilAnnual>.pupilToolbar {max-width:1100px;margin-inline:auto}
+#pupilAnnual::backdrop {background:white}
+#profileView :focus-visible,#peopleView :focus-visible,#pupilAnnual :focus-visible {outline:2px solid var(--bs-accent);outline-offset:-2px}
+@media(max-width:700px){
+ .pupilMetrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #peopleView .directoryFilters {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #peopleView input,#peopleView select {max-width:100%;min-width:0}
+ .personChoice strong {font-size:16px}
+ .pupilToolbar select,#profileView select {max-width:100%}
+}
+@media print{
+ @page pupilReport {size:A4 portrait;margin:0}
+ body:has(#pupilAnnual[open])>*:not(#pupilAnnual) {display:none!important}
+ body:has(#pupilAnnual[open]) {display:block!important;overflow:visible!important;margin:0!important;padding:0!important;height:auto!important}
+ #pupilAnnual[open] {page:pupilReport;display:block!important;position:static!important;height:auto;width:100%;overflow:visible;padding:0;background:white;max-height:none}
+ #pupilAnnual::backdrop,#pupilAnnual>.pupilToolbar {display:none!important}
+ #pupilAnnual .pupilTestGrid {grid-template-columns:repeat(2,1fr)}
+ #pupilAnnual .pupilMetrics {grid-template-columns:repeat(4,1fr)}
+ #pupilAnnual .pupilTestCard,#pupilAnnual .pupilHighlight {break-inside:avoid}
+}
+.pupilDashboard small {letter-spacing:normal;text-transform:none}
+body:has(#pupilAnnual[open])>main,body:has(#pupilAnnual[open])>#appChrome,body:has(#pupilAnnual[open])>nav {visibility:hidden}
+#personMemberships {padding:0;list-style:none}#personMemberships button {text-align:left}
+#pupilMenuButton svg {width:20px;height:20px}
+
+.pupilGroupDot {display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;background:var(--pastel)}
+
+.pupilTop,#directoryCount,.pupilMetrics small:first-child,.pupilTestCard small,.pupilTrend {display:flex;align-items:center;gap:6px}
+.pupilTop button,#directoryCount button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:transparent;color:var(--bs-accent);border:0;padding:4px}
+.pupilTop button:first-child {margin-right:auto;gap:3px}
+.pupilTop button:disabled {opacity:.35}
+.pupilTop button:hover,#directoryCount button:hover {background:var(--bs-chrome-hover)}
+#directoryCount {flex-wrap:wrap;margin:8px 0}
+#directoryCount button {background:#e8f1eb;padding:4px 10px;min-height:36px;font-size:14px;font-weight:500}
+#directoryCount svg,.pupilDashboard .appIcon {width:16px;height:16px;flex-shrink:0}
+#profileView .profileNav {margin:6px 0 12px;scrollbar-width:thin}
+#profileView .profileNav button {flex:none;font-size:15px;font-weight:550}
+#profileOverviewPanel>.pupilToolbar {justify-content:start;margin-bottom:10px}
+#pupilPresent {margin-left:auto;color:var(--bs-accent)}
+#profileView :is(input,select,button),#peopleView :is(input,select),#pupilAnnual :is(select,button) {font-family:inherit;min-width:0;max-width:100%;accent-color:var(--bs-accent)}
+#profileView :is(label,legend,small),#peopleView label,#pupilAnnual small {letter-spacing:normal;text-transform:none}
+#profileView :is(h2,h3),#pupilAnnual h2 {font-weight:600;overflow-wrap:anywhere}
+#profileView .pupilTop button {min-width:44px}
+#profileView .pupilToolbar select,#pupilAnnual .pupilToolbar select {width:auto}
+.pupilMetrics>div {grid-template-rows:auto 1fr auto;align-items:center}
+.pupilMetrics small:first-child {font-size:14px;font-weight:500;color:var(--bs-ink)}
+.pupilMetrics svg,.annualBrand,.pupilHighlights span {color:var(--bs-accent)}
+.pupilTestGrid:has(>:only-child) {grid-template-columns:minmax(0,460px)}
+.pupilTestCard {min-width:0;overflow-wrap:anywhere}
+.pupilTestCard .pupilSpark {height:42px}
+.pupilTestCard .pupilTrend {font-weight:550;min-height:23px}
+.pupilTestCard small {flex-wrap:wrap;gap:3px}
+.pupilTestCard .fitBadge {margin:0;font-size:13px;font-weight:500}
+.pupilHighlights,.pupilYears article,.pupilNorm .fitBadge:is(div) {display:grid;gap:6px}
+.pupilHighlights {grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.pupilHighlights article,.pupilBreakdown,.pupilYears,.pupilNorm {padding:12px 14px;background:white;border-radius:12px;border:1px solid var(--bs-chrome-border);overflow-wrap:anywhere}
+.pupilHighlights article {display:grid;align-content:start;gap:4px}
+.pupilHighlights b {font-weight:550}
+.pupilBreakdown,.pupilYears,.pupilNorm {margin:12px 0}
+.pupilBreakdown p,.pupilNorm p {margin:5px 0}
+.pupilYears article {border-top:1px solid var(--bs-chrome-border);padding:10px 0;grid-template-columns:1fr 2fr 2fr}
+.pupilYears small {grid-column:2/-1;font-size:14px}
+#profileView summary,#pupilAnnual summary {cursor:pointer;line-height:1.4;padding:10px 0;font-weight:500;color:var(--bs-accent)}
+.pupilNorm .fitBadge:is(div) {width:auto;margin:2px 0;padding:8px;grid-template-columns:1fr auto}
+#statisticsChart .trendSummary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+#statisticsChart .trendSummary strong {font-weight:550;font-size:17px}
+#statisticsChart svg text {font:14px "Avenir Next",sans-serif;font-variant-numeric:tabular-nums}
+#statisticsChart svg [tabindex] {cursor:pointer}
+#statisticsYears {min-width:0;align-items:center}
+#statisticsControls label,#personForm label,#exemptionForm label {max-width:100%;min-width:0}
+#personForm,#profileFit .fitPerson {display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+#profileDataPanel .swimChoice:has(:checked) {box-shadow:inset 0 0 0 1px currentColor}
+#profileView .pupilResult {font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#profileView .pupilResult button {font-size:14px;color:var(--bs-accent)}
+#pupilAnnual .pupilToolbar {justify-content:flex-start}
+#pupilAnnual details label {display:flex;gap:8px;align-items:center}
+#pupilAnnual input[type=checkbox] {width:18px;height:18px;accent-color:var(--bs-accent)}
+#pupilAnnualContent canvas {display:block;width:min(100%,794px);margin:14px auto;height:auto;background:white}
+#pupilAnnualContent h1 {margin:10px 0}
+#pupilAnnualContent h2 {font-size:20px;margin:12px 0}
+@media(min-width:701px) and (max-width:940px){
+ .pupilMetrics>div {padding:9px}
+ .pupilMetrics small:first-child {font-size:13px}
+}
+@media(max-width:700px){
+ #profileOverviewPanel>.pupilToolbar {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #profileOverviewPanel>.pupilToolbar>* {width:100%;margin:0;font-size:14px;min-height:42px;padding:6px}
+ .pupilMetrics {gap:6px}
+ .pupilMetrics>div {padding:8px;gap:0}
+ .pupilMetrics small,.pupilMetrics small:first-child {font-size:12px;line-height:1.3}
+ .pupilMetrics strong {font-size:22px}
+ .pupilTestCard {padding:10px 12px}
+ .pupilTestCard .pupilSpark {height:34px}
+ .pupilTestCard .pupilTrend {font-size:14px}
+ #profileView .profileNav {margin:3px 0 7px}
+ .pupilYears article {grid-template-columns:1fr}
+ .pupilYears small {grid-column:1}
+ #profileView .pupilResult span:first-child {flex-basis:100%}
+ #profileView .pupilToolbar label {min-width:0;max-width:100%}
+ #statisticsControls {gap:6px}
+ #statisticsYears {gap:6px}
+ #profileView .pupilToolbar select {max-width:100%}
+ #pupilAnnual {padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}
+ .pupilClass .personChoice {gap:4px 8px;padding:9px 12px}
+}
+@media(max-width:355px){.pupilMetrics small .appIcon {display:none}}
+@media print{
+ #pupilAnnualContent canvas {width:209.8mm;margin:0;break-inside:avoid;break-after:page}
+ #pupilAnnualContent canvas:last-child {break-after:auto}
+}
+
+/* Personal performance views */
+:is(#profileView,#peopleView,#pupilAnnual) {
+  font-family:"Avenir Next",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+:is(#profileView,#peopleView,#pupilAnnual) :is(input,select,button,summary,[tabindex]) {
+  scroll-margin-block:16px calc(18px + var(--bs-mobile-nav));
+}
+#peopleView label:has(#personSearch) {position:relative}
+#peopleView #personSearch {padding-left:38px;border-color:var(--bs-chrome-hover-border);background:white}
+.searchGlass {position:absolute;bottom:16px;left:13px;width:13px;height:13px;border:2px solid var(--bs-accent);border-radius:50%;pointer-events:none}
+.searchGlass:after {content:"";position:absolute;top:10px;left:9px;width:7px;height:2px;background:var(--bs-accent);transform:rotate(45deg)}
+#directoryReset {background:transparent;border:none;color:var(--bs-accent);padding:4px 8px;font-size:14px}
+#peopleView>div:has(>#directoryReset) {float:right}
+#personPicker {clear:both}
+.pupilClass h2 {flex-wrap:wrap;gap:4px 14px;justify-content:start}
+.pupilClass h2 small:nth-child(3) {margin-left:auto}
+.pupilClass .personChoice {justify-content:start;position:relative;padding-right:36px}
+.personChoice>span:last-of-type {margin-left:auto}
+.personChoice>.appIcon {position:absolute;right:10px;width:18px;color:var(--bs-muted)}
+#pupilPosition {color:var(--bs-muted);font-size:13px}
+#pupilPresent {background:var(--bs-accent);color:white;border-color:var(--bs-accent)}
+#reportDirect {color:var(--bs-accent);background:white}
+.pupilDashboard {container-type:inline-size}
+.pupilDashboard .pupilTestGrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr))}
+.pupilDashboard .pupilTestGrid:has(>:only-child) {grid-template-columns:minmax(0,510px)}
+@container (min-width:558px) and (max-width:1125px) {
+  .pupilDashboard .pupilTestGrid:has(>:nth-child(4):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:640px) {
+  .pupilMetrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.pupilMetrics>div,.pupilHighlights article {min-width:0}
+.pupilMetrics>div:nth-child(4) strong,.pupilTestCard .pupilTrend[data-direction=up] {color:var(--bs-accent)}
+.pupilTestCard .pupilTrend[data-direction=down] {color:var(--bs-decline)}
+.pupilTestCard {grid-template-columns:minmax(0,1fr) minmax(74px,40%);border-radius:14px}
+.pupilTestCard:active {background:var(--bs-chrome-active)}
+.pupilTestCard:focus-visible {border-color:var(--bs-accent)}
+.pupilTestCard .pupilSpark {height:58px}
+.pupilTestCard strong {font-size:clamp(23px,3cqw,31px);letter-spacing:normal}
+.pupilTestCard:is(button) .pupilTestName:after {content:"›";float:right;color:var(--bs-muted);font-size:21px;line-height:1}
+.pupilDashboard .pupilPB,.pupilPB {color:var(--bs-status-ochre)}
+.pupilHighlights small {display:flex;align-items:center;gap:5px}
+.pupilHighlights article>span {font-size:18px;font-weight:550}
+.pupilHighlights .fitBadge {color:var(--rating);margin:0;font-size:13px}
+.progressPanel[open] {padding-bottom:16px}
+.progressPanel select {width:auto;max-width:100%;margin-bottom:6px}
+.changeLine {display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin:10px 0}
+.changeLine strong {font-weight:550;color:var(--bs-accent)}
+.changeLine:has([data-negative=true]) strong {color:var(--bs-decline)}
+.changeTrack,.yearTrack {background:var(--bs-chrome);height:10px;position:relative;border-radius:4px;width:100%}
+.changeTrack:before {content:"";position:absolute;left:50%;top:-3px;height:16px;width:1px;background:var(--bs-muted)}
+.changeTrack i,.yearTrack i {display:block;height:100%;background:var(--bs-progress);border-radius:3px}
+.changeTrack i {position:absolute;left:50%}
+.changeTrack i[data-negative=true] {left:auto;right:50%;background:var(--bs-decline)}
+.changeAxis {display:flex;justify-content:space-between;color:var(--bs-muted);font-size:13px}
+.monthLine {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--bs-chrome-border)}
+.monthLine progress {display:block;max-width:100%;height:10px;accent-color:var(--bs-progress)}
+#statisticsYears details {max-width:100%}
+#statisticsYears details[open] label {min-height:40px}
+#statisticsChart svg {margin:auto;max-width:950px;touch-action:pan-y pinch-zoom}
+#statisticsChart svg .pointLabel,#statisticsChart svg .yearLabel {font-size:12px}
+#statisticsChart .trendSummary {grid-template-columns:repeat(auto-fit,minmax(min(100%,143px),1fr))}
+#statisticsChart .trendSummary>div {padding:10px;background:var(--bs-chrome);border-radius:9px;min-width:0}
+#statisticsChart .trendSummary strong {display:block}
+#statisticsChart .pupilReadout {padding:10px;background:var(--bs-chrome-hover);color:var(--bs-ink);border-radius:8px;min-height:56px}
+.pupilLarge {width:min(96vw,1280px);max-width:96vw;max-height:92dvh;border:0;border-radius:16px;padding:clamp(12px,3vw,36px);overflow:auto}
+.pupilLarge::backdrop {background:#13291f70}
+#statisticsChart .pupilLarge svg,.pupilLarge .pupilSpark {width:100%;max-width:none;max-height:60dvh}
+.pupilYears .yearTrack {grid-column:1/-1}
+.currentYear {background:var(--bs-chrome-hover)}
+.normSegments {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,98px),1fr));gap:5px;margin:12px 0}
+.normSegments .fitBadge {width:auto;margin:0;padding:8px;font-size:14px;font-weight:500;display:grid;place-items:center}
+.normSegments .fitBadge:not(.chosen) {background:color-mix(in srgb,var(--fit-bg) 40%,white)}
+.pupilNorm .chosen {outline:2px solid var(--rating);outline-offset:-2px;font-weight:600}
+#profileDataPanel,#profileExemptPanel {max-width:940px}
+#personMemberships li {display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--bs-chrome-border);padding:4px;flex-wrap:wrap}
+#personMemberships li button {border:none;background:transparent;font-size:15px;font-weight:500}
+#personMemberships li button+button {color:var(--bs-accent)}
+#exemptionList [data-status=past] {color:var(--bs-muted)}
+#exemptionList [data-status=current] {background:var(--bs-chrome-active)}
+#exemptionList [data-status] {gap:6px;padding:7px;flex-wrap:wrap}
+#exemptionList button {font-size:14px}
+#profileResultsPanel {container-type:inline-size}
+#profileView .pupilResult {display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr 1fr 1fr auto;font-size:15px;gap:8px}
+#profileView .pupilResult>* {min-width:0;margin:0}
+#profileView .pupilResult .fitBadge {font-weight:500;font-size:13px}
+#profileView .pupilResult small,.resultHead {font-weight:400;color:var(--bs-muted)}
+#profileView .pupilResult .pupilPB {color:var(--bs-status-ochre)}
+#profileView .resultHead span:last-child {width:98px}
+.resultGroup {padding:12px 4px;color:var(--bs-accent);font-weight:600;background:var(--bs-chrome)}
+@container (max-width:720px){
+  #profileView .pupilResult {grid-template-columns:minmax(0,1fr) auto;gap:4px}
+  #profileView .pupilResult strong {grid-area:1/2;text-align:right}
+  #profileView .pupilResult button {grid-area:2/2/4/3;min-height:44px}
+  #profileView .pupilResult :empty,#profileView .resultHead {display:none}
+}
+#pupilAnnualContent:has(.pupilDashboard) {margin-block:18px}
+#pupilAnnualContent .pupilDashboard>h2:first-child {color:var(--bs-accent);font-size:clamp(19px,3vw,30px)}
+#pupilAnnualContent .pupilTestCard {padding:18px}
+#pupilAnnualContent .pupilSpark {height:75px}
+#pupilAnnualContent .pupilMetrics {margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#pupilAnnual details label {min-height:40px}
+@media(max-width:700px){
+  #profileOverviewPanel>.pupilToolbar {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #profileOverviewPanel>.pupilToolbar select {grid-column:span 2;font-size:13px;padding:4px}
+  #profileOverviewPanel>.pupilToolbar button {grid-column:span 3}
+  .pupilTestCard .pupilSpark {height:44px}
+  .pupilDashboard .pupilBreakdown {margin:7px 0;padding:3px 10px}
+  #statisticsControls label,#statisticsYears {flex-wrap:wrap}
+  #statisticsYears legend {position:absolute;clip-path:inset(100%)}
+  #statisticsYears button {padding:5px 8px;font-size:14px}
+  #statisticsChart .trendSummary {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  #statisticsChart .trendSummary>div {padding:6px}
+  #statisticsChart .trendSummary strong {font-size:15px}
+  #statisticsChart svg text {font-size:13px}
+  #profileView .pupilToolbar select,#statisticsControls select {width:100%;max-width:100%;min-width:0}
+  #profileView .pupilToolbar label[hidden] {display:none}
+  #pupilAnnualContent .pupilTestCard {padding:12px}
+}
+#pupilAnnual>[role=alert]:empty {display:none}
+#pupilAnnual>[role=alert] {color:var(--bs-error)}
+#pupilAnnual .pupilLarge {color:var(--bs-ink)}
+#pupilAnnual .pupilLarge>.pupilSpark {display:block}
+#profileView .pupilToolbar details>select {display:block}
+#profileView .pupilToolbar details {max-width:100%}
+@media print {#pupilAnnual>[role=alert] {display:none!important}}
+
+.pupilScope {margin:3px 0 6px;color:var(--bs-muted);font-size:13px}
+.pupilReportActions {display:flex;gap:5px;margin-left:auto}
+#statisticsChart .chartTools {justify-content:flex-start;gap:6px;margin:10px 0 6px}
+.chartTools select,.chartTools button,.chartNormToggle {
+  font-size:14px;min-height:42px;padding:6px 10px;width:auto
+}
+.chartNormToggle {display:flex;align-items:center;gap:6px;border:1px solid var(--bs-chrome-border);border-radius:8px}
+.chartNormToggle input {width:auto}
+#statisticsChart .trendSummary .statLatest {background:var(--bs-chrome-active);color:var(--bs-accent)}
+#statisticsChart .trendSummary .statLatest strong {font-size:clamp(18px,3vw,26px)}
+#statisticsChart .trendSummary [data-trend=up] strong {color:var(--bs-accent)}
+#statisticsChart .trendSummary [data-trend=down] strong {color:var(--bs-decline)}
+@media(max-width:700px) {
+  #profileView .pupilTop {gap:2px}
+  #profileName {margin-block:0 2px;line-height:1.12}
+  #profileView .profileNav {margin-bottom:5px}
+  #profileView .pupilTestCard {gap:3px 8px}
+  #profileOverviewPanel>.pupilToolbar>.pupilReportActions {
+    grid-column:1/-1;min-height:0;padding:0;margin:0;gap:5px
+  }
+  .pupilReportActions button {flex:1;min-height:44px;padding:4px 7px;font-size:14px}
+  #profileView #statisticsChart .chartTools select {width:auto}
+}

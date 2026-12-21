@@ -1,0 +1,46 @@
+:root {
+  --bs-accent: #155641;
+  --bs-header: #133e34;
+  --bs-border: #cbd4ca;
+  --bs-control-border: #aab8ad;
+  --bs-muted: #647069;
+  --bs-timer-rest: #a42e38;
+  --bs-timer-prep: #ffbf50;
+  --bs-timer-work: #116546;
+  --bs-timer-break: #205a99;
+  --bs-timer-neutral: #35434c;
+  --bs-timer-rest-fill: #ffd59b;
+  --bs-timer-fill: #b6e4c1;
+  --bs-area-swimming: #287DB5;
+  --bs-area-athletics: #C83C3C;
+  --bs-area-gymnastics: #9C5038;
+  --bs-area-ball: #34834B;
+  --bs-area-fitness: #D58429;
+  --bs-area-coordination: #8060A8;
+  --bs-area-dance: #B65583;
+  --bs-area-trend: #258D91;
+  --bs-area-general: #69747D;
+  --bs-error: #802a21;
+}
+:root { --bs-library-tint: #edf4ef; }
+
+:root {
+  --bs-ink: #202824;
+  --bs-mobile-nav: calc(64px + env(safe-area-inset-bottom));
+  --bs-status-ochre: #76501d;
+  --bs-chrome: #f6f7f6;
+  --bs-chrome-border: #dfe4e0;
+  --bs-chrome-hover-border: #aec4b6;
+  --bs-chrome-hover: #f2f7f3;
+  --bs-chrome-active: #e6f1e9;
+  --bs-space-2: 8px;
+  --bs-space-3: 12px;
+  --bs-space-4: 16px;
+  --bs-space-6: 24px;
+  --bs-radius-control: 9px;
+  --bs-radius-card: 13px;
+}
+:root {
+  --bs-decline: #91442e;
+  --bs-progress: #218263;
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "id": "pritschen-zu-zweit",
+  "version": 3,
+  "status": "test",
+  "type": "reihe",
+  "title": "Pritschen zu zweit",
+  "summary": "Vom kontrollierten Zuspiel über der Stirn zum Ballwechsel mit einem Partner.",
+  "updated": "2026-12-16",
+  "added": "2026-12-01",
+  "goals": [
+    "Den Ball für die Partnerperson erreichbar zuspielen."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "sports": [
+      "volleyball"
+    ],
+    "areas": [
+      "koordination"
+    ],
+    "organization": [
+      "partner"
+    ]
+  },
+  "minutes": 12,
+  "steps": [
+    {
+      "id": "selbstzuspiel",
+      "title": "Selbstzuspiel",
+      "text": "Zu zweit mit einem Ball arbeiten. Abwechselnd selbst anwerfen, einmal über der Stirn hochpritschen und fangen."
+    },
+    {
+      "id": "partnerzuspiel",
+      "title": "Partnerzuspiel",
+      "text": "Eine Person wirft einen hohen Bogen. Die andere pritscht zurück. Nach fünf Zuspielen wechseln."
+    },
+    {
+      "id": "ballwechsel",
+      "title": "Ballwechsel",
+      "text": "Beide pritschen im Wechsel. Gemeinsam fünf kontrollierte Kontakte anstreben und den Abstand anpassen."
+    }
+  ],
+  "material": [
+    {
+      "name": "Volleyball",
+      "quantity": 1,
+      "basis": "unknown"
+    }
+  ],
+  "media": [
+    {
+      "file": "zuspiel.png",
+      "label": "Vorläufige Skizze zum Partnerzuspiel",
+      "id": "zuspiel",
+      "role": "bewegungsillustration",
+      "target": "partnerzuspiel"
+    }
+  ]
+}

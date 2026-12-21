@@ -1,0 +1,480 @@
+main:has(#hallView:not([hidden])){max-width:1440px}
+#hallView{margin-top:18px}.hallLayout{display:grid;grid-template-columns:165px minmax(0,1fr);gap:14px;margin:15px 0}
+.hallLayout aside,#hallInspector,#hallView details{background:white;border:1px solid var(--bs-border);border-radius:12px;padding:12px}
+.hallLayout aside h2{font-size:17px;margin:0 0 10px}.hallLayout aside p{font-size:13px}.hallLayout aside button{display:block;width:100%;text-align:left;margin:4px 0}
+.hallBar,#hallInspector{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:10px 0}
+#hallView label{font-size:.82rem;font-weight:500}#hallView button{min-height:36px;padding:6px 10px}
+#hallView .hallCheck{display:flex;align-items:center;gap:5px;margin:auto 6px auto 0}.hallCheck input{width:auto;min-height:0}
+#hallView button[aria-pressed=true]{background:var(--bs-library-tint);border-color:var(--bs-accent)}
+#hallScene{background:var(--bs-library-tint);border:1px solid var(--bs-border);border-radius:8px;overflow:hidden}
+#hallScene svg,#hallPresentation svg{display:block;width:100%;max-height:65vh;touch-action:none;user-select:none}
+#hallScene [data-item]{cursor:grab}#hallInspector input[type=number]{width:86px}
+#hallView summary{cursor:pointer;font-weight:650}#hallPresentation{width:98vw;max-width:none}#hallPresentation svg{max-height:82vh}
+@media(max-width:720px){.hallLayout{display:flex;flex-direction:column}#hallPalette{display:flex;gap:4px;overflow:auto}#hallPalette button{width:auto;white-space:nowrap}}
+@media print {
+  @page {size:A4 landscape;margin:10mm}
+  body:has(#hallPaper) {margin:0;background:white}
+  body:has(#hallPaper) > :not(#hallPaper) {display:none!important}
+  #hallPaper {position:static;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #hallPaper > svg {display:block;width:100%;max-height:185mm}
+  #hallPaper .hallCard + .hallCard {break-before:page}
+}
+
+
+#hallPalette button{display:flex;align-items:center;gap:6px}#hallPalette svg{flex:none;pointer-events:none}
+@media(min-width:721px){.hallLayout{grid-template-columns:clamp(182px,17vw,220px) minmax(0,1fr);align-items:start}}
+.hallLayout aside{background:#f9fbf8;padding:14px}
+.hallLayout aside h2{color:#284e3e;margin:0 0 12px}
+#hallPalette button{border:1px solid #d7e1da;border-radius:9px;gap:10px;margin:0 0 5px;font-size:14px;line-height:1.2}
+#hallPalette button:hover{border-color:#75a28a;background:#edf5ef}
+#hallPalette svg{background:#eef2e9;border-radius:6px;width:40px;height:32px}
+.hallLayout aside p{margin:12px 0 0;color:#506459;line-height:1.45}
+.hallColors{display:grid;grid-template-columns:repeat(5,25px);gap:4px}
+#hallView .hallColors button{padding:0;width:25px;height:25px;min-height:0;border:2px solid white;background:var(--swatch);box-shadow:0 0 0 1px #aeb9b2}
+#hallView .hallColors button[aria-pressed=true]{outline:2px solid #173f32}
+#hallTemplates{color:#53665c;font-size:13px}
+.hallLayout aside p+h2{margin-top:22px}
+@media screen {#hallPaper{position:absolute;left:-10000px;top:0}}
+
+#hallStations{font-size:13px;color:#455c50;margin-bottom:18px}
+@media(min-width:721px){.hallLayout:has(.hallStationRow){grid-template-columns:clamp(265px,24vw,325px) minmax(0,1fr)}}
+.hallStationRow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,26px);gap:2px;align-items:center;border-bottom:1px solid #cfdbd1;padding:5px 0}
+#hallView .hallStationRow button{margin:0;padding:2px;min-height:32px;font-size:16px;text-align:center;background:transparent;border:1px solid transparent}
+#hallView .hallStationRow button:hover:enabled{background:#eaf2ed;border-color:#b8cec0}
+#hallView .hallStationRow button:first-child{text-align:left;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.hallReckSetting{display:inline-flex;align-items:center;gap:.4rem}
+
+#hallHome {font-size:.94rem}
+#hallHome .heading {display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin-bottom:.75rem}
+#hallHome h1 {font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:650;line-height:1.15;letter-spacing:-.025em;margin:0}
+#hallNew {white-space:nowrap}
+.hallHomeTools {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.55rem}
+.hallHomeTools select {min-width:0;width:100%}
+#hallGallery {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.7rem}
+#hallGallery.hallList {grid-template-columns:minmax(0,1fr);gap:.4rem}
+#hallGallery article {position:relative;min-width:0;container-type:inline-size}
+#hallGallery .hallPlanCard {display:flex;flex-direction:column;text-align:left;border:1px solid var(--bs-border);padding:0;overflow:hidden;min-width:0;border-radius:8px;background:white;width:100%;height:100%}
+#hallGallery .hallPlanCard:hover {border-color:var(--bs-accent)}
+#hallGallery img {display:block;aspect-ratio:1.9;object-fit:contain}
+#hallGallery .libCardBody {letter-spacing:normal}
+#hallGallery .libCardBody strong {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hallGallery:not(.hallList) strong {margin-right:1.8rem}
+#hallGallery small {letter-spacing:normal;text-transform:none;font-family:inherit;color:var(--bs-muted);font-size:.77rem;line-height:1.3}
+#hallGallery:not(.hallList) small {display:block}
+#hallGallery.hallList .libCardBody {padding-right:2rem}
+#hallGallery.hallList .hallPlanCard {display:grid;grid-template-columns:6rem minmax(0,1fr);align-items:center;gap:.65rem;padding:.3rem}
+#hallGallery.hallList img {aspect-ratio:1.9;border-radius:5px}
+#hallGallery.hallList .libCardBody {display:grid;align-items:center;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);padding-block:.2rem}
+#hallView .hallPlanMenu {position:absolute;right:.5rem;top:calc((100cqw - 2px) / 1.9 + .55rem);padding:0;border:0;background:transparent}
+#hallView .hallList .hallPlanMenu {top:50%;transform:translateY(-50%)}
+.hallPlanMenu[open] {z-index:2}
+.hallPlanMenu summary {list-style:none;display:grid;place-items:center;cursor:pointer;width:1.65rem;height:1.65rem;border-radius:7px;font-size:1.35rem;color:var(--bs-muted)}
+.hallPlanMenu summary::-webkit-details-marker {display:none}
+.hallPlanMenu summary:hover,.hallPlanMenu[open] summary {background:var(--bs-library-tint);color:var(--bs-accent)}
+.hallPlanMenu > div {position:absolute;right:0;bottom:100%;display:grid;min-width:10rem;padding:.25rem;background:white;border:1px solid var(--bs-border);border-radius:8px;box-shadow:0 6px 20px #0002}
+.hallPlanMenu button {border:0;text-align:left;white-space:nowrap}
+#hallPages {display:flex;justify-content:center;align-items:center;gap:.65rem;margin-top:.75rem}
+#hallPages[hidden],#hallPresetField[hidden] {display:none}
+#hallPlanDialog {width:min(24rem,calc(100% - 2rem))}
+#hallPlanDialog label {display:grid;gap:.3rem}
+@media (max-width:620px){
+  .hallHomeTools {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hallHomeTools .libSearch {grid-column:1/-1}
+  #hallGallery.hallList .libCardBody {display:flex;align-items:flex-start}
+  #hallGallery.hallList .hallPlanCard {grid-template-columns:4.2rem minmax(0,1fr)}
+}
+@media screen {
+  #hallView {margin-top:12px}
+  .hallBar,#hallInspector {gap:6px 10px;margin-block:8px}
+  .hallLayout {gap:12px;margin-block:12px}
+  .hallLayout aside,#hallInspector {border-radius:10px}
+}
+
+#hallInspector .hallBoxParts{box-sizing:border-box;min-width:0;width:min(100%,17rem);display:grid;gap:2px;padding:.5rem .7rem .65rem;border:1px solid #ccd4c9;border-radius:.6rem}
+.hallBoxParts legend{font-weight:700;padding:0 .3rem}
+#hallInspector .boxCount,#hallInspector .boxLayer{display:flex;align-items:center;flex-direction:row;margin:0}
+.boxCount{justify-content:space-between;gap:.5rem;padding-bottom:.35rem}
+#hallInspector .boxCount select{width:3.4rem}
+#hallInspector .boxLayer{margin-inline:var(--inset);gap:.45rem;min-height:25px;padding:0 .55rem;cursor:pointer;border:1px dashed #b6bab5;border-radius:3px;background:#f7f8f6;color:#4c544c;font-size:.85rem}
+#hallInspector .boxLayer:has(:checked){background:#e8c498;border:1px solid #bd9464;color:#382a1c}
+#hallInspector .boxLid:has(:checked){background:#75523d;color:white;border-color:#62432f}
+#hallInspector .boxLayer input{width:1rem;height:1rem;min-height:0;margin:0;accent-color:#275740}
+/* Keep the drop surface in reach while browsing a long inventory. */
+@media screen and (min-width:721px){
+  .hallLayout,.hallLayout:has(.hallStationRow){grid-template-columns:clamp(235px,22vw,300px) minmax(0,1fr)}
+  .hallLayout:has(.hallSidebarCollapsed){grid-template-columns:48px minmax(0,1fr)}
+  .hallLayout aside{position:sticky;top:8px;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;padding:10px}
+}
+#hallView .hallAsideHeading {display:flex;align-items:center;justify-content:space-between;gap:.35rem;margin-bottom:.5rem}
+#hallView .hallAsideHeading h2 {margin:0}
+#hallView .hallAsideHeading button {width:28px;min-height:28px;flex:none;padding:0;margin:0;text-align:center;font-size:1.2rem}
+#hallSidebar.hallSidebarCollapsed {padding:8px;overflow:visible}
+.hallSidebarCollapsed .hallAsideHeading {margin:0!important}
+.hallSidebarCollapsed h2 {display:none}
+#hallPalette {display:block;overflow:visible;margin-block:.6rem 1rem}
+#hallView #hallPalette details {padding:.25rem 0;border:0;border-bottom:1px solid var(--bs-border);border-radius:0;background:transparent}
+#hallPalette summary {padding:.35rem .2rem;font-size:.86rem}
+#hallView .hallDeviceRow {display:grid;grid-template-columns:minmax(0,1fr) 28px;margin-bottom:4px;border:1px solid var(--bs-border);border-radius:7px;background:white}
+#hallView .hallDeviceRow[hidden],#hallSidebarContent[hidden],#hallPalette details[hidden],#hallCamera[hidden] {display:none}
+#hallView .hallDeviceRow button {min-width:0;margin:0;min-height:34px;border:0;font-size:.82rem}
+#hallView .hallDeviceRow button:first-child {display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:5px;padding:3px 4px;white-space:normal}
+#hallView .hallDeviceRow svg {width:28px;height:24px;background:var(--bs-library-tint)}
+#hallView .hallDeviceRow .hallFavorite {padding:0;text-align:center;font-size:1rem;background:transparent;color:var(--bs-accent)}
+.hallDeviceName {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hallQty {white-space:nowrap;color:var(--bs-muted);font-variant-numeric:tabular-nums}
+.hallViewTools {align-items:center;padding:.35rem;border:1px solid var(--bs-border);border-radius:10px;background:var(--bs-library-tint)}
+.hallToolGroup {display:flex;align-items:center;gap:.25rem}
+.hallZoom {margin-left:auto}
+#hallZoomValue {font-size:.82rem;min-width:3rem;text-align:center}
+#hallView .hallViewTools button {min-height:32px;padding:.25rem .55rem}
+#hallView .hallViewTools select {min-height:32px}
+.hallReckSetting .hallCheck{white-space:nowrap;flex-shrink:0}
+#hallView .hallViewTools .hallCheck{align-self:flex-end;margin:0;min-height:36px;align-items:center}#hallView .hallViewTools .hallCheck input{margin:0}
+#hallView .hallClimbRow{align-items:center}#hallView .hallClimbRow .hallCheck{margin:0}#hallView .hallClimbRow:not(:has(label:not([hidden]))){display:none}
+#hallPaper.stationPrint {--station-rule:#d3ded7;--station-muted:#40594d}
+#hallPaper .hallCard {color:#192820;background:white;font:11pt/1.38 Arial,sans-serif;overflow-wrap:anywhere}
+#hallPaper .stationHeadingRow {background:white;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:6mm;border-bottom:.3mm solid var(--station-rule);padding:0 0 3mm;break-inside:avoid}
+#hallPaper .stationHeadingRow p {margin:0 0 1.15mm;font-size:9.5pt;color:var(--station-muted)}
+#hallPaper .stationHeadingRow h2 {margin:0;color:var(--bs-header);font:700 22pt/1.12 Arial,sans-serif}
+#hallPaper .stationHeadingRow > svg {display:block;flex:none;width:39mm;height:20mm}
+#hallPaper .stationPicture {display:block;width:100%;height:auto;aspect-ratio:var(--station-image-ratio);max-height:145mm;margin:4mm auto;break-inside:avoid}
+#hallPaper.landscape .stationPicture {max-height:95mm}
+#hallPaper .hallCard.stationBrief .stationPicture {max-height:180mm}
+#hallPaper.landscape .hallCard.stationBrief .stationPicture {max-height:117mm}
+#hallPaper .stationTiming {display:flex;flex-wrap:wrap;gap:1mm 7mm;font-size:10pt;padding:2mm 0;border-block:.25mm solid var(--station-rule);break-inside:avoid}
+#hallPaper .stationTiming b {color:var(--station-muted);margin-right:1mm}
+#hallPaper .stationSection {padding-top:2.4mm;margin-top:3mm;border-top:.25mm solid var(--station-rule)}
+#hallPaper .stationTiming + .stationSection {margin-top:0;border-top:0}
+#hallPaper .stationSection h3 {margin:0 0 1mm;color:var(--bs-header);font-size:10pt;break-after:avoid}
+#hallPaper .stationSection p {margin:0;white-space:pre-wrap;orphans:2;widows:2}
+#hallPaper .stationEntries {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75mm 3.5mm}
+#hallPaper.landscape .stationEntries {grid-template-columns:repeat(4,minmax(0,1fr))}
+#hallPaper .stationEntry {display:flex;align-items:center;gap:2mm;font-size:9.5pt;break-inside:avoid}
+#hallPaper .stationEntry svg {flex:none;width:10mm;height:6mm}
+#hallPaper .stationEntry small {display:block;color:var(--station-muted);font-size:8.5pt}
+#hallPaper .stationFooter {border-top:.25mm solid var(--station-rule);color:var(--station-muted);font-size:9pt;text-align:right;padding-top:1.8mm;margin-top:4mm;break-before:avoid}
+
+#hallView .hallSnapStep{display:grid;align-self:center;gap:2px;min-width:7rem}
+#hallView .hallSnapStep span{display:flex;justify-content:space-between;gap:.5rem}
+#hallView .hallSnapStep input{width:7rem;min-height:0;margin:0;padding:0}
+#hallView .hallQty.overStock{background:#ffedcf;color:#794610;font-weight:700}
+
+/* The library's shared search, card body and segmented switches are reused here.
+   The surrounding surface follows the library home panel. */
+#hallHome {background:white;border:1px solid var(--bs-border);border-radius:16px;padding:clamp(14px,2.4vw,27px)}
+#hallHome .libSearch input,#hallSidebar .libSearch input {height:48px;background:#fafcfb;font-weight:400}
+#hallHome select,#hallHome button,#hallSidebar button {font-weight:500}
+#hallGallery .hallPlanMenu summary {color:var(--bs-accent)}
+#hallView :is(button,input,select,summary):focus-visible {outline:3px solid var(--bs-header);outline-offset:2px}
+#hallView .libSwitch button:focus-visible {outline-offset:-3px}
+#hallView .libSwitch button {font-weight:500}
+#hallView .libSwitch button[aria-pressed=true] {background:var(--bs-library-tint);color:var(--bs-accent)}
+#hallView .hallViewTools {align-items:center;gap:.45rem;padding:.3rem .45rem;background:#f5f8f5}
+#hallView .hallViewTools .libSwitch {background:white}
+#hallView #hallCameraButtons button[aria-pressed=true] {background:var(--bs-accent);color:white}
+.hallUiIcon {display:block;flex:none}
+#hallView .hallViewTools button:not([data-camera]),#hallView #hallPaletteToggle {display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;border:0;background:transparent;color:var(--bs-accent)}
+#hallView .hallViewTools button:disabled {opacity:.38}
+#hallView .hallViewTools button:not([data-camera]):hover:enabled,#hallView #hallPaletteToggle:hover {background:var(--bs-library-tint)}
+.hallSnapGroup,.hallFitGroup {border-inline-start:1px solid var(--bs-border);padding-inline-start:.45rem}
+.hallSnapGroup:has(input:checked) {background:var(--bs-library-tint);border-radius:7px}
+#hallView .hallSnapIcon {position:relative;display:grid;place-items:center;width:32px;height:32px;margin:0;color:var(--bs-muted);cursor:pointer}
+.hallSnapIcon input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.hallSnapIcon:has(input:checked) {color:var(--bs-accent)}
+.hallSnapIcon:has(input:focus-visible) {outline:3px solid var(--bs-header);border-radius:6px}
+#hallView #hallSnapStep {background-color:transparent;border-color:transparent;padding-block:0;color:var(--bs-accent);width:auto}
+#hallView #hallSidebar {background:#f5f8f5;border-color:var(--bs-border);border-radius:12px}
+#hallView .hallAsideHeading h2 {font-size:1rem;font-weight:650;letter-spacing:normal;color:var(--bs-header);margin:0}
+#hallPalette summary,#hallFixed > summary {display:flex;align-items:center;gap:.45rem;list-style:none;font-weight:550}
+#hallPalette summary::-webkit-details-marker,#hallFixed > summary::-webkit-details-marker {display:none}
+#hallPalette summary .hallUiIcon,#hallFixed > summary .hallUiIcon {width:15px;height:15px;background:transparent;color:var(--bs-accent)}
+#hallPalette details[open] summary svg path[d="m9 6 6 6-6 6"],#hallFixed[open] > summary svg {rotate:90deg;transform-origin:center}
+#hallView .hallDeviceRow {border:0;margin-bottom:3px}
+#hallView .hallDeviceRow button {font-weight:400}
+#hallView .hallDeviceRow:hover,#hallView .hallDeviceRow:has(button:first-child[aria-pressed=true]) {background:var(--bs-library-tint)}
+#hallView .hallDeviceRow button:first-child {background:transparent}
+#hallView .hallFavorite {display:grid;place-items:center}
+#hallView .hallFavorite .hallUiIcon {height:14px;width:14px;background:none;color:var(--bs-muted)}
+#hallView .hallFavorite[aria-pressed=true] .hallUiIcon {color:#8b722a;fill:currentColor}
+#hallView #hallFixed {padding:.25rem .55rem;margin-bottom:.3rem}
+#hallFixed > summary {min-height:28px;font-size:.84rem}
+#hallAreas .hallBar {margin:.3rem 0;gap:.45rem .8rem;font-size:.81rem}
+#hallAreas .hallBar + .hallBar {border-top:1px solid var(--bs-border);padding-top:.4rem}
+#hallAreas .hallCheck {font-size:inherit;font-weight:500}
+#hallAreas label:has(:disabled) {opacity:.68}
+#hallFixed .hallBar {margin:.3rem 0;gap:.3rem .65rem}
+
+/* Editor workspace */
+#hallEditor {padding:.65rem;background:var(--bs-library-tint);border:1px solid var(--bs-border);border-radius:16px}
+#hallEditor[hidden] {display:none}
+.hallEditorHead {display:flex;align-items:center;gap:.3rem;min-width:0;margin-bottom:.4rem}
+#hallTitle {background:transparent;border-color:transparent;padding:.25rem .4rem;min-width:0;width:min(34ch,100%);font-size:1.04rem;font-weight:650}
+#hallTitle:hover,#hallTitle:focus {border-color:var(--bs-control-border);background:white}
+#hallStatus {margin-left:auto;font-size:.78rem;color:var(--bs-muted);text-align:right}
+#hallView :is(.hallIconButton,#hallEditorMenu summary) {display:grid;place-items:center;flex:none;min-width:32px;min-height:32px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--bs-accent)}
+#hallView :is(.hallIconButton,#hallEditorMenu summary):hover {background:var(--bs-library-tint)}
+#hallView #hallEditorMenu {position:relative;padding:0;flex:none;border:0;background:transparent;z-index:3}
+#hallEditorMenu summary {list-style:none}
+#hallEditorMenu summary::-webkit-details-marker {display:none}
+#hallEditorMenu > div {position:absolute;right:0;top:calc(100% + 4px);display:grid;gap:.2rem;width:min(15rem,80vw);padding:.45rem;background:white;border:1px solid var(--bs-border);border-radius:10px;box-shadow:0 6px 20px #0002}
+#hallEditorMenu label {display:grid;gap:.2rem;color:var(--bs-muted)}
+#hallEditorMenu button {text-align:left;border:0;background:transparent;font-weight:500}
+#hallEditorMenu button:hover:enabled {background:var(--bs-library-tint)}
+#hallEditor .hallViewTools {margin:0 0 .3rem;min-width:0;padding:0;gap:.3rem}
+.hallCenter {min-width:0}
+#hallView .hallViewTools button:not([data-camera]) {width:32px;height:32px;flex:none}
+#hallView .hallViewTools :is(.hallToolGroup,.libSwitch) {flex:none}
+#hallView .hallViewTools .hallFitGroup {padding-inline-start:.3rem}
+#hallView #hallPerspective {border-inline-end:1px solid var(--bs-border);border-radius:0;padding-inline:.35rem}
+#hallView #hallMaximize[aria-pressed=true] {background:var(--bs-library-tint)}
+#hallEditor .hallLayout {
+  --hall-left:clamp(170px,19vw,245px);
+  --hall-right:clamp(180px,19vw,255px);
+  display:grid;grid-template-columns:var(--hall-left) minmax(0,1fr) var(--hall-right);
+  gap:.55rem;margin:0;align-items:start;
+}
+#hallEditor .hallLayout:has(.hallSidebarCollapsed) {--hall-left:42px}
+#hallEditor .hallLayout:has(.hallInspectorCollapsed) {--hall-right:42px}
+#hallEditor .hallLayout.hallMaximized {grid-template-columns:minmax(0,1fr)}
+.hallMaximized > aside {display:none}
+#hallEditor .hallLayout > aside {min-width:0}
+#hallEditor #hallSidebar,#hallEditor #hallInspectorPane {background:#fff;padding:.55rem}
+#hallEditor aside:is(.hallSidebarCollapsed,.hallInspectorCollapsed) {padding:5px!important}
+.hallInspectorCollapsed h2 {display:none}
+.hallInspectorCollapsed .hallAsideHeading {margin:0!important}
+#hallEditor aside:is(.hallSidebarCollapsed,.hallInspectorCollapsed) .hallAsideHeading {justify-content:center}
+#hallView #hallSidebar .hallAsideHeading button,#hallView #hallInspectorPane .hallAsideHeading button {
+  display:grid;place-items:center;box-sizing:border-box;width:32px;height:32px;
+  min-width:32px;min-height:32px;margin:0;padding:0;line-height:1;border:0;
+  background:transparent;color:var(--bs-accent);
+}
+#hallView :is(#hallPaletteToggle,#hallInspectorToggle):hover {background:var(--bs-library-tint)}
+#hallView :is(#hallPaletteToggle,#hallInspectorToggle) .hallUiIcon {display:block;width:18px;height:18px}
+#hallInspectorToggle .hallUiIcon {transform:scaleX(-1)}
+#hallEditor .hallDeviceRow {background:transparent}
+#hallEditor .hallDeviceRow:hover,#hallEditor .hallDeviceRow:has(button:first-child[aria-pressed=true]) {background:var(--bs-library-tint)}
+#hallEditor .hallDeviceRow button {min-height:31px}
+.hallWorkspace {min-width:0;background:#e8efea;border:1px solid var(--bs-border);border-radius:12px;padding:.45rem}
+#hallScene {border:0;border-radius:8px;background:transparent}
+#hallScene svg {max-height:calc(100dvh - 220px);min-height:240px}
+#hallEditor .hallOutputSettings {font-size:.8rem;margin-top:.35rem;padding:.3rem .55rem}
+#hallInspector {display:block;padding:0;border:0;margin:0;font-size:.84rem}
+#hallInspector[hidden] {display:none}
+.hallDeviceInfo {display:grid;gap:.22rem;padding:.55rem .65rem;margin-bottom:.6rem;border-radius:8px;background:var(--bs-library-tint);color:var(--bs-header)}
+.hallDeviceInfo small {letter-spacing:normal;color:var(--bs-muted);font:inherit;font-size:.8rem}
+#hallInspector label {display:grid;gap:.2rem;margin:.25rem 0;color:var(--bs-muted)}
+#hallInspector :is(select,input:not([type=checkbox])) {width:100%;min-width:0;min-height:30px}
+#hallInspector section {margin-top:.65rem}
+#hallInspector h3 {margin:0 0 .3rem;font-size:.86rem;color:var(--bs-header)}
+.hallInspectorActions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+#hallInspector .hallInspectorActions button {min-height:30px;padding:.25rem .3rem;margin:0;text-align:center;font-size:.75rem;line-height:1.15;overflow-wrap:anywhere}
+#hallInspector .hallDanger {color:#9e3030}
+@media(max-width:850px){
+  #hallEditor .hallLayout {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hallCenter {grid-column:1/-1;grid-row:1}
+  #hallEditor .hallLayout.hallMaximized {grid-template-columns:minmax(0,1fr)}
+  #hallScene svg {min-height:0}
+}
+.hallMaximized #hallScene svg {max-height:calc(100dvh - 158px)}
+#hallInspector .hallColors button {box-sizing:border-box;width:24px;height:24px;min-height:0;margin:0}
+
+/* Compact editor controls and settings */
+#hallEditor {border:0;padding:.45rem}
+#hallEditor .hallViewTools {border:1px solid var(--bs-border);border-radius:8px;background:white}
+#hallEditor .hallLayout > aside {border:1px solid var(--bs-border);border-radius:8px;padding:.55rem .65rem}
+#hallEditor #hallSidebar .libSearch input {height:35px;font-size:.81rem}
+#hallEditor .hallAsideHeading {min-height:28px;margin-bottom:.3rem}
+#hallEditor .hallDeviceRow button:first-child {grid-template-columns:26px minmax(0,1fr) 1.8rem}
+#hallEditor .hallDeviceName {white-space:normal;overflow-wrap:normal;line-height:1.15}
+#hallEditor .hallQty {justify-self:end;font-size:.74rem;letter-spacing:normal}
+#hallEditor .hallFavorite .hallUiIcon {width:13px;height:13px}
+.hallWorkspace {border:0;padding:.35rem}
+.hallSettings {display:flex;flex-wrap:wrap;gap:.25rem;padding:0 .2rem .25rem}
+#hallEditor .hallSettings > details {padding:0;margin:0;border:0;background:transparent;border-radius:7px;min-width:0}
+#hallEditor .hallSettings > details[open] {flex-basis:100%;padding:0 .4rem .3rem;background:white}
+#hallEditor .hallSettings summary {display:flex;align-items:center;gap:.35rem;width:fit-content;padding:.15rem .4rem;min-height:27px;font-size:.77rem;font-weight:550;list-style:none;color:var(--bs-header);border-radius:6px}
+#hallEditor .hallSettings summary::-webkit-details-marker {display:none}
+#hallEditor .hallSettings summary:hover {background:var(--bs-library-tint)}
+#hallEditor .hallSettings summary svg {width:14px;height:14px;rotate:none}
+#hallEditor .hallSettings summary::after {content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 2px 3px}
+#hallEditor .hallSettings details[open] summary::after {transform:rotate(225deg);margin-bottom:0}
+#hallScene svg {max-height:calc(100dvh - 196px)}
+.hallMaximized #hallScene svg {max-height:calc(100dvh - 145px)}
+#hallInspector {font-size:.79rem}
+#hallInspector .hallDeviceInfo {display:flex;align-items:center;gap:.45rem;padding:.38rem .45rem;margin-bottom:.35rem}
+.hallDeviceInfo > svg {width:32px;height:26px;flex:none}
+.hallDeviceInfo > span {display:grid;min-width:0;gap:.1rem}
+#hallInspector .hallDeviceInfo small {font-size:.72rem}
+#hallInspector section {border-top:1px solid var(--bs-border);padding-top:.4rem;margin-top:.45rem}
+#hallInspector h3 {margin:0 0 .2rem;font-size:.8rem}
+#hallInspector label {font-size:.75rem;line-height:1.25;margin:.18rem 0;min-width:0}
+#hallInspector :is(select,input:not([type=checkbox])) {font-size:.79rem;min-height:28px;padding-block:.15rem}
+.hallInspectorGeometry {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .4rem}
+.hallMeasure {display:grid;position:relative;min-width:0}
+#hallInspector .hallMeasure input {padding-inline-end:1.5rem;appearance:textfield}
+#hallInspector .hallMeasure input::-webkit-inner-spin-button {appearance:none}
+.hallMeasure > span {position:absolute;right:.4rem;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--bs-muted);font-size:.68rem}
+#hallInspector .hallColors {gap:4px;grid-template-columns:repeat(5,20px)}
+#hallInspector .hallColors button {width:20px;height:20px}
+.hallInspectorActions {display:grid;grid-template-columns:1fr;gap:0}
+#hallInspector .hallInspectorActions button {display:flex;align-items:center;gap:.4rem;min-height:26px;padding:.18rem .22rem;border:0;background:transparent;text-align:left;font-weight:500}
+#hallInspector .hallInspectorActions button:hover {background:var(--bs-library-tint)}
+#hallInspector .hallInspectorActions svg {width:14px;height:14px}
+
+/* Stations and reusable templates share the device sidebar. */
+#hallSidebar .hallSidebarTabs {margin:0 0 .55rem}
+#hallSidebar .hallSidebarTabs button {flex:1;min-width:0;margin:0;padding:.2rem .25rem;text-align:center;font-size:.76rem;min-height:29px;font-weight:550}
+#hallSidebarContent > div[hidden] {display:none}
+.hallStationTools {display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.45rem}
+#hallSidebar .hallStationTools button {width:auto;min-height:29px;margin:0;padding:.2rem .4rem;font-size:.75rem}
+#hallStations,#hallTemplates {font-size:.79rem;color:var(--bs-muted)}
+.hallStationEntry {display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:start;gap:.18rem;border-top:1px solid var(--bs-border);padding:.25rem 0}
+#hallSidebar .hallStationPick {display:grid;grid-template-columns:45px minmax(0,1fr);align-items:center;gap:.4rem;border:0;margin:0;padding:.2rem;border-radius:6px;min-height:39px;background:transparent}
+#hallSidebar .hallStationPick:hover,#hallSidebar .hallStationPick[aria-pressed=true] {background:var(--bs-library-tint)}
+.hallStationPick > svg {width:45px;height:34px;background:#ebe3cf;border-radius:4px}
+.hallStationPick strong,.hallStationPick small {display:block;overflow-wrap:anywhere;letter-spacing:normal}
+.hallStationPick strong {font-size:.78rem}
+.hallStationPick small {font-size:.72rem;color:var(--bs-muted);font-weight:400}
+#hallView .hallStationMenu {padding:0;border:0;background:transparent;border-radius:0}
+#hallView .hallStationMenu[open] {display:contents}
+.hallStationMenu summary {display:grid;place-items:center;list-style:none;width:28px;height:39px;color:var(--bs-accent)}
+.hallStationMenu summary::-webkit-details-marker {display:none}
+.hallStationMenu > div {grid-column:1/-1;background:var(--bs-library-tint);border-radius:7px;padding:.2rem}
+#hallSidebar .hallStationMenu button {border:0;background:transparent;margin:0;font-size:.77rem;min-height:29px}
+#hallSidebar .hallStationMenu button {display:flex;align-items:center;gap:.45rem;padding:.2rem .4rem}
+#hallSidebar .hallStationMenu button:hover:enabled {background:var(--bs-library-tint)}
+#hallTemplates {margin-top:.4rem}
+#hallSidebar #hallTemplateSearch {height:35px;font-size:.81rem}
+#hallStationDialog {width:min(30rem,calc(100% - 1rem));max-height:calc(100dvh - 2rem);border:1px solid var(--bs-border);border-radius:12px;padding:1rem}
+#hallStationDialog h2 {margin:0 0 .65rem;font-size:1.12rem}
+#hallStationDialog form {display:grid;gap:.58rem}
+#hallStationDialog label {display:grid;gap:.25rem;margin:0;min-width:0;font-weight:550}
+#hallStationDialog :is(input:not([type=checkbox]),textarea) {width:100%;min-width:0;font-weight:400}
+.hallStationTiming {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#hallStationDialog .hallStationSaveTemplate {display:flex;flex-direction:row;align-items:center;gap:.45rem}
+#hallStationDialog .hallStationSaveTemplate input {accent-color:var(--bs-accent)}
+
+
+#hallStationPrintDialog {
+  width:min(30rem,calc(100% - 1rem));
+  max-height:calc(100dvh - 2rem);
+  padding:.9rem;
+  border:1px solid var(--bs-border);
+  border-radius:12px;
+  font-size:.84rem;
+}
+#hallStationPrintHeading {margin:0 0 .58rem;font-size:1.04rem}
+.hallStationPrintGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#hallStationPrintDialog label {margin:0;min-width:0;font-size:inherit}
+.hallStationPrintGrid label {display:grid;gap:.18rem}
+#hallStationPrintDialog select {width:100%;min-width:0;min-height:32px;padding:.2rem .4rem;font-weight:400}
+.hallStationPrintChecks {min-width:0;margin:.65rem 0 0;padding:.4rem 0 0;border:0;border-top:1px solid var(--bs-border)}
+.hallStationPrintChecks legend {padding:0 .35rem 0 0;font-weight:650}
+.hallStationPrintCheckGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.36rem .7rem}
+#hallStationPrintDialog .hallStationPrintChecks label,
+#hallOutputForm .hallCheck {display:grid;grid-template-columns:15px minmax(0,1fr);align-items:start;gap:.38rem;font-weight:500;line-height:1.25}
+#hallStationPrintDialog .hallStationPrintChecks input,
+#hallAreas .hallCheck input,
+#hallOutputForm .hallCheck input {
+  width:15px;
+  height:15px;
+  min-height:0;
+  min-width:0;
+  margin:1px 0 0;
+  padding:0;
+  accent-color:var(--bs-accent);
+}
+#hallStationPrintDialog .actions {margin-top:.75rem;gap:.4rem}
+#hallStationPrintDialog .actions button {min-height:32px;padding:.3rem .6rem;font-size:inherit}
+@media(max-width:440px) {.hallStationPrintGrid {grid-template-columns:1fr}}
+
+.hallTemplateTools {display:grid;gap:.35rem}
+.hallTemplateFilters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.hallTemplateFilters select {min-height:30px;padding:.2rem .25rem;font-size:.73rem}
+#hallSidebar #hallTemplateNew {min-height:30px;margin:0;padding:.24rem .4rem;font-size:.75rem}
+#hallTemplateStatus {margin:0;color:var(--bs-muted);font-size:.73rem;line-height:1.35}
+#hallTemplateStatus:empty {display:none}
+#hallTemplateStatus.hallTemplateWarning {background:#fff3dd;color:#644315;padding:.35rem;border-radius:6px}
+.hallTemplateCard {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.22rem .35rem;padding:.38rem;margin-bottom:.34rem;background:white;border:1px solid var(--bs-border);border-radius:8px}
+.hallTemplatePreview {grid-column:1/-1;min-height:88px;padding:4px 26px;display:grid;place-items:center;background:var(--bs-library-tint);border-radius:5px}
+.hallTemplatePreview[draggable=true] {cursor:grab}
+.hallTemplatePreview svg {display:block;width:100%;height:80px;pointer-events:none}
+.hallTemplateMeta {min-width:0;padding-right:.2rem}
+.hallTemplateMeta strong,.hallTemplateMeta small {display:block;letter-spacing:normal;overflow-wrap:anywhere}
+.hallTemplateMeta strong {font-size:.8rem;color:var(--bs-header)}
+.hallTemplateMeta small {font-size:.71rem;font-weight:400}
+#hallSidebar .hallTemplateInsert {width:auto;min-height:27px;margin:0;padding:.15rem .35rem;align-self:start;font-size:.72rem;color:var(--bs-accent)}
+#hallView .hallTemplateMenu {grid-column:1/-1;border:0;padding:0;background:transparent}
+#hallView .hallTemplateMenu:not([open]) {height:0;margin-top:-.22rem}
+.hallTemplateMenu summary {position:absolute;inset:.48rem .48rem auto auto;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--bs-border);list-style:none;background:white;border-radius:5px;color:var(--bs-accent)}
+.hallTemplateMenu summary::-webkit-details-marker {display:none}
+.hallTemplateMenu summary:hover {background:var(--bs-library-tint)}
+#hallSidebar .hallTemplateMenu button {display:flex;align-items:center;gap:.38rem;min-height:25px;margin:0;padding:.12rem .25rem;border:0;background:transparent;font-size:.73rem}
+#hallSidebar .hallTemplateMenu button:hover {background:var(--bs-library-tint)}
+#hallTemplateDialog {width:min(27rem,calc(100% - 1rem))}
+#hallTemplateDialog h2 {margin:0 0 .45rem;font-size:1.1rem}
+#hallTemplateDialog label[hidden] {display:none}
+#hallTemplateDialog label {margin:.45rem 0;font-size:.84rem}
+#hallTemplateDialog :is(input,select) {min-height:34px;padding:.27rem .5rem;font-size:.84rem}
+#hallTemplateDialog p {margin:.4rem 0;font-size:.84rem}
+#hallLinkDialog {width:min(34rem,90vw);max-height:88vh}
+#hallLinkDialog form {display:grid;gap:.45rem}
+#hallLinkDialog fieldset {border:1px solid var(--bs-border);border-radius:8px;padding:.6rem;min-width:0}
+#hallFieldChoices,#hallFixtureChoices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}
+#hallFieldChoices label,#hallFixtureChoices label {display:flex;align-items:center;gap:.35rem;font-size:.8rem}
+#hallFieldChoices input,#hallFixtureChoices input {width:1rem;height:1rem}
+
+#hallOutputDialog {width:min(37rem,92vw);max-height:90dvh;overflow:auto}
+#hallOutputForm {display:grid;gap:.7rem}
+#hallOutputForm fieldset {margin:0;border:1px solid var(--bs-border);border-radius:8px;padding:.65rem}
+.hallOutputGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem .85rem}
+.hallOutputGrid label:not(.hallCheck) {display:grid;gap:.2rem}
+.hallOutputGrid [hidden] {display:none!important}
+#hallOutputStatus {margin:0}
+#hallPresentation[open] {position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;margin:0;padding:1rem;border:0;border-radius:0;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.5rem;background:white}
+.hallPresentationBar {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+#hallExit {margin-left:auto}
+#hallPresentationScene svg {width:100%;height:100%!important;max-height:none}
+#hallLinkDialog {overflow:auto}
+#hallLinkDialog fieldset {display:grid;gap:.4rem}
+#hallLinkDialog p {margin:.2rem 0}
+#hallLinked .hallLinkRow {display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}
+#hallLinked button {min-height:1.75rem;padding:.15rem .4rem}
+#hallPaper .hallOutputHeading {margin-bottom:4mm;background:#fff;color:var(--bs-header);break-after:avoid}
+#hallPaper .hallOutputHeading h2 {margin:0;font:700 20pt/1.15 Arial,sans-serif}
+#hallPaper .hallOutputHeading p {margin:1mm 0 0;font:10pt Arial,sans-serif}
+#hallPaper .hallOutputHeading:empty {display:none}
+@media print {
+  #hallPaper .hallOutputPage + article {break-before:page}
+  #hallPaper .hallOverviewPage {break-inside:avoid}
+  #hallPaper .hallOverviewPage > svg {display:block;width:100%;height:235mm!important}
+  #hallPaper.landscape .hallOverviewPage > svg {height:155mm!important}
+  #hallPaper.a3 .hallOverviewPage > svg {height:350mm!important}
+  #hallPaper.a3.landscape .hallOverviewPage > svg {height:230mm!important}
+  #hallPaper.a3 .stationPicture {max-height:210mm}
+  #hallPaper.a3.landscape .stationPicture {max-height:155mm}
+}
+@media (max-width:440px) {.hallOutputGrid {grid-template-columns:minmax(0,1fr)}}
+@media print {
+  #hallPaper.worksheet.a4.landscape .hallCard:not(.stationBrief) .stationPicture {max-height:76mm}
+}
+
+/* Match the library controls while retaining the editor's denser layout. */
+#hallView button {font-weight:500}
+#hallView .primary {font-weight:600}
+#hallView :is(button,input,select,textarea,summary):focus-visible {
+  outline:3px solid var(--bs-header);
+  outline-offset:2px;
+}
+#hallView input[type=checkbox] {accent-color:var(--bs-accent)}
+#hallView dialog:not(#hallPresentation) {
+  border-color:var(--bs-border);
+  border-radius:12px;
+}
+#hallView dialog h2 {color:var(--bs-header)}
+#hallView dialog :is(input:not([type=checkbox]),select,textarea) {font-weight:400}
+
+/* The outdoor editor fits the rendered model to the actual working column. */
+#hallScene.hallOutdoorFit:not(.mobilePan) {height:var(--hall-outdoor-height, 420px)}
+#hallScene.hallOutdoorFit:not(.mobilePan) > svg {height:100%;max-height:none;min-height:0}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "id": "voelkerball",
+  "version": 3,
+  "status": "freigegeben",
+  "type": "spiel",
+  "title": "Völkerball",
+  "summary": "Zwei Teams spielen auf den Hälften des Volleyballfelds. Abgeworfene wechseln in ihr Freigeistfeld.",
+  "aliases": [
+    "Völkerball mit Freigeist",
+    "Abwurfspiel mit Freigeist",
+    "Völkerball mit Freiwerfen"
+  ],
+  "updated": "2026-12-19",
+  "sources": [
+    "Spielbeschreibung und Abwurfregeln nach Angaben von Michael Köck."
+  ],
+  "goals": [
+    "Gezielt werfen, fangen und ausweichen.",
+    "Das Spielgeschehen auf beiden Seiten des gegnerischen Felds wahrnehmen und sich im Team abstimmen."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "ballspiele",
+      "abwurfspiele"
+    ],
+    "coordination": [
+      "reaktion",
+      "orientierung",
+      "differenzierung"
+    ],
+    "social": [
+      "kooperation",
+      "kommunikation",
+      "teamfaehigkeit"
+    ],
+    "organization": [
+      "mannschaft"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "hallSize": [
+      "groer-turnsaal",
+      "kleiner-turnsaal"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "teams": 2,
+  "guide": {
+    "idea": "Zwei Teams versuchen, die GegnerInnen in deren Feld abzuwerfen.",
+    "organization": "Zwei Teams bilden. Pro Team startet eine Person als Freigeist, alle anderen starten in der eigenen Feldhälfte.",
+    "setup": "Die gesamte Halle nutzen. Das Volleyballfeld bildet das Hauptspielfeld, mit einer Hälfte pro Team. Das Freigeistfeld jedes Teams liegt außerhalb des Volleyballfeldes hinter der gegnerischen Feldhälfte. In allen Hallen spielbar.",
+    "procedure": "Mit zwei Bällen und den Teams in ihren Startbereichen beginnen.\nWer gültig abgeworfen wird, wechselt ins eigene Freigeistfeld.\nSobald nur noch eine Person des Teams im Hauptfeld steht, kommt der ursprüngliche Freigeist dazu.",
+    "rules": "Ein Abwurf zählt nur ohne vorherigen Kontakt mit Boden, Wand oder Gerät.\nKopftreffer zählen wie andere Körpertreffer.\nWer den Ball fängt, bleibt im Spiel.\nFängt eine Person aus dem Team der getroffenen Person den Ball nach dem Treffer noch aus der Luft, bleibt die getroffene Person im Spiel.\nFür den Freigeist gelten nach dem Einwechseln dieselben Regeln wie für alle anderen.",
+    "scoring": "Die Runde endet, sobald ein Team keine Person mehr im Hauptfeld hat. Das andere Team gewinnt.",
+    "variations": "Ohne Freiwerfen: Abgeworfene bleiben im Freigeistfeld.\nMit Freiwerfen: Wer aus dem Freigeistfeld eine gegnerische Person gültig abwirft, darf ins eigene Hauptfeld zurück.",
+    "safety": "Weiche Abwurfbälle verwenden und außerhalb des Volleyballfeldes freie Bewegungsflächen sicherstellen."
+  },
+  "material": [
+    {
+      "name": "Weicher Abwurfball",
+      "quantity": 2,
+      "basis": "total"
+    }
+  ],
+  "media": [
+    {
+      "id": "voelkerball-hauptbild",
+      "file": "voelkerball-r007.png",
+      "label": "Völkerball – Spielsituation mit seitlichen Freigeistfeldern",
+      "role": "hauptvisualisierung",
+      "hallSize": "groer-turnsaal"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+#timersView {max-width:48rem;margin:auto}
+#timerModes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:1.2rem 0;padding:.3rem;border-bottom:1px solid var(--bs-border)}
+#timerModes button {display:grid;justify-items:center;align-content:center;gap:.2rem;background:transparent;border-color:transparent;font-weight:550;padding:.55rem .25rem;font-size:clamp(.83rem,2.4vw,1rem)}
+#timerModes button[aria-pressed=true] {background:var(--bs-library-tint);color:var(--bs-accent)}
+#timerModes .appIcon {width:20px;height:20px}
+#timerClock {--timer-fill:var(--bs-timer-fill);background:var(--bs-header);color:white;border-radius:20px;padding:clamp(.8rem,3vw,2rem);text-align:center}
+#timerClock[data-phase=rest] {--timer-fill:var(--bs-timer-rest-fill);background:var(--bs-timer-rest)}
+.timerToolbar {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#timerSoundLabel {position:relative;display:grid;place-items:center;width:44px;min-height:44px;margin:0;border:1px solid currentColor;border-radius:10px;cursor:pointer}
+#timerSound {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#timerSoundLabel svg {width:23px;height:23px;pointer-events:none}
+#timerSoundLabel:has(:focus-visible) {outline:3px solid currentColor;outline-offset:3px}
+#timerSound:checked ~ svg .timerAudioOff,#timerSound:not(:checked) ~ svg .timerAudioOn {display:none}
+#timerPhase {margin:1rem 0 .25rem;font-weight:650}
+#timerDisplay {font:750 clamp(2.6rem,10vw,6.6rem)/1.08 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.05em;white-space:nowrap}
+#timerTrack {height:7px;width:min(100%,32rem);margin:1.1rem auto 0;background:#ffffff36;border-radius:1rem;overflow:hidden}
+#timerProgress {width:100%;height:100%;background:var(--timer-fill);transform-origin:left;transform:scaleX(0)}
+.timerActions {display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.35rem}
+.timerActions button {min-width:7rem;min-height:48px}
+.timerActions button.primary {background:var(--timer-fill);border-color:var(--timer-fill);color:var(--bs-header)}
+#timerNotice {margin:.8rem 0 0}
+#timerNotice:empty {display:none}
+#timerSettings,#timerResults {margin-top:1rem;padding:1rem;background:white;border:1px solid var(--bs-border);border-radius:14px}
+#timerPresets {display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}
+#timerConfig {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr));gap:.65rem}
+#timerConfig label {font-size:.9rem}
+#timerResults h2 {margin:0 0 .6rem;font-size:1.2rem}
+#timerMarks>div {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.65rem 0;border-bottom:1px solid var(--bs-border)}
+#timerMarks>div:last-child {border-bottom:0}
+#timerMarks strong {min-width:7rem;font-variant-numeric:tabular-nums}
+#timerMarks select {flex:1;min-width:8rem}
+#timerPresentation {width:min(96vw,95rem);max-width:none;max-height:94dvh;padding:0;border:0;border-radius:20px}
+#timerPresentation #timerClock {min-height:min(65vh,36rem);display:flex;flex-direction:column;justify-content:center}
+#timerPresentation #timerDisplay {font-size:clamp(2.6rem,min(13vw,36vh),15rem)}
+#timerClock button:not(.primary) { background:white; color:var(--bs-header) }
+
+#timerClock[data-phase=prep] {background:var(--bs-timer-prep);color:var(--bs-ink);--timer-fill:var(--bs-header)}
+#timerClock[data-phase=work] {background:var(--bs-timer-work)}
+#timerClock[data-phase=break] {background:var(--bs-timer-break)}
+#timerClock:is([data-phase=cool],[data-phase=done]) {background:var(--bs-timer-neutral)}
+#timerClock[data-phase=prep] #timerToggle {background:var(--bs-header);color:white}
+#timerClock #timerToggle {background:white;color:var(--bs-header);border:0;font-weight:750}
+#timerClock button:not(.primary) {color:inherit;background:transparent;border:1px solid currentColor}
+#timerClock button:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+#timerClock #timerReset {border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#timerClock #timerExpand {margin-left:auto}
+#timerDetails {display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 2rem;font-variant-numeric:tabular-nums}
+#timerDetails:has(#timerLeft:empty),#timerCounts:empty,#timerTotal:empty {display:none}
+#timerDetails {margin-top:1rem}
+#timerCounts {font-weight:600;white-space:pre-wrap}
+#timerConfig {grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.4rem}
+#timerConfig>div {display:flex;align-items:center;justify-content:space-between;gap:.25rem;flex-wrap:wrap}
+#timerConfig .timerConfigRow>div {display:grid;grid-template-columns:44px minmax(3.75rem,1fr) 44px;border:1px solid var(--bs-border);border-radius:11px;overflow:hidden}
+#timerConfig :is(input,button) {border:0;border-radius:0;padding:0;text-align:center;min-height:44px;font-size:1rem}
+#timerConfig input {appearance:textfield;width:4rem;font-variant-numeric:tabular-nums}
+#timerConfig input::-webkit-inner-spin-button {appearance:none}
+#timerConfig button {background:var(--bs-chrome-hover);color:var(--bs-accent);font-size:1.35rem}
+#timerConfig :focus-visible {outline-offset:-3px}
+#timerClock #timerTotal {display:none;font-variant-numeric:tabular-nums}
+#timerPresets button {font-size:.875rem;flex:auto;padding:.35rem}
+#timersView[data-mode=count] #timerConfig {grid-template-columns:repeat(3,minmax(0,1fr))}
+#timersView[data-mode=count] #timerConfig>div {flex-direction:column}
+
+#timersView[data-mode=interval] #timerStage #timerClock[data-phase=ready] :is(#timerDisplay,#timerPhase,#timerReset) {display:none}
+#timerStage #timerClock[data-phase=ready] #timerToggle {min-width:9rem}
+#timerStage #timerClock[data-phase=ready] .timerActions {margin:0}
+#timerStage #timerClock[data-phase=ready] #timerDisplay {margin-bottom:1rem}
+#timerPresentation[open] {width:100%;height:100dvh;max-height:100dvh;max-width:100%;padding:0;margin:0;border-radius:0;overscroll-behavior:contain}
+body:has(#timerPresentation[open]) {overflow:hidden}
+#timerPresentation[open] #timerClock {min-height:100%;border-radius:0;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:clamp(6px,1.7dvh,24px)}
+#timerPresentation .timerToolbar {margin-bottom:auto}
+#timerPresentation #timerPhase {margin:0;font-size:clamp(1.65rem,min(7vw,7dvh),5rem);line-height:1.1}
+#timerPresentation[open] #timerDisplay {font-size:min(31vw,36dvh);line-height:1}
+#timerPresentation #timerClock.longTime #timerDisplay {font-size:min(18vw,31dvh)}
+#timerPresentation #timerTrack {width:88%;height:12px;margin:0 auto}
+#timerPresentation :is(#timerCounts,#timerDetails) {font-size:clamp(1rem,min(4.5vw,3.8dvh),2.5rem);margin:0}
+#timerPresentation #timerClock .timerActions {margin:auto auto 0;width:min(100%,52rem);gap:.5rem}
+#timerPresentation #timerClock .timerActions button {flex:1 1 auto;min-width:0;min-height:52px;font-size:clamp(1rem,1.6vw,1.4rem)}
+#timerPresentation #timerClock #timerToggle {flex:2 1 auto}
+@media(max-width:720px){
+  #timersView #timerModes {display:grid;grid-template-columns:1fr 1fr 1.2fr;margin:.65rem 0;gap:2px}
+  #timersView #timerModes button {min-width:0;padding:4px 1px;font-size:clamp(.75rem,3.5vw,.9rem)}
+  #timerSettings {padding:.65rem;margin-top:.65rem}
+  #timerConfig,#timersView[data-mode=count] #timerConfig {grid-template-columns:1fr;gap:.35rem}
+  #timersView[data-mode=count] #timerConfig>div {flex-direction:row}
+  #timerConfig label {font-size:.85rem}
+  #timerPresets {gap:.3rem}
+  #timerPresets button {font-size:.78rem}
+  #timersView[data-mode=interval] #timerPresets {display:none}
+  #timerPresentation #timerClock[data-training=true] #timerReset {flex-basis:100%}
+  #timerPresentation #timerClock .timerActions button {padding:6px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #timerPresentation[open] #timerClock {gap:4px;padding-block:6px}
+  #timerPresentation #timerClock .timerActions button {min-height:44px;padding:4px 8px}
+  #timerPresentation #timerClock[data-training=true] #timerReset {flex-basis:auto}
+  #timerPresentation[open] #timerDisplay {font-size:30dvh}
+  #timerPresentation #timerTrack {height:6px}
+  #timerPresentation #timerPhase {font-size:6dvh}
+  #timerPresentation #timerDetails {gap:1rem}
+}
+
+#timerAudio {background:white;border:1px solid var(--bs-border);border-radius:14px;margin:0 0 .8rem;padding:0 1rem}
+#timerAudio summary {cursor:pointer;padding:.75rem 0;color:var(--bs-accent);font-weight:600;min-height:44px}
+.timerAudioGrid {display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:.65rem 1rem}
+.timerAudioGrid label {min-width:0;font-size:.95rem}
+#timerAudio .timerCheck {display:flex;align-items:center;gap:.55rem;min-height:44px}
+#timerAudio .timerCheck:last-child {grid-column:2/-1}
+#timerAudio input[type=checkbox] {width:19px;height:19px;min-height:0;margin:0;accent-color:var(--bs-accent)}
+.timerVolume {grid-template-columns:1fr auto}
+#timerVolume {grid-column:1/-1;min-width:0;margin:0;padding:0;accent-color:var(--bs-accent)}
+#timerPercent {font-variant-numeric:tabular-nums;color:var(--bs-accent)}
+#timerVoiceInfo {font-size:.875rem;color:var(--bs-header);margin:.35rem 0 .9rem}
+#timersView #timerTitle,#timersView #timerToggle,#timersView #timerPhase {font-weight:650}
+#timersView #timerClock #timerToggle {background:white;color:var(--bs-header);border:1px solid var(--bs-border)}
+#timersView #timerClock[data-phase=prep] #timerToggle {background:var(--bs-header);color:white;border-color:var(--bs-header)}
+#timerPresentation #timerClock #timerExpand {flex:0 0 44px;width:44px;min-height:44px;display:grid;place-items:center;padding:0}
+#timerPresentation #timerExpand::before {content:"";width:20px;height:20px;background:linear-gradient(currentColor,currentColor) left 6px top/2px 8px,linear-gradient(currentColor,currentColor) left top 6px/8px 2px,linear-gradient(currentColor,currentColor) right 6px bottom/2px 8px,linear-gradient(currentColor,currentColor) right bottom 6px/8px 2px;background-repeat:no-repeat}
+@media(max-width:720px){
+  #timerAudio {padding:0 .75rem}
+  .timerAudioGrid {grid-template-columns:minmax(0,1fr) auto;gap:.25rem .6rem}
+  #timerAudio .timerCheck,#timerAudio .timerCheck:last-child,.timerVolume {grid-column:1/-1}
+}
+
+#timerPresets:empty {display:none}
+#myTimers {margin-bottom:.8rem;border-bottom:1px solid var(--bs-border)}
+#myTimers summary {cursor:pointer;color:var(--bs-accent);font-weight:650;line-height:44px}
+#timerTemplateCount {font-weight:500}
+
+#timerTemplateList>div {display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;gap:4px;border-top:1px solid var(--bs-border)}
+#timerTemplateList button {padding:0;min-height:44px;border:0;color:var(--bs-accent);background:transparent}
+#timerTemplateList button:first-child {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;gap:2px 6px;padding:7px 3px;overflow-wrap:anywhere}
+#timerTemplateList button:first-child:hover,#timerTemplateList button:last-child:hover {background:var(--bs-library-tint)}
+#timerTemplateList strong {font-weight:650}
+#timerTemplateList small {grid-column:1;color:var(--bs-ink);font-weight:450;font-size:.83rem}
+#timerTemplateList span {grid-column:2;grid-row:1/3;font-variant-numeric:tabular-nums;font-size:.91rem}
+#timerTemplateList button:nth-child(2) {background:var(--bs-accent);color:white;border-radius:50%;font-size:1.05rem}
+#timerTemplateMenu {width:min(14rem,95vw)}
+#timerTemplateMenu button {display:block;width:100%;text-align:left;border:0;min-height:44px}
+#timerTemplateMenu button:last-child {color:var(--bs-error)}
+#timerSaveActions {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+#timerSaveActions button {flex:auto;min-height:44px;overflow-wrap:anywhere}
+#timerTemplateStatus:not(:empty) {margin-top:.5rem;color:var(--bs-accent);overflow-wrap:anywhere}
+@media(max-width:600px){
+  #timerTemplateList small {font-size:.77rem;grid-column:1/3}
+  #timerTemplateList span {grid-row:1}
+}
+
+
+#timerModes {margin-block:.65rem;background:white;border:1px solid var(--bs-chrome-border);border-radius:var(--bs-radius-card)}
+#timersView #timerTitle {font-weight:600}
+#timerModes button {min-height:53px}
+.timerSetupHeading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.1rem .6rem}
+#timerSetup h2 {font-size:1.15rem;font-weight:600;margin:0}
+#timerJump {display:none;font-size:.78rem;min-height:44px;padding:.1rem .2rem;background:transparent;border:0;color:var(--bs-accent)}
+#timersView[data-mode=interval] #timerConfig {grid-template-columns:1fr;gap:0}
+.timerConfigGroup {padding:.65rem 0;min-width:0}
+.timerConfigGroup + .timerConfigGroup {border-top:1px solid var(--bs-border)}
+.timerConfigGroup h3,.timerFlowSet h3 {margin:0;font-size:.86rem;font-weight:600}
+.timerConfigGroup p,#timerSummary {color:var(--bs-muted);font-size:.79rem;line-height:1.35}
+.timerConfigGroup p {margin:.12rem 0 .15rem}
+#timersView[data-mode=interval] .timerConfigRow {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:.1rem 0}
+#timerConfig .timerConfigRow label {display:block;line-height:1.25;margin:0;font-size:.85rem;font-weight:500}
+#timerConfig .timerConfigRow>div {grid-template-columns:44px 3.1rem 44px;border-radius:var(--bs-radius-control)}
+#timerConfig .timerConfigRow input {width:100%;background:white;color:var(--bs-ink)}
+#timerSetup [data-phase=work] {--timer-phase:var(--bs-timer-work)}
+#timerSetup [data-phase=rest] {--timer-phase:var(--bs-timer-rest)}
+#timerSetup [data-phase=break] {--timer-phase:var(--bs-timer-break)}
+#timerSetup [data-phase=prep] {--timer-phase:var(--bs-timer-prep)}
+#timerSetup [data-phase=cool] {--timer-phase:var(--bs-timer-neutral)}
+#timerConfig label[data-phase]::before {content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--timer-phase);margin-inline-end:.4rem;vertical-align:.1em}
+#timerPreviewPanel {min-width:0;border-top:1px solid var(--bs-border)}
+.timerPreviewBody {background:var(--bs-chrome-hover);border-radius:var(--bs-radius-control);padding:.55rem .65rem}
+#timerPreviewPanel summary,#timerAudio summary,#myTimers summary {min-height:44px;cursor:pointer;font-size:.9rem;font-weight:600;padding:.7rem 0;line-height:1.3}
+#timerLegend {display:flex;flex-wrap:wrap;gap:.25rem .75rem;color:var(--bs-muted);font-size:.76rem}
+#timerLegend span::before {content:"";display:inline-block;width:.62rem;height:.62rem;border-radius:2px;background:var(--timer-phase);margin-inline-end:.3rem}
+#timerFlow {display:grid;gap:.45rem}
+#timerLegend:not(:empty) {margin-top:.55rem}
+#timerFlow p {margin:0;color:var(--bs-muted);font-size:.79rem}
+.timerFlowSet {min-width:0}
+.timerFlowHeading {display:flex;justify-content:space-between;align-items:baseline;gap:.4rem}
+.timerFlowHeading span {color:var(--bs-muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.timerFlowPhases {display:flex;gap:2px;margin-top:.2rem}
+.timerFlowSegment {display:grid;place-items:center;min-width:2px;flex:1 0 0;height:1.55rem;background:var(--timer-phase);color:white;border-radius:4px;font-size:.72rem;font-weight:600}
+.timerFlowSegment[data-phase=work] {min-width:1.15rem}
+.timerFlowOmitted {padding-inline:.32rem;color:var(--bs-muted);font-size:.8rem}
+.timerFlowPhase {color:var(--bs-muted);font-size:.79rem;font-variant-numeric:tabular-nums}
+.timerFlowPhase::before {content:"";display:inline-block;width:.45rem;height:.45rem;margin-inline-end:.35rem;border-radius:50%;background:var(--timer-phase);vertical-align:.1em}
+#timerSummary,#timerTemplateCount,#timerSoundProfile {margin-inline-start:auto;color:var(--bs-muted);font-size:.78rem;font-weight:400}
+#timerPreviewPanel summary,#timerAudio summary,#myTimers summary {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .5rem;list-style:none}
+#timerPreviewPanel summary::-webkit-details-marker,#timerAudio summary::-webkit-details-marker,#myTimers summary::-webkit-details-marker {display:none}
+#timerPreviewPanel summary::after,#timerAudio summary::after,#myTimers summary::after {content:"";width:.4rem;height:.4rem;margin-inline:.2rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#timerPreviewPanel[open] summary::after,#timerAudio[open] summary::after,#myTimers[open] summary::after {transform:rotate(225deg)}
+#timerSettings #timerAudio {margin:.4rem 0 0;padding:0;border:0;border-radius:0;border-top:1px solid var(--bs-border);background:transparent}
+
+#timersView[data-mode=interval] #timerStage {margin-top:.45rem}
+#timersView[data-mode=interval] #timerStage #timerClock[data-phase=ready] {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.4rem;padding:.45rem .65rem;background:white;color:var(--bs-header);border:1px solid var(--bs-border);border-radius:var(--bs-radius-card);text-align:start}
+#timersView[data-mode=interval] #timerStage #timerClock[data-phase=ready] #timerTotal {display:grid;gap:.08rem;font-size:.76rem;color:var(--bs-muted)}
+#timerTotal strong {font-size:clamp(1.25rem,4vw,1.7rem);line-height:1.05;font-weight:650;color:var(--bs-header);overflow-wrap:anywhere}
+#timersView[data-mode=interval] #timerStage #timerClock[data-phase=ready] #timerToggle {min-width:0;min-height:44px;padding:.4rem .65rem;background:var(--bs-accent);color:white;border-color:var(--bs-accent);font-size:.88rem}
+#timerTemplates {margin-top:.35rem}
+#timerSaveActions {margin:0}
+#timerSaveActions button {flex:0 1 auto;background:transparent;border-color:transparent;color:var(--bs-accent);font-size:.85rem;font-weight:500}
+#myTimers {padding:0 .65rem;background:white;border:1px solid var(--bs-border);border-radius:var(--bs-radius-card)}
+#timerTemplateList strong {font-weight:600;font-size:.87rem}
+#timerTemplateList small {color:var(--bs-muted)}
+#timerTemplateList button:nth-child(2) {background:transparent;color:var(--bs-accent);border-radius:var(--bs-radius-control)}
+@media(max-width:739px){
+  #timerJump {display:inline-block}
+}
+#timersView[data-mode=interval] {max-width:48rem}
+#timersView[data-mode=interval] #timerPanel:has(#timerSaveActions:not([hidden])) {background:white;border:1px solid var(--bs-chrome-border);border-radius:var(--bs-radius-card);padding:clamp(.65rem,2vw,1.15rem)}
+#timersView[data-mode=interval] #timerSettings {margin:0;padding:0;border:0;background:transparent}
+#timersView[data-mode=interval] #timerStage #timerClock[data-phase=ready] {border-width:1px 0 0;border-radius:0;padding:.55rem 0}
+#timerSaveActions {justify-content:center}
+#timerTemplates {margin-top:.65rem}
+#myTimers {padding:0 .75rem;border:1px solid var(--bs-chrome-border);border-radius:var(--bs-radius-card)}
+#timerConfig .timerConfigRow>div {background:var(--bs-chrome-hover);border-color:transparent}
+#timerConfig .timerConfigRow input {background:transparent}

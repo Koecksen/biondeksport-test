@@ -1,0 +1,117 @@
+body:has(#groupsView:not([hidden])) {
+  background: var(--bs-chrome);
+  color: var(--bs-ink);
+}
+#groupsView .heading {
+  margin-bottom: var(--bs-space-3);
+}
+#groupsView .heading h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 580;
+  letter-spacing: -.025em;
+}
+#groupsView :is(button,input,select,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--bs-accent);
+  outline-offset: 2px;
+}
+.groupCard {
+  background: #fff;
+  border: 1px solid var(--bs-chrome-border);
+  border-radius: var(--bs-radius-card);
+  min-width: 0;
+}
+#groupSettings {
+  padding: var(--bs-space-3);
+  margin-bottom: var(--bs-space-3);
+}
+#groupsView .groupSelectRow {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 22rem);
+  gap: var(--bs-space-2);
+  padding: 0;
+}
+#groupSelectRow label { min-width: 0; }
+#groupSelectRow select { width: 100%; }
+#groupsView .groupAdminRow {
+  gap: var(--bs-space-2);
+  padding: 0;
+  border: 0;
+  margin-top: var(--bs-space-2);
+}
+.groupActions { display: flex; flex-wrap: wrap; gap: var(--bs-space-2); }
+.groupAdminRow .colorChooser summary, .groupMore summary {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid var(--bs-chrome-border);
+  border-radius: var(--bs-radius-control);
+  background: var(--bs-chrome);
+  font-size: .88rem;
+  font-weight: 570;
+  cursor: pointer;
+}
+.groupAdminRow .colorChooser summary::after, .groupMore summary::after {
+  content: "";
+  margin-left: 4px;
+  width: 6px;
+  height: 6px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.groupAdminRow details[open] > summary::after { transform: rotate(225deg); }
+.groupColorSwatch { flex: 0 0 12px; height: 12px; border-radius: 50%; }
+.groupMore[open] .groupActions { margin-top: var(--bs-space-2); }
+#groupInfo { margin: var(--bs-space-2) 0 0; font-size: .86rem; color: var(--bs-muted); }
+.groupRosterTitle { margin: var(--bs-space-4) 0 var(--bs-space-2); font-size: 1.05rem; font-weight: 630; }
+.groupRoster { display: grid; gap: var(--bs-space-4); }
+.groupClass { min-width: 0; }
+.groupMember {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  align-items: center;
+  gap: var(--bs-space-2);
+  padding: 5px 12px;
+  border-top: 1px solid var(--bs-chrome-border);
+}
+.groupIdentity { min-width: 0; }
+.groupProfileLink {
+  min-height: 34px;
+  max-width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  font-weight: 550;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.groupProfileLink:hover { color: var(--bs-accent); text-decoration: underline; }
+.groupIdentity .personTraits { padding-bottom: 4px; }
+.groupMember .fitPerson { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.groupMember .fitPerson label { min-width: 0; font-size: .76rem; color: var(--bs-muted); }
+.groupMember .fitPerson :is(select,input) { width: 100%; min-width: 0; padding: 5px 7px; color: var(--bs-ink); }
+.groupResults { padding: 0 var(--bs-space-3); }
+.groupResults > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--bs-accent);
+  font-weight: 630;
+}
+.groupResults .resultControls { margin: var(--bs-space-2) 0; }
+.groupResults .resultControls label { max-width: 100%; font-size: .82rem; }
+.groupResultsLegend { margin: 8px 0; color: var(--bs-muted); font-size: .8rem; }
+.groupResults .resultMatrix { max-width: 100%; margin-bottom: var(--bs-space-3); border: 1px solid var(--bs-chrome-border); border-radius: var(--bs-radius-control); }
+.groupResults .resultMatrix tr:first-child th { background: var(--bs-chrome); }
+.groupEmpty { margin: 0; color: var(--bs-muted); }
+
+@media screen and (max-width: 580px) {
+  #groupsView .heading { flex-direction: row; align-items: center; }
+  #groupsView .groupSelectRow { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .groupMember { grid-template-columns: minmax(0,1fr); gap: 3px; padding: 5px 10px 8px; }
+  .groupProfileLink { font-size: 16px; }
+  .groupActions button, .groupAdminRow summary { min-height: 44px; }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "id": "balance-runde",
+  "version": 3,
+  "status": "test",
+  "type": "stationen",
+  "title": "Balance-Runde",
+  "summary": "Drei kurze Gleichgewichtsaufgaben in Kleingruppen.",
+  "updated": "2026-12-16",
+  "added": "2026-12-01",
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "koordination"
+    ],
+    "coordination": [
+      "gleichgewicht"
+    ],
+    "organization": [
+      "kleingruppe",
+      "stationsbetrieb"
+    ],
+    "locations": [
+      "turnsaal"
+    ]
+  },
+  "minutes": 9,
+  "guide": {
+    "organization": "Drei Gruppen bilden. Jede Gruppe beginnt an einer anderen Station und wechselt nach zwei Minuten weiter."
+  },
+  "stations": [
+    {
+      "id": "liniengang",
+      "title": "Liniengang",
+      "text": "Auf einer Hallenlinie langsam vorwärts gehen. Ferse vor Fußspitze setzen."
+    },
+    {
+      "id": "einbeinstand",
+      "title": "Einbeinstand",
+      "text": "Auf einem Bein stehen und mit dem freien Fuß kleine Kreise zeichnen. Standbein wechseln."
+    },
+    {
+      "id": "spiegelbild",
+      "title": "Spiegelbild",
+      "text": "Paarweise gegenüberstehen. Eine Person zeigt langsame Gewichtsverlagerungen vor, die andere spiegelt sie. Rollen tauschen."
+    }
+  ],
+  "material": [],
+  "media": [
+    {
+      "file": "stationskarte.pdf",
+      "label": "Stationskarte · Liniengang (PDF)",
+      "id": "stationskarte",
+      "role": "stationskarte",
+      "target": "liniengang"
+    }
+  ]
+}

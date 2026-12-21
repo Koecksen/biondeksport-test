@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "id": "jonglieren-drei-ball-kaskade",
+  "version": 2,
+  "status": "freigegeben",
+  "type": "reihe",
+  "title": "Jonglieren – Drei-Ball-Kaskade",
+  "summary": "In sechs Schritten von der Grundhaltung zu abwechselnden Kreuzwürfen mit drei Bällen.",
+  "aliases": [
+    "Jonglieren lernen",
+    "Drei-Ball-Jonglage",
+    "Jonglierkaskade"
+  ],
+  "updated": "2026-12-16",
+  "sources": [
+    "Methodische Anregung: drei vom Nutzer bereitgestellte Kartenabbildungen „Jonglieren“ mit Grundhaltung, vorbereitenden Ballübungen und Kaskade."
+  ],
+  "rights": "Eigenständig formulierte Übungsreihe auf Grundlage der bereitgestellten methodischen Anregung.",
+  "goals": [
+    "Wurfhöhe und Fangpunkt kontrollieren.",
+    "Mit beiden Händen abwechselnd in gleichmäßigen Bögen werfen.",
+    "Die Drei-Ball-Kaskade beginnen und den Rhythmus über mehrere Würfe halten."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "koordination"
+    ],
+    "coordination": [
+      "rhythmisierung",
+      "differenzierung",
+      "kopplung",
+      "orientierung"
+    ],
+    "organization": [
+      "einzel"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "guide": {
+    "idea": "Zuerst einzelne Würfe kontrollieren, dann Kreuzwürfe verbinden und zur Drei-Ball-Kaskade steigern.",
+    "organization": "Alle üben einzeln mit Abstand. Den nächsten Schritt beginnen, sobald der aktuelle mit beiden Händen gelingt.",
+    "coaching": "Locker stehen und aus etwa Hüfthöhe werfen. Die Wurfbögen sollen ähnlich hoch sein und vor dem Körper bleiben. Den Blick ungefähr auf die höchsten Punkte der Bögen richten.",
+    "easier": "Mit Jongliertüchern üben, wenn die Flugzeit der Bälle anfangs zu kurz ist.",
+    "harder": "Die Kaskade mit der anderen Hand beginnen und die Zahl der kontrollierten Fänge steigern.",
+    "safety": "Weiche Bälle und ausreichend Abstand nutzen. Einen weggerollten Ball erst holen, wenn der Weg frei ist."
+  },
+  "steps": [
+    {
+      "id": "grundhaltung",
+      "title": "Grundhaltung",
+      "text": "Hüft- bis schulterbreit stehen. Schultern entspannen, Ellbogen nah am Körper beugen und die Handflächen etwa auf Hüfthöhe nach oben drehen."
+    },
+    {
+      "id": "ein-ball-senkrecht",
+      "title": "Einen Ball senkrecht werfen",
+      "text": "Einen Ball etwa bis Augenhöhe gerade nach oben werfen und mit derselben Hand weich fangen. Rechts und links üben."
+    },
+    {
+      "id": "zwei-baelle-senkrecht",
+      "title": "Rechts und links im Wechsel",
+      "text": "Je einen Ball in beiden Händen halten. Rechts senkrecht werfen und rechts fangen, dann links werfen und links fangen. Das Tempo allmählich angleichen. Wenn das gleichmäßig gelingt, den zweiten Wurf kurz vor dem ersten Fang starten. Auch links beginnen."
+    },
+    {
+      "id": "ein-ball-kreuzbogen",
+      "title": "Einen Ball im Kreuzbogen werfen",
+      "text": "Den Ball in einem Bogen vor dem Körper zur anderen Hand werfen. Annähernd auf Augenhöhe soll er seinen höchsten Punkt erreichen. Außen fangen, die Hand wieder leicht nach innen führen und zurückwerfen. Abwechselnd entsteht eine liegende Acht."
+    },
+    {
+      "id": "zwei-baelle-kreuzen",
+      "title": "Zwei Bälle tauschen",
+      "text": "Mit je einem Ball pro Hand beginnen. Den ersten Ball im Kreuzbogen werfen. Am höchsten Punkt den zweiten Ball aus der anderen Hand unter dem ersten hindurch zur Gegenseite werfen. Beide fangen und anhalten. Auf beiden Seiten beginnen."
+    },
+    {
+      "id": "drei-ball-kaskade",
+      "title": "Drei-Ball-Kaskade",
+      "text": "Zwei Bälle in eine Hand nehmen, einen in die andere. Mit der Hand beginnen, die zwei Bälle hält. Am höchsten Punkt jedes Bogens wirft die andere Hand ihren nächsten Ball unter dem fliegenden Ball hindurch. Zuerst drei Würfe und drei Fänge, dann die Folge schrittweise verlängern."
+    }
+  ],
+  "material": [
+    {
+      "name": "Weicher Jonglierball",
+      "quantity": 3,
+      "basis": "person"
+    }
+  ],
+  "media": [
+    {
+      "id": "jonglieren-drei-ball-kaskade-schritt-06",
+      "file": "jonglieren-drei-ball-kaskade-schritt-06-r006.png",
+      "label": "Drei-Ball-Kaskade – drei Kreuzwürfe in Folge",
+      "role": "bewegungsillustration",
+      "target": "drei-ball-kaskade"
+    },
+    {
+      "id": "jonglieren-drei-ball-kaskade-schritt-01",
+      "file": "jonglieren-drei-ball-kaskade-schritt-01-r001.png",
+      "label": "Grundhaltung",
+      "role": "bewegungsillustration",
+      "target": "grundhaltung"
+    },
+    {
+      "id": "jonglieren-drei-ball-kaskade-schritt-02",
+      "file": "jonglieren-drei-ball-kaskade-schritt-02-r001.png",
+      "label": "Einen Ball senkrecht werfen",
+      "role": "bewegungsillustration",
+      "target": "ein-ball-senkrecht"
+    },
+    {
+      "id": "jonglieren-drei-ball-kaskade-schritt-03",
+      "file": "jonglieren-drei-ball-kaskade-schritt-03-r001.png",
+      "label": "Rechts und links im Wechsel",
+      "role": "bewegungsillustration",
+      "target": "zwei-baelle-senkrecht"
+    },
+    {
+      "id": "jonglieren-drei-ball-kaskade-schritt-04",
+      "file": "jonglieren-drei-ball-kaskade-schritt-04-r001.png",
+      "label": "Einen Ball im Kreuzbogen werfen",
+      "role": "bewegungsillustration",
+      "target": "ein-ball-kreuzbogen"
+    },
+    {
+      "id": "jonglieren-drei-ball-kaskade-schritt-05",
+      "file": "jonglieren-drei-ball-kaskade-schritt-05-r001.png",
+      "label": "Zwei Bälle tauschen",
+      "role": "bewegungsillustration",
+      "target": "zwei-baelle-kreuzen"
+    }
+  ]
+}

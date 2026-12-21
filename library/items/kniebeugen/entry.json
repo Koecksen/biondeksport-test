@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 2,
+  "id": "kniebeugen",
+  "version": 2,
+  "status": "freigegeben",
+  "type": "uebung",
+  "title": "Kniebeugen",
+  "summary": "Beine und Gesäß mit dem eigenen Körpergewicht kräftigen. Aus dem Stand kontrolliert absenken und wieder aufrichten.",
+  "aliases": [
+    "Kniebeuge",
+    "Squat",
+    "Bodyweight Squat",
+    "Kniebeugen ohne Geräte",
+    "Eigengewichtstraining"
+  ],
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "sources": [
+    "Mayo Clinic, Squat exercise. https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/squat/vid-20084663",
+    "American Council on Exercise, Bodyweight Squat. https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "BiondekSport-Technikillustration r001, Zweiphasenfassung am 21.12.2026 freigegeben.",
+    "BiondekSport-Technikillustration r003, freigegeben am 2026-12-21 (Zweiphasenfassung mit Blickrichtung halblinks)."
+  ],
+  "goals": [
+    "Oberschenkel und Gesäß kräftigen.",
+    "Beim Beugen und Aufrichten Knie und Füße kontrolliert ausrichten."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "konditionstraining"
+    ],
+    "fitness": [
+      "kraft"
+    ],
+    "organization": [
+      "einzel"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "guide": {
+    "setup": "Etwa schulterbreit auf ebenem, rutschfestem Boden stehen. Die Fußspitzen zeigen leicht nach außen, beide Füße liegen vollständig auf. Die Arme hängen locker seitlich.",
+    "procedure": "1. Aus dem Stand Hüfte und Knie beugen. Das Gesäß nach hinten unten führen und die Arme für das Gleichgewicht nach vorne nehmen.\n2. Kontrolliert so weit absenken, wie die Füße flach am Boden bleiben und der Rücken stabil bleibt.\n3. Über beide Füße hochdrücken und in den aufrechten Stand zurückkehren. Die Arme wieder senken.",
+    "coaching": "Die Knie in Richtung der Fußspitzen führen.\nDie Fersen am Boden lassen und den Druck über den ganzen Fuß verteilen.\nDen Rücken in seiner natürlichen Haltung halten. Der Oberkörper darf sich nach vorne neigen.",
+    "stop": "Bei Schmerzen die Übung abbrechen."
+  },
+  "material": [],
+  "added": "2026-12-21",
+  "media": [
+    {
+      "id": "kniebeugen-hauptbild",
+      "file": "kniebeugen-r003.png",
+      "label": "Kniebeuge: aufrechter Stand und abgesenkte Position",
+      "role": "hauptvisualisierung"
+    }
+  ]
+}

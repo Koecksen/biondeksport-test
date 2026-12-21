@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "id": "liegestuetz",
+  "version": 3,
+  "status": "freigegeben",
+  "type": "uebung",
+  "title": "Liegestütz",
+  "added": "2026-12-21",
+  "updated": "2026-12-21",
+  "summary": "Brust, Schultern und Arme mit dem eigenen Körpergewicht kräftigen und die Körperlinie stabil halten.",
+  "aliases": ["Liegestütze", "Push-up", "Push-ups", "Knie-Liegestütz", "Liegestütz auf den Knien", "Eigengewichtstraining"],
+  "sources": [
+    "American Council on Exercise, Perfecting the Push-up for All Levels. https://www.acefitness.org/resources/pros/expert-articles/7265/perfecting-the-push-up-for-all-levels/",
+    "American Council on Exercise, Bent-Knee Push-Up. https://www.acefitness.org/resources/everyone/exercise-library/13/bent-knee-push-up/",
+    "BiondekSport-Technikillustration r001, freigegeben von Michael Köck am 21.12.2026."
+  ],
+  "goals": [
+    "Brust-, Schulter- und Armmuskulatur kräftigen.",
+    "Beim Absenken und Hochdrücken die Körperlinie stabil halten."
+  ],
+  "phases": ["hauptteil"],
+  "categories": {
+    "areas": ["konditionstraining"],
+    "fitness": ["kraft"],
+    "organization": ["einzel"],
+    "locations": ["turnsaal"],
+    "grades": ["5", "6", "7", "8", "9", "10", "11", "12"]
+  },
+  "guide": {
+    "setup": "Auf ebenem, rutschfestem Boden in den hohen Stütz gehen. Die Hände etwa schulterbreit oder etwas breiter aufsetzen, die Finger zeigen nach vorne. Die Fußspitzen stützen am Boden.",
+    "procedure": "1. Im hohen Stütz auf den Fußspitzen bleiben. Die Hände stehen etwa schulterbreit oder etwas breiter, die Finger zeigen nach vorne. Die Ellenbogen beugen und den Brustkorb kontrolliert Richtung Boden senken. Schultern und Becken bewegen sich gemeinsam.\n2. Den Boden wegdrücken und in den hohen Stütz zurückkehren. Die Arme wieder strecken.",
+    "coaching": "Bauch und Gesäß anspannen.\nKopf, Rumpf und Beine in einer Linie halten. Zum Boden blicken.\nDie Ellenbogen beim Absenken schräg nach hinten führen.\nNur so weit absenken, wie die Körperlinie stabil bleibt.",
+    "easier": "Liegestütz im Kniestütz: Beide Knie absetzen und die Schultern, Hüfte und Knie in einer Linie halten. Die Unterschenkel bleiben locker. Brustkorb und Becken gemeinsam absenken und sich wieder hochdrücken. Eine dünne, rutschfeste Matte kann die Knie polstern.",
+    "stop": "Bei Schmerzen die Übung abbrechen."
+  },
+  "material": [],
+  "media": [
+    {
+      "id": "liegestuetz-hauptbild",
+      "file": "liegestuetz-standard-r001.png",
+      "label": "Klassischer Liegestütz in oberer und abgesenkter Position",
+      "role": "hauptvisualisierung"
+    },
+    {
+      "id": "liegestuetz-kniestuetz",
+      "file": "liegestuetz-kniestuetz-r001.png",
+      "label": "Liegestütz im Kniestütz in oberer und abgesenkter Position",
+      "role": "vereinfachungsillustration"
+    }
+  ]
+}

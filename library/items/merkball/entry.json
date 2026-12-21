@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "id": "merkball",
+  "version": 1,
+  "status": "freigegeben",
+  "type": "spiel",
+  "title": "Merkball",
+  "summary": "Jede Person spielt für sich. Wer abgeworfen wurde, darf wieder mitspielen, sobald die Person, die sie abgeworfen hat, selbst abgeworfen wird.",
+  "aliases": [
+    "Merk-Ball",
+    "Jeder gegen jeden"
+  ],
+  "created": "2026-12-19",
+  "updated": "2026-12-19",
+  "added": "2026-12-19",
+  "sources": [
+    "Spielbeschreibung nach Michael Köck vom 19.12.2026. Abwurfregeln nach dem Bibliothekseintrag Völkerball, angepasst an das Einzelspiel.",
+    "Hauptbild: Projektillustration „Merkball im großen Turnsaal“ aus der BiondekSport-Illustration vom 19.12.2026, übernommen als r001."
+  ],
+  "rights": "Spielbeschreibung nach Nutzerangaben. Hauptbild für die BiondekSport-Unterrichtsbibliothek erstellt.",
+  "goals": [
+    "Gezielt werfen, fangen und ausweichen.",
+    "Das Spielgeschehen beobachten und sich merken, wer einen abgeworfen hat."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "abwurfspiele"
+    ],
+    "organization": [
+      "ganze-klasse"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "hallSize": [
+      "groer-turnsaal",
+      "kleiner-turnsaal"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "guide": {
+    "idea": "Alle spielen gegeneinander. Wer abgeworfen wird, merkt sich, von wem der Wurf kam, und beobachtet diese Person, um den Wiedereinstieg zu erkennen.",
+    "setup": "Den ganzen Turnsaal als Spielfläche nutzen und entlang einer vorher festgelegten Wand einen Wartebereich freihalten. Im großen Turnsaal ist das die Wand mit den Sprossenwänden. In anderen Hallen wird nach demselben Prinzip gespielt.",
+    "procedure": "Alle verteilen sich im Spielfeld. Die Runde beginnt mit zwei weichen Abwurfbällen.\nWer gültig abgeworfen wird, merkt sich die werfende Person und stellt sich an die festgelegte Wand.\nSobald diese Person selbst gültig abgeworfen wird, kehren alle von ihr abgeworfenen Wartenden direkt ins Spielfeld zurück.\nDie Lehrkraft beendet die Runde nach der vereinbarten Spielzeit per Pfiff. Bleibt nach dem Wiedereinstieg nur eine Person im Feld, endet die Runde vorzeitig und diese Person gewinnt.",
+    "rules": "Mit dem Ball sind höchstens drei Schritte erlaubt.\nEin Abwurf zählt nur, wenn der Ball vorher weder Boden noch Wand oder Gerät berührt hat.\nWer den Ball direkt fängt, bleibt im Spiel.\nKopftreffer zählen wie andere Körpertreffer.",
+    "variations": "Mit einem, drei oder mehr Bällen spielen. Zwei Bälle sind die Empfehlung.",
+    "safety": "Weiche Abwurfbälle verwenden. Abstand beim Werfen halten und gezielte Würfe auf den Kopf vermeiden. Den Wartebereich von Würfen und Laufwegen freihalten."
+  },
+  "hallSetups": [
+    {
+      "planId": "merkball-turnsaal-gross",
+      "preset": "school",
+      "notes": "Den ganzen Turnsaal nutzen. Der Wartebereich liegt an der Sprossenwand (Westwand).",
+      "items": [
+        {
+          "id": "merkball-spielfeld",
+          "kind": "zone",
+          "x": 12.3,
+          "y": 7.75,
+          "z": 0,
+          "end": 0,
+          "height": 0.01,
+          "angle": 0,
+          "length": 24.6,
+          "width": 12.5,
+          "label": "Spielfeld",
+          "color": "#4386ce"
+        },
+        {
+          "id": "merkball-wartebereich",
+          "kind": "zone",
+          "x": 12.3,
+          "y": 0.75,
+          "z": 0,
+          "end": 0,
+          "height": 0.01,
+          "angle": 0,
+          "length": 24.6,
+          "width": 1.5,
+          "label": "Wartebereich",
+          "color": "#d9a932"
+        }
+      ]
+    }
+  ],
+  "material": [
+    {
+      "name": "Weicher Abwurfball",
+      "quantity": 2,
+      "basis": "total"
+    }
+  ],
+  "media": [
+    {
+      "id": "merkball-hauptbild",
+      "file": "merkball-r001.png",
+      "label": "Merkball im großen Turnsaal mit zwei Bällen, Wartebereich und Wiedereinstieg",
+      "role": "hauptvisualisierung",
+      "hallSize": "groer-turnsaal"
+    }
+  ]
+}

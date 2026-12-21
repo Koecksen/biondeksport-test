@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "id": "unterarmstuetz",
+  "version": 1,
+  "status": "freigegeben",
+  "type": "uebung",
+  "title": "Unterarmstütz (Plank)",
+  "summary": "Den Rumpf kräftigen und die Körperlinie im Stütz auf Unterarmen und Fußspitzen stabil halten.",
+  "aliases": [
+    "Plank",
+    "Front Plank",
+    "Unterarmstütz",
+    "Rumpfstabilität",
+    "Eigengewichtstraining"
+  ],
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "sources": [
+    "American Council on Exercise, Front Plank. https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/",
+    "BiondekSport-Technikillustration r001, freigegeben am 2026-12-21 (Im Chat gezeigte Einzelpose)."
+  ],
+  "goals": [
+    "Die Rumpfmuskulatur kräftigen.",
+    "Die Körperlinie im Unterarmstütz bei ruhiger Atmung stabil halten."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "konditionstraining"
+    ],
+    "fitness": [
+      "kraft"
+    ],
+    "organization": [
+      "einzel"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "guide": {
+    "setup": "In Bauchlage die Unterarme parallel auflegen. Die Ellenbogen liegen direkt unter den Schultern. Die Beine strecken und die Fußspitzen aufstellen.",
+    "procedure": "1. Über Unterarme und Fußspitzen abstützen. Rumpf und Becken anheben, bis Schultern, Hüfte und Fersen eine Linie bilden.\n2. Die Position halten und ruhig weiteratmen. Danach kontrolliert absenken.",
+    "coaching": "Bauch und Gesäß anspannen.\nDas Becken auf Höhe der Körperlinie halten.\nDen Blick zum Boden richten und den Nacken in Verlängerung der Wirbelsäule halten.",
+    "safety": "Auf rutschfestem Boden üben. Eine dünne, rutschfeste Matte kann die Unterarme polstern.",
+    "stop": "Bei Schmerzen oder wenn die Körperlinie nicht mehr gehalten werden kann, kontrolliert absetzen."
+  },
+  "material": [],
+  "media": [
+    {
+      "id": "unterarmstuetz-hauptbild",
+      "file": "unterarmstuetz-r001.png",
+      "label": "Unterarmstütz in der Halteposition",
+      "role": "hauptvisualisierung"
+    }
+  ],
+  "added": "2026-12-21"
+}

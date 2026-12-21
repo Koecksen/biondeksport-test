@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 2,
+  "id": "schnelligkeitsparcours",
+  "version": 1,
+  "status": "freigegeben",
+  "type": "parcours",
+  "title": "Schnelligkeitsparcours",
+  "summary": "Zwei Personen absolvieren gleichzeitig die gelbe und die blaue Bahn des Beispielparcours. Gemessen wird die Zeit bis zum Berühren des Zielweichbodens.",
+  "aliases": [
+    "Tempo-Parcours",
+    "Parcours auf Zeit",
+    "Schnelligkeitsparcours mit Zeitmessung"
+  ],
+  "updated": "2026-12-16",
+  "sources": [
+    "Ablauf nach Michael Köck. Beispielaufbau aus dem gespeicherten Hallenplan a46028b4-43dc-48ff-97cb-8c532296e82a."
+  ],
+  "goals": [
+    "Den Parcours schnell absolvieren und bei Richtungswechseln die Kontrolle behalten."
+  ],
+  "phases": [
+    "hauptteil"
+  ],
+  "categories": {
+    "areas": [
+      "laufspiel",
+      "koordination"
+    ],
+    "fitness": [
+      "schnelligkeit"
+    ],
+    "coordination": [
+      "orientierung",
+      "umstellung"
+    ],
+    "organization": [
+      "kleingruppe"
+    ],
+    "locations": [
+      "turnsaal"
+    ],
+    "hallSize": [
+      "groer-turnsaal"
+    ],
+    "grades": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "guide": {
+    "idea": "Den Beispielparcours auf der eigenen Bahn so schnell wie möglich absolvieren.",
+    "organization": "Zwei Personen laufen gleichzeitig. Eine Schülerin oder ein Schüler misst beide Zeiten mit zwei Stoppuhren, nach Möglichkeit eine nicht mitturnende Person. Sonst Dreiergruppen bilden und die Rollen wechseln. Wer nicht dran ist, wartet entlang der Nordwand.",
+    "setup": "Den gespeicherten Beispielaufbau im großen Turnsaal verwenden. Der Start liegt bei den Stangen auf der Westseite, im Plan rechts oben.",
+    "procedure": "Bei den beiden oberen Stangen auf der Westseite starten und gerade zu den Langbänken laufen.\nUnter dem Weichboden auf den Langbänken hindurchkrabbeln.\nUm die nächste Stange der eigenen Farbe laufen und beide Rollmatten überqueren.\nUm die nächste Stange der eigenen Farbe laufen und über den Kasten der eigenen Bahn steigen.\nÜber den Käseblock zum Zielweichboden. Sobald die laufende Person den Zielweichboden berührt, endet ihre Zeit.",
+    "rules": "Auf der zugeteilten Bahn bleiben.\nFür beide LäuferInnen die Zeit getrennt erfassen.",
+    "variations": "Der hinterlegte Aufbau ist ein Beispiel. Strecke und Geräte können an die Gruppe angepasst werden.",
+    "safety": "Führung der Laufbahnen, Unterquerung und Zielbereich vor der Durchführung am realen Aufbau prüfen."
+  },
+  "hallSetups": [
+    {
+      "planId": "a46028b4-43dc-48ff-97cb-8c532296e82a",
+      "preset": "school",
+      "items": [
+        {
+          "id": "bbfaef3b-c09a-47b9-95f5-b57d8b3a5df8",
+          "kind": "plasticRod",
+          "x": 21.3,
+          "y": 1.5,
+          "z": 0,
+          "end": 0,
+          "height": 1.2,
+          "angle": 0,
+          "color": "#ebc835",
+          "label": "",
+          "moveOrder": 8,
+          "arrangement": "slalom",
+          "length": 0.23,
+          "width": 0.23
+        },
+        {
+          "id": "a6e5db25-5a7a-4a21-aaa9-226dec4e8591",
+          "kind": "plasticRod",
+          "x": 21.3,
+          "y": 2.5,
+          "z": 0,
+          "end": 0,
+          "height": 1.2,
+          "angle": 0,
+          "color": "#4677aa",
+          "label": "",
+          "moveOrder": 7,
+          "arrangement": "slalom",
+          "length": 0.23,
+          "width": 0.23
+        },
+        {
+          "id": "e95c62d6-c680-4a78-b79c-2152793654c4",
+          "kind": "plasticRod",
+          "x": 2.3,
+          "y": 4.3,
+          "z": 0,
+          "end": 0,
+          "height": 1.2,
+          "angle": -90,
+          "color": "#ebc835",
+          "label": "",
+          "moveOrder": 54,
+          "arrangement": "slalom",
+          "length": 0.23,
+          "width": 0.23
+        },
+        {
+          "id": "ce0d86da-48b3-4239-8118-c530c163f931",
+          "kind": "plasticRod",
+          "x": 3.3,
+          "y": 4.3,
+          "z": 0,
+          "end": 0,
+          "height": 1.2,
+          "angle": -90,
+          "color": "#4677aa",
+          "label": "",
+          "moveOrder": 54,
+          "arrangement": "slalom",
+          "length": 0.23,
+          "width": 0.23
+        },
+        {
+          "id": "uid-38613036663962332d383739642d343930622d613138342d313864323932303139333634",
+          "kind": "foldBlue",
+          "x": 12.3,
+          "y": 2.5,
+          "z": 0,
+          "end": 0,
+          "height": 0.03,
+          "angle": 0,
+          "color": "#23375e",
+          "label": "",
+          "moveOrder": 18,
+          "foldPose": "flat",
+          "length": 5,
+          "width": 1
+        },
+        {
+          "id": "d2c408c5-a3b0-424d-a285-1fd24738ef75",
+          "kind": "foldGold",
+          "x": 12.3,
+          "y": 1.2999999999999994,
+          "z": 0,
+          "end": 0,
+          "height": 0.03,
+          "angle": 0,
+          "color": "#d9a932",
+          "label": "",
+          "moveOrder": 18,
+          "foldPose": "flat",
+          "length": 5,
+          "width": 1
+        },
+        {
+          "id": "bceadf96-b56a-41fc-91df-fc1413762324",
+          "kind": "bench",
+          "x": 12.3,
+          "y": 0.7,
+          "z": 0,
+          "end": 0,
+          "height": 0.38,
+          "angle": 0,
+          "color": "#cb964f",
+          "label": "",
+          "schoolDevice": true,
+          "moveOrder": 25
+        },
+        {
+          "id": "ce680e11-d883-442b-981e-bbc19be99f06",
+          "kind": "bench",
+          "x": 12.3,
+          "y": 1.9,
+          "z": 0,
+          "end": 0,
+          "height": 0.38,
+          "angle": 0,
+          "color": "#cb964f",
+          "label": "",
+          "schoolDevice": true,
+          "moveOrder": 23
+        },
+        {
+          "id": "uid-36313539663330642d313935622d343236632d383630652d333739313131363138383735",
+          "kind": "bench",
+          "x": 12.299999999999999,
+          "y": 3.1,
+          "z": 0,
+          "end": 0,
+          "height": 0.38,
+          "angle": 0,
+          "color": "#cb964f",
+          "label": "",
+          "schoolDevice": true,
+          "moveOrder": 30
+        },
+        {
+          "id": "c915aaf3-cb06-400d-a758-50c27fc1c364",
+          "kind": "bench",
+          "x": 12.3,
+          "y": 0.7,
+          "z": 0.38,
+          "end": 0.38,
+          "height": 0.38,
+          "angle": 0,
+          "color": "#cb964f",
+          "label": "",
+          "schoolDevice": true,
+          "moveOrder": 31
+        },
+        {
+          "id": "uid-36663734356630642d383138612d343934322d616163312d336662363562343533316461",
+          "kind": "bench",
+          "x": 12.3,
+          "y": 1.9,
+          "z": 0.38,
+          "end": 0.38,
+          "height": 0.38,
+          "angle": 0,
+          "color": "#cb964f",
+          "label": "",
+          "schoolDevice": true,
+          "moveOrder": 29
+        },
+        {
+          "id": "d3e160f6-f18e-403b-93d1-2e1d1c44c67b",
+          "kind": "bench",
+          "x": 12.3,
+          "y": 3.1,
+          "z": 0.38,
+          "end": 0.38,
+          "height": 0.38,
+          "angle": 0,
+          "color": "#cb964f",
+          "label": "",
+          "schoolDevice": true,
+          "moveOrder": 30
+        },
+        {
+          "id": "uid-35316533663130642d383932612d343462342d626336392d373633343066376233626534",
+          "kind": "pad",
+          "x": 12.3,
+          "y": 1.8,
+          "z": 0.8,
+          "end": 0.8,
+          "height": 0.3,
+          "angle": 90,
+          "color": "#096caf",
+          "label": "",
+          "moveOrder": 34
+        },
+        {
+          "id": "uid-36396538376635612d353138662d343135372d386335322d626136373936323039636561",
+          "kind": "rollLong",
+          "x": 10.9,
+          "y": 7,
+          "z": 0,
+          "end": 0,
+          "height": 0.75,
+          "angle": 90,
+          "color": "#ce9b39",
+          "label": "",
+          "moveOrder": 46,
+          "width": 0.75,
+          "length": 2,
+          "rollPose": "lying"
+        },
+        {
+          "id": "c08a76b8-e098-4c21-9484-a237e41cdb01",
+          "kind": "rollLong",
+          "x": 13.7,
+          "y": 7,
+          "z": 0,
+          "end": 0,
+          "height": 0.75,
+          "angle": 90,
+          "color": "#ce9b39",
+          "label": "",
+          "moveOrder": 45,
+          "width": 0.75,
+          "length": 2,
+          "rollPose": "lying"
+        },
+        {
+          "id": "b1c5c598-61b8-4c34-9fea-cd38365dfd69",
+          "kind": "mat",
+          "x": 11.8,
+          "y": 7,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 41
+        },
+        {
+          "id": "a5e55918-19bb-4bed-8a0a-58fd08c78972",
+          "kind": "mat",
+          "x": 12.8,
+          "y": 7,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 44
+        },
+        {
+          "id": "e2bb481a-36e3-4b9d-9fd0-dd162da44eb8",
+          "kind": "mat",
+          "x": 10,
+          "y": 7,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 48
+        },
+        {
+          "id": "uid-37663537333235392d333536302d343863392d626130622d636130353061393834373535",
+          "kind": "mat",
+          "x": 14.6,
+          "y": 7,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 50
+        },
+        {
+          "id": "uid-36323434636330642d336632392d346130642d626537392d313333626232313339653861",
+          "kind": "plasticRod",
+          "x": 20.3,
+          "y": 9.9,
+          "z": 0,
+          "end": 0,
+          "height": 1.2,
+          "angle": -90,
+          "color": "#ebc835",
+          "label": "",
+          "moveOrder": 53,
+          "arrangement": "slalom",
+          "length": 0.23,
+          "width": 0.23
+        },
+        {
+          "id": "uid-36656565343633622d643832612d343431392d396663642d386636353161346631636136",
+          "kind": "plasticRod",
+          "x": 21.3,
+          "y": 9.9,
+          "z": 0,
+          "end": 0,
+          "height": 1.2,
+          "angle": -90,
+          "color": "#4677aa",
+          "label": "",
+          "moveOrder": 53,
+          "arrangement": "slalom",
+          "length": 0.23,
+          "width": 0.23
+        },
+        {
+          "id": "uid-32636437333639382d326533372d343363662d613433652d393962646638303933353261",
+          "kind": "cheese",
+          "x": 4.8,
+          "y": 11.9,
+          "z": 0,
+          "end": 0,
+          "height": 0.8,
+          "angle": 90,
+          "color": "#f6cf16",
+          "label": "",
+          "moveOrder": 65
+        },
+        {
+          "id": "uid-39393866393733342d343065382d343962382d383332312d363966623761313361373938",
+          "kind": "pad",
+          "x": 2.8,
+          "y": 11.9,
+          "z": 0,
+          "end": 0,
+          "height": 0.3,
+          "angle": 0,
+          "color": "#096caf",
+          "label": "",
+          "moveOrder": 64
+        },
+        {
+          "id": "uid-34313064353839382d323735652d343938342d393738312d616339343430636564613135",
+          "kind": "mat",
+          "x": 0.8,
+          "y": 11.9,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 62
+        },
+        {
+          "id": "f2d82249-2a80-4756-95e0-17d802046dd3",
+          "kind": "box",
+          "x": 12.3,
+          "y": 10.9,
+          "z": 0,
+          "end": 0,
+          "height": 1.1,
+          "angle": 90,
+          "color": "#bd854c",
+          "label": "",
+          "schoolDevice": true,
+          "length": 1.3,
+          "width": 0.93,
+          "moveOrder": 70
+        },
+        {
+          "id": "uid-38653762666266342d343130642d343932352d393966662d633735373964373061666530",
+          "kind": "box",
+          "x": 12.3,
+          "y": 12.6,
+          "z": 0,
+          "end": 0,
+          "height": 1.1,
+          "angle": 90,
+          "color": "#bd854c",
+          "label": "",
+          "schoolDevice": true,
+          "length": 1.3,
+          "width": 0.93,
+          "moveOrder": 76
+        },
+        {
+          "id": "ae50af37-6f67-4f96-9c4c-551416a078e3",
+          "kind": "mat",
+          "x": 11.4,
+          "y": 10.7,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 75
+        },
+        {
+          "id": "uid-38353339323832302d333936622d343464632d616163612d336361333335643231333063",
+          "kind": "mat",
+          "x": 11.4,
+          "y": 12.8,
+          "z": 0,
+          "end": 0,
+          "height": 0.08,
+          "angle": 90,
+          "color": "#c33e50",
+          "label": "",
+          "moveOrder": 75
+        }
+      ],
+      "settings": {}
+    }
+  ],
+  "material": [
+    {
+      "name": "Kunststoffstange",
+      "quantity": 6,
+      "basis": "total",
+      "inventoryId": "plasticRod"
+    },
+    {
+      "name": "Lange blaue Faltmatte",
+      "quantity": 1,
+      "basis": "total",
+      "inventoryId": "foldBlue"
+    },
+    {
+      "name": "Lange goldgelbe Faltmatte",
+      "quantity": 1,
+      "basis": "total",
+      "inventoryId": "foldGold"
+    },
+    {
+      "name": "Langbank",
+      "quantity": 6,
+      "basis": "total",
+      "inventoryId": "bench"
+    },
+    {
+      "name": "Weichboden",
+      "quantity": 2,
+      "basis": "total",
+      "inventoryId": "pad"
+    },
+    {
+      "name": "Lange Rollmatte",
+      "quantity": 2,
+      "basis": "total",
+      "inventoryId": "rollLong"
+    },
+    {
+      "name": "Turnmatte",
+      "quantity": 7,
+      "basis": "total",
+      "inventoryId": "mat"
+    },
+    {
+      "name": "Käseblock",
+      "quantity": 1,
+      "basis": "total",
+      "inventoryId": "cheese"
+    },
+    {
+      "name": "Turnkasten",
+      "quantity": 2,
+      "basis": "total",
+      "inventoryId": "box"
+    },
+    {
+      "name": "Stoppuhr",
+      "quantity": 2,
+      "basis": "total"
+    }
+  ],
+  "media": [
+    {
+      "id": "schnelligkeitsparcours-hauptbild",
+      "file": "schnelligkeitsparcours-r002.png",
+      "label": "Schnelligkeitsparcours – Gelbe und blaue Bahn",
+      "role": "hauptvisualisierung",
+      "hallSize": "groer-turnsaal"
+    }
+  ]
+}

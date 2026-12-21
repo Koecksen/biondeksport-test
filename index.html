@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#133e34"><title>BiondekSport · Anwesenheit</title><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="styles/theme.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="styles/timers.css"><script src="vendor/jszip.min.js" defer></script><script src="lists.js" defer></script><script src="statistics.js" defer></script><script src="groups.js" defer></script><script src="schedule.js" defer></script><script src="dashboard.js" defer></script><script src="views.js" defer></script><script src="klugfit.js" defer></script><script src="performances.js" defer></script><script defer src="core/dom.js"></script><script defer src="timer-audio.js"></script><script defer src="timers.js"></script><link rel="stylesheet" href="hall.css"><script defer src="library/halls.js"></script><script defer src="modules/hall-library.js"></script><script defer src="hall.js"></script><script src="teams.js" defer></script><script src="competition.js" defer></script><script src="tournament-ui.js" defer></script><link rel="stylesheet" href="styles/planner.css"><script defer src="core/version.js"></script><script defer src="core/model.js"></script><script defer src="core/storage.js"></script><script defer src="core/offline.js"></script><script defer src="modules/transfer.js"></script><script defer src="core/demo.js"></script><link rel="stylesheet" href="styles/students.css"><script defer src="modules/student-development.js"></script><script defer src="modules/student-report.js"></script><script defer src="modules/students.js"></script><link rel="stylesheet" href="styles/library.css"><script defer src="modules/library-print.js"></script><script defer src="modules/library.js"></script><link rel="stylesheet" href="styles/home.css"><link rel="stylesheet" href="styles/lesson.css"><link rel="stylesheet" href="styles/groups.css"><script defer src="modules/home.js"></script><link rel="stylesheet" href="styles/test-catalog.css"><script defer src="modules/test-catalog.js"></script><link rel="stylesheet" href="styles/mobile.css"><script defer src="modules/mobile.js"></script><link rel="stylesheet" href="styles/offers.css"><script defer src="modules/offers-research.js"></script><script defer src="modules/offers.js"></script><script src="app.js" defer></script></head>
+<body>
+<aside id="appChrome" aria-label="BiondekSport">
+<div class="appBrand"><strong>BiondekSport</strong><button id="navToggle" type="button" aria-controls="appNavigation" aria-expanded="true" aria-label="Seitenleiste einklappen" title="Seitenleiste einklappen"></button></div>
+<nav id="appNavigation" aria-label="Hauptbereiche">
+<button id="tabHome">Start</button>
+<div class="appNavGroup"><span>Unterricht</span>
+<button id="tabToday">Tagesübersicht</button><button id="tabLibrary">Unterrichtsbibliothek</button><button id="tabHall">Hallenplaner</button>
+</div>
+<div class="appNavGroup"><span>Verwaltung</span>
+<button id="tabGroups">Gruppen</button><button id="tabPeople">SchülerInnen</button><button id="tabTests">Leistungstests</button>
+</div>
+<div class="appNavGroup"><span>Werkzeuge</span><button id="tabTimers">Uhren</button><button id="tabTournaments">Turnierplaner</button><button id="tabOffers">Externe Sportangebote</button></div>
+<button id="navTransfer">Daten &amp; Export</button>
+</nav>
+<div class="appOffline"><span id="offline" role="status">Offlinebetrieb wird geprüft …</span></div>
+</aside>
+<nav id="mobileNavigation" aria-label="Schnellzugriff">
+<button data-nav="tabHome">Start</button><button data-nav="tabToday">Heute</button>
+<button data-nav="tabLibrary">Bibliothek</button><button id="mobileMore" aria-haspopup="dialog" aria-controls="moreNavigation">Mehr</button>
+</nav>
+<dialog id="moreNavigation" aria-labelledby="moreTitle">
+<h2 id="moreTitle">Weitere Bereiche</h2>
+<div class="moreLinks">
+<button data-nav="tabHall">Hallenplaner</button><button data-nav="tabGroups">Gruppen</button>
+<button data-nav="tabPeople">SchülerInnen</button><button data-nav="tabTests">Leistungstests</button>
+<button data-nav="tabTimers">Uhren</button><button data-nav="tabTournaments">Turnierplaner</button><button data-nav="navTransfer">Daten &amp; Export</button>
+<button data-nav="tabOffers">Externe Sportangebote</button>
+</div>
+<button type="button" data-close>Schließen</button>
+</dialog>
+<main>
+
+<div id="filterHost"><section id="filterBar" aria-label="Schuljahr und Filter">
+<label>Schuljahr<select id="schoolYear"></select></label>
+<div id="dayFilters">
+<label>Zu Datum springen<input type="date" id="jumpDate"></label>
+<details class="classFilter"><summary id="classSummary">Klassenfilter · Alle Klassen</summary><div class="classOptions"><div id="classChoices"></div><button id="allClasses" type="button">Alle Klassen anzeigen</button></div></details>
+<label class="openCheckFilter"><input type="checkbox" id="openChecks">Nur offene Kontrollen</label>
+</div></section></div>
+<p id="appError" role="alert"></p>
+<section id="homeView" aria-labelledby="homeTitle">
+<h1 id="homeTitle" tabindex="-1">Übersicht</h1>
+<div id="homeCards"></div>
+</section>
+<section id="tournamentsView" hidden aria-label="Turnierplaner">
+<div id="standalonePlanner"></div>
+</section>
+<section id="offersView" hidden aria-label="Externe Sportangebote"></section>
+<section id="libraryView" hidden aria-label="Unterrichtsbibliothek">
+<div id="libHome"><h1>Unterrichtsbibliothek</h1>
+<div class="libSearch"><span aria-hidden="true"></span><input id="libHomeSearch" type="search" aria-label="Inhalte suchen" placeholder="Was möchtest du unterrichten?"></div>
+<label class="libCheck libDraftToggle" id="libHomeDraftWrap" hidden><input id="libHomeDrafts" type="checkbox"> Entwürfe anzeigen</label>
+<div id="libShortcuts" class="libTiles shortcuts"></div>
+<h2>Nach Inhaltstyp entdecken</h2><div id="libTypes" class="libTiles"></div>
+<h2>Nach Sportart entdecken</h2><div id="libAreas" class="homeChips"></div>
+<div class="libBar"><h2>Zuletzt hinzugefügt</h2><button id="libNewest">Alle anzeigen</button></div><div id="libNewRows"></div>
+<div id="libPersonalRows"></div></div>
+<div id="libCollections" hidden><button class="libHomeBack">← Zur Bibliothek</button><div class="libBar"><h1>Meine Sammlungen</h1><button id="libCreate">+ Sammlung</button></div><div id="libCollectionRows"></div></div>
+<dialog id="libEdit"><form id="libEditForm"><h2>Sammlung bearbeiten</h2><label>Name<input id="libName" maxlength="80" required></label><label>Beschreibung<textarea id="libDesc" maxlength="400"></textarea></label><label>Symbol<select id="libSymbol"></select></label><label>Farbe<select id="libColor"></select></label><div class="actions"><button type="button" id="libCancel">Abbrechen</button><button>Speichern</button></div></form></dialog>
+<dialog id="libGallery" aria-label="Bildgalerie">
+<div class="libGalleryBar"><p id="libGalleryCaption" role="status"></p><button id="libGalleryClose" type="button" autofocus>Schließen</button></div>
+<img id="libGalleryImage" alt="">
+<div class="libGalleryBar"><button id="libGalleryPrev" type="button">← Voriges Bild</button><button id="libGalleryNext" type="button">Nächstes Bild →</button></div>
+</dialog>
+<div id="libraryBrowse" hidden><button class="libHomeBack">← Zur Bibliothek</button>
+<div class="libBar"><h1 id="libraryTitle">Alle Inhalte</h1><button id="libWipe" hidden>Verlauf leeren</button></div>
+<div class="libTools">
+<div class="libSearch"><span aria-hidden="true"></span><input type="search" id="librarySearch" aria-label="Bibliothek durchsuchen" placeholder="Titel, Lernziel oder Material suchen"><button id="libraryErase" aria-label="Suchanfrage löschen" hidden>×</button></div>
+<label class="libCheck libDraftToggle" id="libBrowseDraftWrap" hidden><input id="libBrowseDrafts" type="checkbox"> Entwürfe anzeigen</label>
+<div id="libFilters" class="libFilterBar" role="group" aria-label="Filter">
+<div id="libraryType"></div><div id="libraryArea"></div><div id="libraryPhase"></div>
+<details id="libDuration" name="library-filter">
+<summary>Dauer</summary>
+<div class="libFilterPanel libDurationPanel">
+<div class="libDurationTop"><label for="libRange">Maximale Dauer</label><output id="libMinutesStatus" for="libRange libraryMinutes">Keine Begrenzung</output></div>
+<input id="libRange" type="range" min="1" max="90" value="90">
+<div class="libDurationFields"><label>Minuten <input type="number" min="1" step="1" id="libraryMinutes" placeholder="–"></label><button type="button" id="libDurationClear" disabled>Ohne Begrenzung</button></div>
+</div>
+</details>
+<details id="libraryExtra" name="library-filter"><summary aria-controls="libExtraPanel" aria-expanded="false">Weitere Filter</summary></details><div id="libExtraPanel" class="libraryFilters libFilterPanel"><div id="libraryTag"></div><div id="libRequired"></div><div id="libGoals"></div><label id="libGroupRow" hidden>Gruppengröße<input type="range" min="1" id="libGroupRange"><input type="number" min="1" id="libGroupSize" placeholder="Personen"></label><div id="libraryEquipment"></div><label id="libraryPrintWrap" class="libCheck"><input id="libraryPrint" type="checkbox"> Mit Druckmaterial</label></div>
+</div>
+<div id="libraryActive" hidden><div id="libraryChips"></div><button id="libraryClear">Alles zurücksetzen</button></div>
+</div>
+<div class="libResultBar"><p id="libraryCount" role="status"></p><div class="libResultControls"><select id="libSort" aria-label="Sortierung"><option value="rank">Relevanz</option><option value="az">Titel A–Z</option><option value="za">Titel Z–A</option><option value="short">Dauer aufsteigend</option><option value="long">Dauer absteigend</option><option value="new">Zuletzt hinzugefügt</option><option value="recent">Zuletzt geöffnet</option></select><div class="libSwitch" role="group" aria-label="Darstellung"><button id="libraryGrid" aria-pressed="true">Karten</button><button id="libraryList" aria-pressed="false">Liste</button><button id="libTable">Tabelle</button></div><select id="libCardDensity" aria-label="Kartendichte" hidden><option value="large">Groß</option><option value="standard" selected>Standard</option><option value="compact">Kompakt</option></select></div></div>
+<p id="libraryEmpty" hidden>Ändere den Suchbegriff oder entferne einen Filter.</p>
+<div id="libraryResults"></div><button id="libraryMore" hidden>Weitere anzeigen</button></div>
+<div id="libraryDetail" hidden><button id="libraryBack">← Zur Trefferliste</button><article id="libraryArticle"></article></div>
+</section>
+<section id="hallView" hidden>
+<div id="hallHome">
+<div class="heading"><h1>Meine Hallenpläne</h1><button class="primary" id="hallNew">+ Neuer Plan</button></div>
+<div class="libTools hallHomeTools">
+  <label class="libSearch"><span aria-hidden="true"></span><input type="search" id="hallSearch" aria-label="Hallenpläne suchen" placeholder="Hallenpläne suchen …"></label>
+  <select id="hallFilter" aria-label="Nach Halle filtern"><option value="">Alle Hallen</option><option value="school">Turnsaal groß</option><option value="small">Turnsaal klein</option><option value="event">Veranstaltungshalle</option><option value="outdoor">Außensportplatz (vorläufig)</option></select>
+  <select id="hallSort" aria-label="Sortierung"><option value="updatedAt">Zuletzt bearbeitet</option><option value="createdAt">Erstellungsdatum</option><option value="name">Name</option></select>
+</div>
+<div class="libBar">
+  <div class="libSwitch" role="group" aria-label="Planstatus"><button id="hallActiveTab" aria-pressed="true">Aktiv</button><button id="hallArchiveTab" aria-pressed="false">Archiv</button></div>
+  <div class="libSwitch" role="group" aria-label="Darstellung"><button id="hallCardsView" aria-pressed="true">Karten</button><button id="hallListView" aria-pressed="false">Liste</button></div>
+</div>
+<div id="hallGallery"></div>
+<nav id="hallPages" aria-label="Planseiten" hidden><button id="hallPrev">Zurück</button><span id="hallPageInfo" aria-live="polite"></span><button id="hallNext">Weiter</button></nav>
+<p id="hallHomeStatus" role="status"></p>
+<dialog id="hallPlanDialog" aria-labelledby="hallPlanDialogTitle"><form method="dialog">
+  <h2 id="hallPlanDialogTitle"></h2>
+  <label id="hallPresetField">Halle<select id="hallPreset"><option value="school">Turnsaal groß</option><option value="small">Turnsaal klein</option><option value="event">Veranstaltungshalle</option><option value="outdoor">Außensportplatz (vorläufig)</option></select></label>
+  <label>Planname <input id="hallPlanName" maxlength="100" required></label>
+  <div class="libBar"><button value="cancel" formnovalidate>Abbrechen</button><button class="primary" value="save">Speichern</button></div>
+</form></dialog></div>
+<div id="hallEditor" hidden>
+<div class="hallEditorHead" role="group" aria-label="Planverwaltung">
+<button id="hallBack" class="hallIconButton" aria-label="Zurück zur Übersicht" title="Zurück zur Übersicht"></button>
+<input id="hallTitle" maxlength="100" aria-label="Planname" title="Planname bearbeiten">
+<span id="hallStatus" role="status"></span>
+<button id="hallPrint" class="hallIconButton" title="Drucken / PDF sichern" aria-label="Drucken / PDF sichern"></button>
+<button id="hallPng" class="hallIconButton" title="PNG herunterladen" aria-label="PNG herunterladen"></button>
+<details id="hallEditorMenu"><summary aria-label="Weitere Planaktionen" title="Weitere Planaktionen"></summary><div>
+<label>Plan wechseln<select id="hallPlans"></select></label>
+<button id="hallLink">Unterrichtsbibliothek …</button><button id="hallCopy">Als Kopie speichern</button><button id="hallPresent">Präsentieren</button><button id="hallCards">Stationskarten als PDF</button>
+</div></details>
+</div>
+<div class="hallLayout"><aside id="hallSidebar"><div class="hallAsideHeading"><h2>Geräte & Zeichen</h2><button id="hallPaletteToggle" aria-controls="hallSidebarContent" aria-expanded="true" aria-label="Gerätepalette einklappen" title="Gerätepalette einklappen"></button></div><div id="hallSidebarContent">
+<div class="libSwitch hallSidebarTabs" role="group" aria-label="Seitenleistenansicht">
+<button type="button" data-panel="Devices" aria-controls="hallDevicesPanel" aria-pressed="true">Geräte</button>
+<button type="button" data-panel="Stations" aria-controls="hallStationsPanel" aria-pressed="false">Stationen</button>
+<button type="button" data-panel="Templates" aria-controls="hallTemplatesPanel" aria-pressed="false">Vorlagen</button>
+</div>
+<div id="hallDevicesPanel">
+<label class="libSearch"><span aria-hidden="true"></span><input id="hallDeviceSearch" type="search" aria-label="Geräte suchen" placeholder="Gerät suchen …"></label>
+<div id="hallPalette"></div><p id="hallDeviceEmpty" hidden>Keine passenden Geräte.</p><p>Gerät in die Halle ziehen. Auf freier Fläche ein Auswahlrechteck ziehen. Mit Umschalt die Auswahl erweitern. Drehpfeil ziehen · mit ⇧ in 45°-Schritten.</p>
+</div>
+<div id="hallStationsPanel" hidden><div class="hallStationTools"><button id="hallNewStation" title="Station aus ausgewählten Geräten erstellen">Neue Station</button><button id="hallAllStationCards" title="Alle Stationskarten drucken">Alle Karten</button></div><div id="hallStations"></div></div>
+<div id="hallTemplatesPanel" hidden>
+  <div class="hallTemplateTools">
+    <label class="libSearch"><span aria-hidden="true"></span><input id="hallTemplateSearch" type="search" aria-label="Vorlagen suchen" placeholder="Vorlage suchen …"></label>
+    <div class="hallTemplateFilters">
+      <select id="hallTemplateFilter" aria-label="Vorlagenart"><option value="">Alle Vorlagen</option><option value="device">Einzelgeräte</option><option value="station">Stationen</option></select>
+      <select id="hallTemplateSort" aria-label="Vorlagen sortieren"><option value="name">Name A–Z</option><option value="recent">Zuletzt bearbeitet</option></select>
+    </div>
+    <button id="hallTemplateNew" type="button">Auswahl als Vorlage speichern</button>
+    <p id="hallTemplateStatus" role="status"></p>
+  </div>
+  <div id="hallTemplates"></div>
+</div>
+</div></aside>
+<div class="hallCenter"><div class="hallBar hallViewTools"><select id="hallCamera" hidden><option value="top">2D</option><option value="front">3D</option><option value="back">Gegenseite</option></select>
+<div class="hallToolGroup"><div id="hallCameraButtons" class="libSwitch" role="group" aria-label="Ansicht"><button data-camera="top" title="2D · Draufsicht">2D</button><button data-camera="front" title="3D">3D</button></div><button id="hallPerspective" title="3D-Perspektive wechseln" aria-label="3D-Perspektive wechseln"></button></div>
+<div class="hallToolGroup" role="group" aria-label="Verlauf"><button id="hallUndo" title="Rückgängig" aria-label="Rückgängig"></button><button id="hallRedo" title="Wiederholen" aria-label="Wiederholen"></button></div>
+<div class="hallToolGroup hallSnapGroup"><label class="hallSnapIcon" title="Rasterfang ein- oder ausschalten"><input id="hallSnap" type="checkbox" role="switch" aria-label="Rasterfang" checked><span aria-hidden="true"></span></label><select id="hallSnapStep" aria-label="Schrittweite des Rasterfangs" title="Schrittweite des Rasterfangs"><option value="0">5 cm</option><option value="1" selected>10 cm</option><option value="2">25 cm</option><option value="3">50 cm</option><option value="4">100 cm</option></select></div>
+<div class="hallToolGroup hallZoom" role="group" aria-label="Zoom"><button id="hallZoomOut" title="Verkleinern" aria-label="Verkleinern"></button><output id="hallZoomValue" aria-live="polite">100 %</output><button id="hallZoomIn" title="Vergrößern" aria-label="Vergrößern"></button></div><div class="hallToolGroup hallFitGroup"><button id="hallFit" title="Ganze Halle einpassen" aria-label="Ganze Halle einpassen"></button><button id="hallMaximize" title="Arbeitsfläche maximieren" aria-label="Arbeitsfläche maximieren" aria-pressed="false"></button></div></div>
+<div class="hallWorkspace"><div class="hallSettings"><details id="hallAreas" hidden>
+<summary>Sportbereiche</summary>
+<div class="hallBar">
+  <label class="hallCheck"><input type="checkbox" value="main">Großer Sportplatz</label>
+  <label class="hallCheck"><input type="checkbox" value="small">Kleines Handballfeld</label>
+  <label class="hallCheck"><input type="checkbox" value="beach">Beachvolleyballplatz</label>
+  <label class="hallCheck"><input type="checkbox" value="track">Laufbahn</label>
+</div>
+<div class="hallBar">
+  <span>Großer Sportplatz</span>
+  <label class="hallCheck"><input type="checkbox" value="football">Fußballmarkierungen</label>
+  <label class="hallCheck"><input type="checkbox" value="handball">Handballmarkierungen</label>
+</div>
+</details><details id="hallFixed"><summary>Hallengeräte und Netzaufbau</summary><div class="hallBar"><label class="hallCheck"><input type="checkbox" id="hallHoops"> Basketballkörbe ausklappen</label><label class="hallCheck"><input type="checkbox" id="hallNetCross"> Ein Volleyballnetz quer</label><label class="hallCheck"><input type="checkbox" id="hallNetDouble"> Zwei Volleyballnetze längs</label><label class="hallCheck"><input type="checkbox" id="hallRingWest"> Ringe West · 2 Paare absenken</label><label class="hallCheck"><input type="checkbox" id="hallRingEast"> Ringe Ost · 2 Paare absenken</label></div><div class="hallBar hallClimbRow"><label class="hallCheck"><input type="checkbox" id="hallRopes"> Kletterseile ausfahren</label><label class="hallCheck"><input type="checkbox" id="hallBarsNorth"> Stangenset Nord ausfahren</label><label class="hallCheck"><input type="checkbox" id="hallBarsSouth"> Stangenset Süd ausfahren</label><label class="hallCheck"><input type="checkbox" id="hallWestLadder"> Westleitern ausfahren</label><label class="hallCheck"><input type="checkbox" id="hallLadderSouth"> Westwand · südlichen Abschnitt ausklappen</label><label class="hallCheck"><input type="checkbox" id="hallLadderNorth"> Westwand · nördlichen Abschnitt ausklappen</label></div><div id="hallLargeSetup"><fieldset class="hallBar"><legend>Recke von Ost nach West · Reck 1 an der Ostwand</legend><span class="hallReckSetting"><label class="hallCheck"><input type="checkbox" id="hallReck1"> Reck 1</label><select aria-label="Höhe Reck 1" id="hallReckHeight1"><option value="low">Niedrig</option><option value="middle">Mitte</option><option value="high">Hoch</option></select></span><span class="hallReckSetting"><label class="hallCheck"><input type="checkbox" id="hallReck2"> Reck 2</label><select aria-label="Höhe Reck 2" id="hallReckHeight2"><option value="low">Niedrig</option><option value="middle">Mitte</option><option value="high">Hoch</option></select></span><span class="hallReckSetting"><label class="hallCheck"><input type="checkbox" id="hallReck3"> Reck 3</label><select aria-label="Höhe Reck 3" id="hallReckHeight3"><option value="low">Niedrig</option><option value="middle">Mitte</option><option value="high">Hoch</option></select></span><span class="hallReckSetting"><label class="hallCheck"><input type="checkbox" id="hallReck4"> Reck 4</label><select aria-label="Höhe Reck 4" id="hallReckHeight4"><option value="low">Niedrig</option><option value="middle">Mitte</option><option value="high">Hoch</option></select></span></fieldset></div><div id="hallSmallSetup"><div class="hallBar"><label>Südleiter 1 · Endhöhe (m)<input id="hallSouthEnd1" type="number" min="0" max="4" step="any" placeholder="Eingerollt"></label><label>Ausladung Leiter 1<input type="range" min="0" max="100" id="hallSouthRoll1"></label><label>Südleiter 2 · Endhöhe (m)<input id="hallSouthEnd2" type="number" min="0" max="4" step="any" placeholder="Eingerollt"></label><label>Ausladung Leiter 2<input type="range" min="0" max="100" id="hallSouthRoll2"></label></div></div></details><details class="hallOutputSettings"><summary>Aufbauhinweise und Ausgabe</summary><label>Aufbauhinweise<textarea id="hallNotes" maxlength="1500"></textarea></label><div id="hallChoices" class="hallBar"></div></details></div><div id="hallScene" tabindex="0" aria-label="Hallenplan"></div>
+</div></div><aside id="hallInspectorPane"><div class="hallAsideHeading"><h2>Inspektor</h2><button id="hallInspectorToggle" aria-controls="hallInspector" aria-expanded="true"></button></div><div id="hallInspector"></div></aside></div>
+</div><dialog id="hallTemplateDialog" aria-labelledby="hallTemplateHeading">
+  <form id="hallTemplateForm">
+    <h2 id="hallTemplateHeading"></h2>
+    <p id="hallTemplateContext"></p>
+    <label id="hallTemplateSourceField">Aufbau aus der Auswahl<select id="hallTemplateSource"></select></label>
+    <label id="hallTemplateNameField">Vorlagenname<input id="hallTemplateName" maxlength="100" required></label>
+    <div class="actions"><button type="button" id="hallTemplateCancel">Abbrechen</button><button class="primary" id="hallTemplateSubmit"></button></div>
+  </form>
+</dialog>
+<dialog id="hallLinkDialog"><form method="dialog"><h2>Unterrichtsbibliothek</h2>
+<fieldset><legend>Verknüpfungen</legend><p id="hallOrigin"></p><div id="hallLinked"></div><label>Bibliothekseintrag suchen<input id="hallFindEntry" type="search" placeholder="Titel suchen"></label>
+<label>Suchergebnisse<select id="hallEntry"></select></label><button type="button" id="hallBind">Verknüpfen</button></fieldset>
+<fieldset><legend>Stationsinformationen</legend><label>Station im Hallenplan<select id="hallLocalStation"></select></label><label>Bibliotheksstation<select id="hallRemoteStation"></select></label>
+<div id="hallFieldChoices"></div><button id="hallAssign" type="button">Zuordnung speichern</button></fieldset>
+<button id="hallEditorial" type="button">Aufbauvariante als JSON exportieren</button><p role="status" id="hallLinkStatus"></p><button>Schließen</button></form></dialog>
+<dialog id="hallStationDialog" aria-labelledby="hallStationHeading"><form id="hallStationForm">
+<h2 id="hallStationHeading">Station erstellen</h2>
+<label>Stationsname<input id="hallStationName" maxlength="100" required></label>
+<label>Arbeitsauftrag<textarea id="hallStationTask" maxlength="500" rows="3"></textarea></label>
+<div class="hallStationTiming"><label>Dauer<input id="hallStationDuration" maxlength="100"></label><label>Wiederholungen<input id="hallStationRepetitions" maxlength="100"></label></div>
+<details><summary>Benötigte Hallengeräte</summary><div id="hallFixtureChoices"></div></details><label>Hinweise zu Sicherheit, Differenzierung und Organisation<textarea id="hallStationGuidance" maxlength="500" rows="3"></textarea></label>
+<label class="hallCheck hallStationSaveTemplate"><input id="hallStationAsTemplate" type="checkbox"> Zusätzlich als Stationsvorlage speichern</label>
+<div class="actions"><button type="button" id="hallCancelStation">Abbrechen</button><button class="primary" id="hallStationSubmit">Station erstellen</button></div>
+</form></dialog>
+<dialog id="hallStationPrintDialog" aria-labelledby="hallStationPrintHeading">
+<form id="hallStationPrintForm">
+  <h2 id="hallStationPrintHeading">Stationskarten drucken</h2>
+  <div class="hallStationPrintGrid">
+    <label>Auswahl<select name="station"></select></label>
+    <label>Papierformat<select name="format"><option value="portrait">A4 Hochformat</option><option value="landscape">A4 Querformat</option></select></label>
+    <label>Perspektive<select name="camera"><option value="top">2D · Draufsicht</option><option value="front">3D</option><option value="back">3D · Gegenseite</option></select></label>
+    <label>Hintergrund<select name="background"><option value="hall">Relevanter Hallenausschnitt</option><option value="reduced">Reduziert · ohne Hallenboden</option></select></label>
+  </div>
+  <fieldset class="hallStationPrintChecks"><legend>Angezeigte Inhalte</legend>
+    <div class="hallStationPrintCheckGrid">
+      <label><input name="map" type="checkbox"> Hallenübersicht</label>
+      <label><input name="materials" type="checkbox"> Materialliste</label>
+      <label><input name="task" type="checkbox"> Arbeitsauftrag</label>
+      <label><input name="timing" type="checkbox"> Dauer und Wiederholungen</label>
+      <label><input name="guidance" type="checkbox"> Hinweise</label>
+    </div>
+  </fieldset>
+  <div class="actions"><button type="button" id="hallCancelStationPrint">Abbrechen</button><button class="primary">Drucken / PDF sichern</button></div>
+</form>
+</dialog>
+<dialog id="hallOutputDialog" aria-labelledby="hallOutputHeading"><form id="hallOutputForm">
+<h2 id="hallOutputHeading">Hallenplan ausgeben</h2>
+<div class="hallOutputGrid">
+<label>Ausgabe<select name="kind"><option value="pdf">Drucken / PDF</option><option value="png">PNG-Bild</option></select></label>
+<label>Ansicht<select name="camera"><option value="top">2D · Draufsicht</option><option value="front">3D</option><option value="back">3D · Gegenseite</option><option value="all">Alle drei Ansichten</option><option value="none">Ohne Hallenansicht</option></select></label>
+<label data-output="pdf">Papier<select name="size"><option>A4</option><option>A3</option></select></label>
+<label data-output="pdf">Format<select name="format"><option value="landscape">Querformat</option><option value="portrait">Hochformat</option></select></label>
+<label data-output="png" hidden>Hintergrund<select name="background"><option value="white">Weiß</option><option value="transparent">Transparent</option></select></label>
+<label data-output="pdf">Stationskarten<select name="station"></select></label>
+</div>
+<fieldset><legend>Angezeigte Inhalte</legend><div class="hallOutputGrid">
+<label class="hallCheck"><input name="title" type="checkbox" checked> Planname und Halle</label>
+<label class="hallCheck"><input name="stations" type="checkbox" checked> Stationsbeschriftungen</label>
+<label class="hallCheck" data-output="pdf"><input name="materials" type="checkbox" checked> Gesamtmaterialliste</label>
+<label class="hallCheck" data-output="pdf"><input name="fixtures" type="checkbox" checked> Zugeordnete Hallengeräte</label>
+<label class="hallCheck" data-output="pdf"><input name="notes" type="checkbox" checked> Aufbauhinweise</label>
+</div></fieldset>
+<p id="hallOutputStatus" hidden role="status"></p>
+<div class="actions"><button type="button" id="hallCancelOutput">Abbrechen</button><button class="primary" id="hallSubmitOutput">Drucken / PDF sichern</button></div>
+</form></dialog>
+<dialog id="hallPresentation" aria-label="Hallenplan präsentieren"><div class="hallPresentationBar">
+<label>Ansicht<select id="hallPresentationCamera"><option value="top">2D</option><option value="front">3D</option><option value="back">3D · Gegenseite</option></select></label>
+<label class="hallCheck"><input type="checkbox" id="hallPresentationLabels" checked> Stationsbeschriftungen</label>
+<button id="hallExit">Schließen</button></div><div id="hallPresentationScene"></div></dialog>
+</section>
+<section id="todayView"><div class="heading"><div><h1>Tagesübersicht</h1></div><div class="dayActions"><button id="jumpToday">Zu heute</button><button id="new" class="primary">Zusatzstunde</button></div></div>
+<div id="todayFilters"></div><div id="dayScroller" tabindex="0" role="region" aria-label="Unterrichtstage"><button id="earlierDays">Frühere Tage laden</button><div id="todayList"></div><button id="laterDays">Weitere Tage laden</button></div></section>
+<section id="historyView" hidden><div class="heading"><h1>Verlauf</h1><button id="makeup">Nachtrag</button></div>
+<div class="controls"><label>Gruppe<select id="historyGroup"></select></label><label>Datum (optional)<input type="date" id="planDate"></label><button id="clearFilters">Alle anzeigen</button></div>
+<div id="historyList" class="agenda"></div></section>
+<section id="testsView" hidden><div id="catalogList"></div></section>
+<section id="groupsView" hidden>
+<div class="heading"><h1>Gruppen</h1><button id="addGroup" class="primary">Neue Gruppe</button></div>
+<div class="groupCard" id="groupSettings">
+<div class="groupSelectRow" id="groupSelectRow"><label>Unterrichtsgruppe<select id="groups"></select></label></div>
+<div class="groupAdminRow" id="groupAdminRow" hidden>
+<div class="groupActions"><button id="editGroup">Gruppe bearbeiten</button><button id="planButton">Wochenstundenplan</button></div>
+<div id="groupColorControl"></div>
+<details class="groupMore"><summary>Weitere Aktionen</summary>
+<div class="groupActions"><button type="button" id="promoteGroup">Ins nächste Schuljahr übernehmen</button><button type="button" class="deleteExtra" id="deleteGroup">Gruppe löschen</button></div>
+</details>
+</div>
+<p id="groupInfo" role="status"></p>
+</div>
+<div id="groupList"></div>
+<button id="transfer">Dateiübertragung</button>
+</section>
+<section id="attendanceView" hidden>
+<button id="back" class="lessonBack">Zurück zur Tagesübersicht</button>
+<div class="heading"><div><h1 id="groupHeading"></h1><p id="sessionInfo"></p></div><div id="lessonActions"></div></div>
+<nav id="lessonModes" class="viewNav" aria-label="Einheit"><button id="attendanceMode">Anwesenheit</button><button id="performanceMode">Leistungen</button><button id="teamsMode">Teams einteilen</button><button id="tournamentMode">Turnierplan</button><button id="lessonTimer">Zeitmessung</button></nav>
+<section id="plannerPanel" hidden></section><div id="attendancePanel"><div class="attendanceSummary"><p id="message" role="status"></p><span id="reviewState"></span></div><button id="undoCancellation" class="primary" hidden>Entfall rückgängig machen</button><details class="lessonContent" id="lessonContentPanel"><summary>Stundeninhalt <span id="contentPreview"></span></summary><textarea id="lessonContent" aria-label="Stundeninhalt" rows="2" maxlength="10000" placeholder="z. B. Volleyball, Pritschen, 3 gegen 3"></textarea><span id="contentStatus" role="status"></span></details><section id="roster" aria-label="Anwesenheitsliste"></section><div id="reviewDock"><button id="reviewAttendance" class="primary">Anwesenheit geprüft</button></div></div>
+<section id="performancePanel" hidden>
+<div class="resultToolbar"><h2>Leistungen</h2><button id="addTest" type="button" aria-controls="testPicker" aria-expanded="false" aria-haspopup="dialog">Test hinzufügen</button></div>
+<div id="startedTests"></div><div id="resultList" tabindex="0" role="region" aria-label="Testspalten"></div><p id="resultStatus" class="resultSummary" role="status"></p></section></section><section id="peopleView" hidden><h1>SchülerInnen</h1><div class="directoryFilters"><label>Name suchen<span class="searchGlass" aria-hidden="true"></span><input id="personSearch" type="search" placeholder="Vor- oder Nachname"></label><label>Schuljahr<select id="directoryYear"></select></label><label>Klasse<select id="directoryClass"></select></label><label>Sportgruppe<select id="directoryGroup"></select></label></div><details class="pupilFilters"><summary>Weitere Filter</summary><div class="directoryFilters"><label>Geburtsjahrgang<select id="directoryBirth"></select></label><label>Geschlecht<select id="directorySex"><option value="">Alle</option><option value="M">Männlich</option><option value="W">Weiblich</option><option value="-">Ohne Angabe</option></select></label></div></details><div><button id="directoryReset" type="button">Filter zurücksetzen</button></div><p id="directoryCount" role="status"></p><div id="personPicker"></div></section>
+<section id="profileView" hidden><div class="pupilTop"><button id="backToPersons">SchülerInnen</button>
+<small id="pupilPosition"></small><button title="Vorherige Person" id="pupilPrevious" aria-label="Vorherige Person"></button><button title="Nächste Person" id="pupilNext" aria-label="Nächste Person"></button><button id="pupilMenuButton" aria-label="Profilaktionen"></button></div><div class="nameAndTraits"><h1 id="profileName"></h1><div id="profileTraits" class="personTraits"></div></div>
+<div class="pupilProfileActions"><p id="pupilGroups"></p></div><div class="localPopover" id="pupilMenu" popover="manual" hidden tabindex="-1"><button id="pupilAnnualAction">Jahresgespräch</button><button id="pupilReportAction">Jahresbericht</button></div><nav class="profileNav" aria-label="Schülerprofil"><button id="profileOverviewTab">Übersicht</button><button id="profileDataTab">Stammdaten</button><button id="profileExemptTab">Sportbefreiungen</button><button id="profileResultsTab">Leistungen</button><button id="profileStatsTab">Statistik</button></nav>
+<section id="profileOverviewPanel"><div class="pupilToolbar"><select aria-label="Schuljahr" id="pupilDashboardYear"></select>
+<select id="pupilOrder" aria-label="Sortierung"><option value="category">Kategorien</option><option value="change">Größte Verbesserung</option><option value="recent">Zuletzt gemessen</option><option value="name">Alphabetisch</option></select>
+<select id="pupilFilter" aria-label="Leistungsauswahl"><option value="">Alle Tests</option><option value="up">Verbessert</option><option value="pb">Neue Rekorde</option><option value="compare">Vergleichbar</option></select>
+<div class="pupilReportActions"><button id="pupilPresent">Jahresgespräch</button><button id="reportDirect">Jahresbericht</button></div></div><div id="pupilOverview"></div></section><section id="profileDataPanel"><h3>Persönliche Daten</h3><div id="profileFit"></div><h3>Klassen und Sportgruppen nach Schuljahr</h3><ul id="personMemberships"></ul>
+<section><h3>Zuordnung bearbeiten</h3><label>Schuljahr<select id="profileYear"></select></label>
+<p id="noTarget" hidden>Lege unter „Gruppen“ zuerst eine Sportgruppe für dieses Schuljahr an.</p>
+<form id="personForm"><label>Zielgruppe<select id="personTarget"></select></label><label>Klasse in der Zielgruppe<input required id="personClass" maxlength="100"></label><label id="personSourceLabel">Bisherige Gruppe<select id="personSource"></select></label><button class="primary" id="personSave">Speichern</button></form></section>
+<p role="status" id="personError"></p></section>
+<section id="profileExemptPanel" hidden><h2>Sportbefreiungen</h2><form id="exemptionForm"><label>Sportbefreit von<input type="date" id="exemptFrom" required></label><label>Bis einschließlich<input type="date" id="exemptTo" required></label><button class="primary">Zeitraum hinzufügen</button></form><div id="exemptionList"></div></section>
+<section id="profileStatsPanel" hidden><div id="statisticsControls"><label>Test<select id="statisticsTest"></select></label><fieldset id="statisticsYears"></fieldset><label class="classToggle"><input type="checkbox" id="statisticsMean"> Klassendurchschnitt einblenden</label></div><div id="statisticsChart"></div><details id="periodCompare"><summary>Zeiträume vergleichen</summary><div class="periodFields"><label>Vergleich<select id="periodMode"><option value="season">Herbst und Frühjahr</option><option value="year">Zwei Schuljahre</option></select></label><label>Schuljahr<select id="periodA"></select></label><label id="periodBLabel">Vergleichen mit<select id="periodB"></select></label></div><p id="periodHint"></p><div id="periodTable"></div></details></section><section id="profileResultsPanel" hidden><h2 id="resultSummary"></h2><ul id="personResults"></ul></section></section><section hidden id="timersView" aria-labelledby="timerTitle">
+  <div class="heading"><h1 id="timerTitle">Uhren</h1><button hidden id="timerBack">Zurück zur Sportstunde</button></div>
+  <div id="timerModes" role="group" aria-label="Uhr auswählen">
+    <button data-timer-mode="watch" aria-pressed="true">Stoppuhr</button>
+    <button data-timer-mode="count" aria-pressed="false">Countdown</button>
+    <button data-timer-mode="interval" aria-pressed="false">Intervalltimer</button>
+  </div>
+  <div id="timerPanel">
+    <details id="timerAudio">
+      <summary>Audio-Einstellungen <span id="timerSoundProfile"></span></summary>
+      <div class="timerAudioGrid">
+        <label>Soundprofil<select id="timerProfile">
+          <option value="hall">Sporthalle</option><option value="gong">Boxgong</option>
+          <option value="digital">Elektronisch</option><option value="soft">Dezent</option><option value="silent">Stumm</option>
+        </select></label>
+        <button id="timerPreview" type="button">Hörprobe</button>
+        <label class="timerVolume">Lautstärke <output id="timerPercent" for="timerVolume"></output><input type="range" id="timerVolume" min="0" max="100" step="5"></label>
+        <label class="timerCheck"><input id="timerWarnings" type="checkbox">Countdown bei 3, 2, 1</label>
+        <label class="timerCheck"><input id="timerVoice" type="checkbox">Deutsche Ansagen</label>
+      </div>
+      <p id="timerVoiceInfo" role="status"></p>
+    </details>
+    <div id="timerStage">
+      <div id="timerClock" data-phase="ready">
+        <div id="timerTotal"><span>Gesamtdauer</span><strong id="timerTotalValue"></strong></div>
+        <div class="timerToolbar">
+          <label id="timerSoundLabel">
+            <input type="checkbox" id="timerSound" aria-label="Signalton" checked>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/>
+              <path class="timerAudioOn" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+              <path class="timerAudioOff" d="m16 10 5 5m0-5-5 5"/>
+            </svg>
+          </label>
+          <button id="timerExpand">Großansicht</button>
+        </div>
+        <div id="timerCounts"></div>
+        <p id="timerPhase" role="status"></p>
+        <div id="timerDisplay" role="timer" aria-label="Zeit">00:00</div>
+        <div id="timerTrack" aria-hidden="true" hidden><div id="timerProgress"></div></div>
+        <div id="timerDetails"><span id="timerNextInfo"></span><span id="timerLeft"></span></div>
+        <div class="timerActions">
+          <button id="timerPrev" hidden>Zurück</button>
+          <button id="timerToggle" class="primary">Start</button>
+          <button id="timerNext" hidden>Weiter</button>
+          <button id="timerFinish">Zwischenzeit</button>
+          <button id="timerReset">Zurücksetzen</button>
+        </div>
+        <p id="timerNotice" role="status"></p>
+      </div>
+    </div>
+    <div id="timerSettings" hidden>
+      <div id="timerPresets" role="group" aria-label="Schnellauswahl"></div>
+      <div id="timerSetup">
+        <div>
+          <div class="timerSetupHeading">
+            <h2 id="timerConfigTitle" tabindex="-1">Training konfigurieren</h2>
+            <button id="timerJump" type="button">Zur Gesamtdauer ↓</button>
+          </div>
+          <div id="timerConfig"></div>
+        </div>
+        <details id="timerPreviewPanel" open>
+          <summary>Trainingsablauf <span id="timerSummary"></span></summary>
+          <div class="timerPreviewBody">
+            <div id="timerFlow"></div>
+            <div id="timerLegend"></div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div id="timerSaveActions" hidden>
+      <button id="timerSaveNew">Als neue Vorlage speichern</button>
+      <button id="timerUpdate" hidden></button>
+    </div>
+  </div>
+  <div id="timerTemplates" hidden>
+    <details id="myTimers">
+      <summary>Meine Timer <span id="timerTemplateCount"></span></summary>
+      <div id="timerTemplateList"></div>
+    </details>
+    <div id="timerTemplateStatus" role="status"></div>
+    <div id="timerTemplateMenu" class="localPopover" popover="manual" hidden tabindex="-1" role="dialog" aria-label="Vorlage verwalten"></div>
+  </div>
+  <section id="timerResults" hidden><h2>Zwischenzeiten</h2><label id="timerTestLabel">Sporttest<select id="timerTest"></select></label><div id="timerMarks"></div></section>
+  <dialog id="timerPresentation" aria-label="Zeitmessung in Großansicht"></dialog>
+</section></main>
+<dialog id="catalogEdit" aria-labelledby="catalogEditTitle"></dialog>
+<dialog id="customTest"><form id="testForm"><h2>Sporttest anlegen</h2><p id="testError" role="alert"></p><label>Testname<input id="testName" required maxlength="100"></label><label>Kategorie<select id="newTestCategory"></select></label><label>Ergebnisart oder Einheit<select id="testUnit" required></select></label><label id="ownUnitLabel" hidden>Eigene Einheit<input id="ownUnit" maxlength="100" placeholder="z. B. Treffer" disabled></label><div class="actions"><button type="button" data-close>Abbrechen</button><button class="primary" id="saveTest">Test anlegen</button></div></form></dialog>
+
+<dialog id="promoteDialog"><form id="promotionForm"><h2 id="promotionTitle"></h2>
+<label>Neuer Gruppenname<input id="promotionName" required maxlength="100"></label><div id="promotionClasses"></div>
+<p id="promotionError" role="alert"></p><div class="actions"><button type="button" data-close>Abbrechen</button><button class="primary">Gruppe übernehmen</button></div></form></dialog>
+<dialog id="groupEditor"><form id="groupForm"><h2 id="editorHeading">Unterrichtsgruppe</h2>
+<label>Gruppenname<input id="groupName" maxlength="100" required placeholder="z. B. Burschen 2A/2B"></label>
+<label>Klassenliste importieren (.xlsx oder .csv)<input type="file" id="listFile" accept=".xlsx,.csv"></label>
+<p>Spalten: Nachname, Vorname, Klasse. Bei Excel wird das erste Blatt gelesen. Der Import ergänzt die unten angezeigte Liste. Bei gleichen Vor- und Nachnamen wählst du das passende Schülerprofil oder legst eine neue Person an.</p>
+<p id="importInfo" role="status"></p><div id="editRows"></div><button type="button" id="addPerson">Person hinzufügen</button>
+<p id="groupError" role="alert"></p><div class="actions"><button type="button" data-close>Abbrechen</button><button id="saveGroup" class="primary">Gruppe speichern</button></div></form></dialog>
+<dialog id="create"><form id="createForm"><h2>Einheit anlegen</h2><label>Unterrichtsgruppe<select id="createGroup" required></select></label><p id="createError" role="alert"></p><label>Datum<input type="date" id="date" required></label><label>Bezeichnung (optional)<input id="title" maxlength="70" placeholder="z. B. Zusatzstunde"></label><p>Alle Schüler starten als anwesend. Eine Doppelstunde zählt als eine Einheit.</p><div class="actions"><button type="button" data-close>Abbrechen</button><button class="primary">Anlegen</button></div></form></dialog>
+<dialog id="planDialog"><form id="planForm"><h2>Wochenstundenplan</h2>
+<label>Gespeicherte Planstände<select id="versions"></select></label>
+<label>Gültig ab<input id="validFrom" type="date" required></label>
+<p>Wochentag wählen und Stunden anhaken. Direkt aufeinanderfolgende Stunden in derselben Auswahl bilden eine Einheit.</p>
+<div id="slotRows"></div><button type="button" id="addSlot">Weiteren Wochentag / Termin hinzufügen</button>
+<p id="planError" role="alert"></p><div class="actions"><button type="button" data-close>Abbrechen</button><button class="primary">Plan speichern</button></div></form></dialog>
+<div id="statusPopover" class="localPopover" popover="manual" hidden tabindex="-1" role="dialog" aria-labelledby="statusTitle"><form id="statusForm"><h2 id="statusTitle">Unterrichtsstatus</h2><p id="statusContext"></p>
+<label>Status<select id="cancelled"><option value="yes">Entfallen</option><option value="no">Findet statt</option></select></label>
+<label>Anmerkung (optional)<textarea id="cancelNote" maxlength="500" rows="3" placeholder="z. B. Skikurs"></textarea></label>
+<p id="statusError" role="alert"></p>
+<div class="actions"><button id="closeStatus" type="button">Schließen</button><button class="primary">Speichern</button></div>
+<button id="undoStatus" type="submit" value="undo" hidden>Entfall aufheben</button><div id="extraStatusActions"></div>
+</form></div>
+<div id="testPicker" class="localPopover" popover="manual" hidden tabindex="-1" role="dialog" aria-label="Test hinzufügen"></div>
+<dialog id="files"><h2>Dateiübertragung</h2><p>Die JSON-Sicherung enthält Personen, Gruppen, Stunden, Anwesenheit, Leistungen und eigene Hallenpläne im Klartext. Nur geschützt ablegen. Vor dem Import den Zielstand sichern. Parallele Änderungen werden nicht zusammengeführt.</p><button id="saveFile">Arbeitsstand exportieren</button><button id="shareBackup" hidden>Sicherung teilen</button><hr><label>Datei zum Übernehmen auswählen<input type="file" id="loadFile" accept=".json,application/json"></label><p id="preview" role="status"></p><button id="apply" class="primary" hidden>Lokalen Stand ersetzen</button><div class="actions"><button data-close>Schließen</button></div></dialog>
+<dialog id="pupilAnnual"><div class="pupilToolbar"><button id="pupilAnnualClose">Zurück zum Profil</button><select id="reportMode" aria-label="Ansicht"><option value="present">Jahresgespräch</option><option value="compact">A4 · Kompakt</option><option value="full">A4 · Ausführlich</option></select>
+<select id="reportYear" aria-label="Berichtsjahr"></select><details><summary>Inhalte</summary><label><input id="reportAttendance" type="checkbox" checked>Anwesenheit</label><label><input id="reportActive" type="checkbox" checked>Aktive Teilnahme</label><label><input id="reportTests" type="checkbox" checked>Leistungen</label><label><input id="reportProgress" type="checkbox" checked>Fortschritte</label><label><input id="reportRecords" type="checkbox" checked>Persönliche Rekorde</label><label><input id="reportNorms" type="checkbox" checked>Normwerte</label><label><input id="reportLong" type="checkbox">Langfristige Entwicklung</label></details>
+<button id="pupilAnnualPrint">Drucken</button><button id="pupilPDF" class="primary">PDF sichern</button></div><div id="pupilAnnualContent"></div></dialog></body></html>

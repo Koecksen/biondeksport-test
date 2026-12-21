@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "id": "linienfangen",
+  "version": 3,
+  "status": "test",
+  "type": "spiel",
+  "title": "Linienfangen",
+  "summary": "Ein Fangspiel auf den Bodenlinien der Halle.",
+  "aliases": [
+    "Linienfangerl"
+  ],
+  "updated": "2026-12-16",
+  "added": "2026-12-01",
+  "goals": [
+    "Auf Richtungswechsel reagieren."
+  ],
+  "phases": [
+    "aufwaermen"
+  ],
+  "categories": {
+    "areas": [
+      "laufspiel",
+      "fangspiel"
+    ],
+    "coordination": [
+      "reaktion"
+    ],
+    "locations": [
+      "turnsaal"
+    ]
+  },
+  "minutes": 8,
+  "guide": {
+    "organization": "Eine Person fängt.",
+    "setup": "Ein überschaubares Netz von Bodenlinien vereinbaren.",
+    "procedure": "Alle laufen auf den Linien.\nWer am Oberarm angetippt wird, übernimmt die Fangrolle.",
+    "rules": "An Kreuzungen ist ein Richtungswechsel erlaubt.\nDirektes Zurückfangen ist erst nach der nächsten Kreuzung erlaubt."
+  },
+  "material": []
+}
