@@ -1,2 +1,2 @@
 "use strict";
-const APP_VERSION = 306;
+const APP_VERSION = 307;

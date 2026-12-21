@@ -139,7 +139,7 @@ function render() {
     const header = node("div",undefined,"classBand");
     header.dataset.pastel=classColor(cls);
     const members = pupils.filter(p => p[1] === cls);
-    header.append(node("h2",cls),node("span",members.length===1 ? "1 Person" : members.length+" Personen","classCount"));
+    header.append(node("h2",cls||"Ohne Klasse"),node("span",members.length===1 ? "1 Person" : members.length+" Personen","classCount"));
     section.append(header);
     for (const [id,,last,first] of members) {
       const row = node("div",undefined,"row compactPupil");

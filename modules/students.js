@@ -151,7 +151,7 @@ function setupPeople() {
     const year=options("directoryYear","Alle Schuljahre",years.map(y=>[String(y),y+"/"+String(y+1).slice(-2)]));
     firstList=false;
     const groups=state.groups.filter(g=>!year || g.schoolYear===Number(year));
-    const classes=[...new Set(groups.flatMap(g=>g.pupils.map(p=>p[1])))].sort(collator.compare);
+    const classes=[...new Set(groups.flatMap(g=>g.pupils.map(p=>p[1]).filter(Boolean)))].sort(collator.compare);
     const cls=options("directoryClass","Alle Klassen",classes.map(c=>[c,c]));
     const eligibleGroups=groups.filter(g=>!cls || g.pupils.some(p=>p[1]===cls))
       .sort((a,b)=>b.schoolYear-a.schoolYear || collator.compare(a.name,b.name));
@@ -502,7 +502,7 @@ function setupPeople() {
     return run(async()=>{
       await commit(data=>{
         const dest=data.groups.find(g=>g.id===targetId), person=data.people.find(p=>p[0]===id);
-        if (!dest || !person || !validText(cls)) throw Error("Bitte Person, Zielgruppe und Klasse prüfen.");
+        if (!dest || !person || (cls!=="" && !validText(cls))) throw Error("Bitte Person, Zielgruppe und Klasse prüfen.");
         const pupil=dest.pupils.find(p=>p[0]===id);
         if (JSON.stringify(pupil)!==expected) throw Error("Die Zielgruppe wurde inzwischen geändert. Bitte erneut öffnen.");
         if (sourceId) {

@@ -263,3 +263,15 @@ nav[aria-label="Hauptbereiche"]{flex-wrap:wrap}
 
 .exemptionBadge{display:inline-flex;align-items:center;gap:.35em;padding:.14em .55em;vertical-align:middle;white-space:nowrap;font-size:.8em;font-weight:600;line-height:1.25;background:#fff0b8;border:1px solid #dfbd5e;border-radius:999px;color:#614600}
 .exemptionBadge::before{content:"";width:.44em;height:.62em;box-sizing:border-box;border-inline:.16em solid currentColor}
+
+#rosterImportPreview {border:1px solid var(--bs-border);border-radius:12px;padding:12px;margin:8px 0}
+.rosterHeaderChoice{display:flex;align-items:center;gap:8px}
+.rosterHeaderChoice input{width:auto}
+.rosterImportMapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.rosterImportMapping select{width:100%;min-width:0}
+.rosterImportTable{max-height:300px;overflow:auto}
+.rosterImportTable table{border-collapse:collapse;width:100%;font-size:.85rem}
+.rosterImportTable th,.rosterImportTable td{text-align:left;padding:6px;border-bottom:1px solid var(--bs-border);overflow-wrap:anywhere;min-width:72px}
+.rosterImportTable th{position:sticky;top:0;background:white;z-index:1}
+.rosterImportIssue{color:var(--bs-status-ochre)}
+.importedProfile{grid-column:1/-1;color:var(--bs-muted);font-size:.82rem}

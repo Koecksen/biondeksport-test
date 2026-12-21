@@ -197,7 +197,7 @@ function renderViews(group) {
       const header=node("div",undefined,"groupClassHead classBand");
       header.dataset.pastel=classColor(cls);
       const pupils=members.filter(p=>p[1]===cls);
-      header.append(node("h3",cls),node("span",pupils.length===1 ? "1 Person" : pupils.length+" Personen","classCount"));
+      header.append(node("h3",cls||"Ohne Klasse"),node("span",pupils.length===1 ? "1 Person" : pupils.length+" Personen","classCount"));
       section.append(header);
       for (const [id,,last,first] of pupils) {
         const row=node("div",undefined,"groupMember");

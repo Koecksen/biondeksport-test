@@ -16,9 +16,9 @@ function setupGroupPromotion() {
     }
     let suggestion;
     for (const cls of classes) {
-      const label=node("label",cls+" → neue Klasse");
+      const label=node("label",(cls||"Ohne Klasse")+" → neue Klasse");
       const field=node("input");
-      field.required=true; field.maxLength=100;
+      field.required=!!cls; field.maxLength=100;
       field.value=cls.replace(/^\d{1,2}(?!\d)/,grade=>String(Number(grade)+1));
       fields.set(cls,field);
       field.oninput=()=>{
@@ -50,12 +50,36 @@ function setupGroupPromotion() {
   };
 }
 
+// A missing imported value never clears an existing profile field.
+function applyRosterProfileChanges(data,changes) {
+  for(const {id,values,expected} of changes){
+    const current=data.fitPeople?.[id]??{};
+    for(const key of ["sex","birth"]){
+      if(values[key] && current[key]!==expected[key] && current[key]!==values[key])
+        throw Error("Ein Schülerprofil wurde inzwischen geändert. Bitte Gruppeneditor erneut öffnen.");
+    }
+    const profile={...current};
+    if(values.sex)profile.sex=values.sex;
+    if(values.birth)profile.birth=values.birth;
+    (data.fitPeople??={})[id]=profile;
+  }
+}
 function setupGroups() {
   setupPeople();
   setupGroupPromotion();
   let original, generation = 0;
   const editor = $("groupEditor");
-  const rows = $("editRows");
+  const rows = $("editRows"), preview=$("rosterImportPreview");
+  const importedProfiles=new WeakMap();
+  function clearPreview(){preview.replaceChildren();preview.hidden=true;}
+  function setImportedProfile(row,values){
+    const old=importedProfiles.get(row)??{};
+    const next={...old,...(values.sex?{sex:values.sex}:{}),...(values.birth?{birth:values.birth}:{})};
+    importedProfiles.set(row,next);
+    row.querySelector(".importedProfile")?.remove();
+    const notes=[next.sex==="M"?"männlich":next.sex==="W"?"weiblich":"Geschlecht offen",next.birth?prettyDate(next.birth):"Geburtsdatum offen"];
+    row.append(node("small",notes.join(" · "),"importedProfile"));
+  }
   const normalizeName=value=>value.trim().normalize("NFC").replace(/\s+/g," ").toLocaleLowerCase("de-AT");
   function addRow([id,cls,last,first],checkNames=false) {
     const row = node("div",undefined,"editRow");
@@ -63,7 +87,7 @@ function setupGroups() {
     for (const [label,value] of [["Nachname",last],["Vorname",first],["Klasse",cls]]) {
       const field = node("label",label);
       const input = node("input");
-      input.value = value; input.required = true; input.maxLength = 100;
+      input.value = value; input.required = label!=="Klasse"; input.maxLength = 100;
       field.append(input); row.append(field);
     }
     const remove = node("button","Entfernen");
@@ -81,7 +105,9 @@ function setupGroups() {
           const groups=state.groups.filter(g=>g.pupils.some(p=>p[0]===pid)).sort((a,b)=>b.schoolYear-a.schoolYear);
           const g=groups[0];
           const context=g ? g.pupils.find(p=>p[0]===pid)[1]+" · "+g.name+" · "+g.schoolYear+"/"+String(g.schoolYear+1).slice(-2) : "ohne aktuelle Gruppe";
-          choice.add(new Option(l+" "+f+" · "+context+" · "+pid.slice(-6),pid));
+          const profile=state.fitPeople?.[pid];
+          const birth=profile?.birth?" · "+prettyDate(profile.birth):"";
+          choice.add(new Option(l+" "+f+" · "+context+birth+" · "+pid.slice(-6),pid));
         }
         choice.add(new Option("Neue Person mit diesem Namen anlegen",id));
         choice.value=matches.length ? "" : id;
@@ -105,8 +131,9 @@ function setupGroups() {
     $("groupName").value = group?.name ?? "";
     $("listFile").value = ""; $("importInfo").textContent = ""; $("groupError").textContent = "";
     $("saveGroup").disabled = false;
+    clearPreview();
     rows.replaceChildren();
-    [...(group?.pupils ?? [])].sort(sortPupils).forEach(addRow);
+    [...(group?.pupils ?? [])].sort(sortPupils).forEach(pupil=>addRow(pupil));
     editor.showModal();
   }
   $("editGroup").onclick = () => open(state.groups.find(g=>g.id===currentGroupId));
@@ -133,31 +160,110 @@ function setupGroups() {
   });
   $("addGroup").onclick = () => open(null);
   $("addPerson").onclick = () => addRow([crypto.randomUUID(),"","",""],true).querySelector("input").focus();
+  function previewRoster(imported) {
+    clearPreview();
+    preview.hidden=false;
+    const source=imported.rows;
+    const columns=Array.from(new Set(source.flatMap(row=>Object.keys(row).map(Number)))).sort((a,b)=>a-b);
+    const heading=node("label"), hasHeader=node("input");
+    hasHeader.type="checkbox";hasHeader.checked=true;
+    heading.className="rosterHeaderChoice";heading.append(hasHeader," Erste Zeile enthält Überschriften");
+    const mapping=node("div",undefined,"rosterImportMapping");
+    const tableWrap=node("div",undefined,"rosterImportTable"),table=node("table");
+    tableWrap.tabIndex=0;tableWrap.setAttribute("aria-label","Vorschau der erkannten Schülerdaten");
+    tableWrap.append(table);
+    const message=node("p");message.setAttribute("role","status");
+    const actions=node("div",undefined,"actions"),cancel=node("button","Abbrechen"),apply=node("button","In Gruppenliste übernehmen","primary");
+    cancel.type=apply.type="button";actions.append(cancel,apply);
+    const selects={};
+    function remap(){
+      mapping.replaceChildren();
+      const detected=hasHeader.checked?detectRosterColumns(source[0]):{};
+      for(const [key,label] of rosterImportFields){
+        const field=node("label",label),select=node("select");
+        select.add(new Option("Nicht zugeordnet","-1"));
+        for(const col of columns){
+          const sample=rosterCell(source[0][col]).slice(0,100);
+          select.add(new Option("Spalte "+(col+1)+(sample?" · "+sample:""),String(col)));
+        }
+        select.value=String(detected[key]??-1);
+        select.onchange=draw;
+        field.append(select);mapping.append(field);selects[key]=select;
+      }
+      draw();
+    }
+    let entries=[];
+    function draw(){
+      const assigned=Object.fromEntries(rosterImportFields.map(([key])=>[key,Number(selects[key].value)]));
+      const picked=Object.values(assigned).filter(i=>i>=0);
+      entries=mapRosterRows(source.slice(hasHeader.checked?1:0),assigned,imported.date1904);
+      table.replaceChildren();
+      const header=node("thead"),head=node("tr");header.append(head);table.append(header);
+      for(const [,label] of rosterImportFields)head.append(node("th",label));
+      const body=node("tbody");table.append(body);
+      for(const {values,issues} of entries){
+        const tr=node("tr");
+        for(const [key] of rosterImportFields){
+          const value=values[key],formatted=key==="sex"?(value==="M"?"männlich":value==="W"?"weiblich":""):key==="birth"&&value?prettyDate(value):value;
+          const td=node("td",formatted||issues[key]||"Fehlt");
+          if(issues[key])td.className="rosterImportIssue";
+          tr.append(td);
+        }
+        body.append(tr);
+      }
+      const duplicate=new Set(picked).size!==picked.length;
+      const names=assigned.first>=0&&assigned.last>=0;
+      const issues=entries.filter(entry=>Object.keys(entry.issues).length).length;
+      apply.disabled=duplicate||!names||!entries.length;
+      message.textContent=duplicate?"Jede Spalte nur einmal zuordnen.":!names?"Bitte Vorname und Nachname zuordnen.":entries.length+" Personen · "+issues+" mit fehlenden oder ungültigen Angaben. Fehlende Namen vor dem Speichern ergänzen. Klasse, Geschlecht und Geburtsdatum können offen bleiben.";
+    }
+    hasHeader.onchange=remap;
+    cancel.onclick=()=>{clearPreview();$("saveGroup").disabled=false;$("importInfo").textContent="Import abgebrochen.";};
+    apply.onclick=()=>{
+      // Match only unambiguous rows in the current group, preserving identity.
+      const used=new Set();
+      let added=0,matched=0;
+      for(const {values,issues} of entries){
+        const candidates=[...rows.children].filter(row=>{
+          const [last,first,cls]=[...row.querySelectorAll("input")].map(input=>input.value.trim());
+          return values.last&&values.first&&normalizeName(last)===normalizeName(values.last)&&normalizeName(first)===normalizeName(values.first)&&
+            (!values.cls||!cls||normalizeName(cls)===normalizeName(values.cls));
+        }).filter(row=>!used.has(row));
+        let row;
+        if(candidates.length===1){
+          row=candidates[0];matched++;
+          const cls=row.querySelectorAll("input")[2];
+          if(!cls.value&&values.cls)cls.value=values.cls;
+        }else{
+          row=addRow([crypto.randomUUID(),values.cls,values.last,values.first],true);added++;
+        }
+        used.add(row);
+        setImportedProfile(row,values);
+        if(issues.first||issues.last)row.querySelector("input").title="Fehlende oder ungültige Namen bitte ergänzen.";
+      }
+      clearPreview();
+      $("saveGroup").disabled=false;
+      $("importInfo").textContent=added+" ergänzt · "+matched+" vorhandene Zeilen aktualisiert. Bitte prüfen und Gruppe speichern.";
+    };
+    preview.append(heading,mapping,message,tableWrap,actions);
+    remap();
+  }
   $("listFile").onchange = async () => {
     const token = ++generation;
     const file = $("listFile").files[0];
-    if (!file) return;
+    if (!file) {clearPreview();$("saveGroup").disabled=false;$("importInfo").textContent="";return;}
+    clearPreview();
     $("saveGroup").disabled = true;
     $("importInfo").textContent = "Liste wird gelesen …"; $("groupError").textContent = "";
     try {
       const imported = await readRosterFile(file);
       if (token !== generation || !editor.open) return;
-      const key = fields => JSON.stringify(fields.map(v=>v.normalize("NFC").toLocaleLowerCase("de-AT")));
-      const counts = new Map();
-      for (const [, ...fields] of roster()) {
-        const k = key(fields); counts.set(k,(counts.get(k) || 0)+1);
-      }
-      let added = 0;
-      for (const fields of imported) {
-        const k = key(fields);
-        if (counts.get(k)>0) { counts.set(k,counts.get(k)-1); continue; }
-        addRow([crypto.randomUUID(),...fields],true); added++;
-      }
-      $("importInfo").textContent = added+" ergänzt · "+(imported.length-added)+" bereits vorhanden. Bitte Liste prüfen und speichern.";
+      $("importInfo").textContent="Importvorschau · Spaltenzuordnung prüfen";
+      previewRoster(imported);
     } catch(err) {
-      if (token===generation) { $("groupError").textContent = "Import fehlgeschlagen. "+err.message; $("importInfo").textContent = ""; }
+      if (token===generation) { $("groupError").textContent = "Import fehlgeschlagen. "+err.message; $("importInfo").textContent = "";clearPreview(); }
     } finally {
-      if (token===generation) { $("saveGroup").disabled = false; $("listFile").value = ""; }
+      if (token===generation) { $("saveGroup").disabled = !preview.hidden; $("listFile").value = ""; }
     }
   };
   $("groupForm").onsubmit = e => {
@@ -167,6 +273,14 @@ function setupGroups() {
     if (new Set(group.pupils.map(p=>p[0])).size!==group.pupils.length) {
       $("groupError").textContent="Dieselbe Person ist zweimal ausgewählt. Entferne die doppelte Zeile oder wähle eine andere Person."; return;
     }
+    const changes=[...rows.children].flatMap(row=>{
+      const values=importedProfiles.get(row);
+      if(!values || (!values.sex&&!values.birth))return [];
+      const id=row.dataset.id,current=state.fitPeople?.[id]??{};
+      return [{id,values,expected:{sex:current.sex,birth:current.birth}}];
+    });
+    const conflicts=changes.filter(({values,expected})=>["sex","birth"].some(key=>values[key]&&expected[key]&&values[key]!==expected[key]));
+    if(conflicts.length && !confirm(conflicts.length+" vorhandene Schülerprofile haben abweichende Stammdaten. Mit den importierten Angaben aktualisieren?"))return;
     $("saveGroup").disabled = true;
     run(async () => {
       await commit(data => {
@@ -183,6 +297,7 @@ function setupGroups() {
         }
         if (original) data.groups[index] = group;
         else data.groups.push(group);
+        applyRosterProfileChanges(data,changes);
       });
       currentGroupId = group.id; selected = null; render(); editor.close();
     }).finally(()=>{ $("saveGroup").disabled = false; });

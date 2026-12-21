@@ -53,9 +53,9 @@ function renderClassFilter() {
       [...list.querySelectorAll("input")].find(el=>el.value===cls)?.focus({preventScroll:true});
     };
     input.value=cls;
-    label.append(input,node("span",cls)); list.append(label);
+    label.append(input,node("span",cls||"Ohne Klasse")); list.append(label);
   }
-  $("classSummary").textContent="Klassenfilter · "+([...selectedClasses].sort(collator.compare).join(", ") || "Alle Klassen");
+  $("classSummary").textContent="Klassenfilter · "+([...selectedClasses].sort(collator.compare).map(cls=>cls||"Ohne Klasse").join(", ") || "Alle Klassen");
   $("allClasses").disabled=!selectedClasses.size;
 }
 function matchesClass({session,group}) {

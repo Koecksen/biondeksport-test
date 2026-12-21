@@ -13,7 +13,7 @@ const validId = id => typeof id === "string" && /^[a-zA-Z0-9-]{1,80}$/.test(id);
 const validText = t => typeof t === "string" && t.trim().length > 0 && t.length <= 100;
 const pastels=["Salbei","Himmelblau","Aprikose","Lavendel","Buttergelb","Rosé","Türkis","Flieder"];
 function validRoster(list) {
-  return Array.isArray(list) && list.every(p => Array.isArray(p) && p.length===4 && validId(p[0]) && p.slice(1).every(validText))
+  return Array.isArray(list) && list.every(p => Array.isArray(p) && p.length===4 && validId(p[0]) && (p[1]==="" || validText(p[1])) && p.slice(2).every(validText))
     && new Set(list.map(p=>p[0])).size === list.length;
 }
 const present = () => ({absent:false, inactive:false, kit:false});

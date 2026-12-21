@@ -512,7 +512,7 @@ function renderPerformances(session) {
   for (const [pid,cls,last,first] of pupils) {
     if (previous!==cls) {
       body=table.createTBody();
-      const group=node("th",cls,"resultSticky");
+      const group=node("th",cls||"Ohne Klasse","resultSticky");
       group.scope="rowgroup";
       const classRow=body.insertRow();
       classRow.className="resultClass classBand";
