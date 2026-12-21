@@ -1,0 +1,199 @@
+.mobileOnly { display:none }
+@media screen and (max-width:960px) {
+  :root { --mobile-gap:var(--bs-space-3); scroll-padding-block:16px calc(var(--bs-mobile-nav) + 12px) }
+  body { padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); overflow-wrap:anywhere }
+  main { min-width:0; max-width:100%; padding-inline:var(--mobile-gap); padding-bottom:calc(var(--bs-mobile-nav) + 20px) }
+  main :is(section,article,fieldset,label,div,nav), dialog * { min-width:0 }
+  main :is(h1,#homeTitle), dialog h2 { font-size:1.45rem; line-height:1.18; font-weight:600; margin-block:10px }
+  :is(main,dialog) :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+    font-size:max(16px,1rem) !important; min-height:44px; max-width:100%; scroll-margin-block:14px;
+  }
+  :is(main,dialog) :is(button,summary) { min-height:44px; white-space:normal; touch-action:manipulation }
+  :is(main,dialog) button:disabled { opacity:.58 }
+  :focus-visible { outline:3px solid var(--bs-accent); outline-offset:2px }
+  dialog:not(#timerPresentation,#hallPresentation) { width:min(94vw,42rem); max-height:calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow:auto; overscroll-behavior:contain }
+  dialog::backdrop { background:rgb(10 32 25 / .38) }
+  #moreNavigation { margin:auto auto 0; width:100%; max-width:100%; padding:16px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); border-radius:18px 18px 0 0 }
+  #moreNavigation .moreLinks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  #moreNavigation .moreLinks button { background:var(--bs-chrome); padding:8px; text-align:left }
+  #mobileNavigation { grid-template-columns:repeat(5,minmax(0,1fr)); padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right)); height:auto; min-height:var(--bs-mobile-nav); z-index:12 }
+  #mobileNavigation button { text-align:center; min-width:0; padding:3px 0; font-size:.75rem; line-height:1.15 }
+  #mobileNavigation :is([aria-current=page],.current) { color:var(--bs-accent); background:var(--bs-chrome-active); font-weight:650 }
+  .mobileKeyboard #mobileNavigation { display:none }
+  .mobileOnly:not([hidden]) { display:block }
+  .mobileFocus { color:white; background:var(--bs-header); padding:14px; border-radius:var(--bs-radius-card); margin-bottom:16px; font-size:.91rem }
+  .mobileFocus p { margin:0 0 8px; display:flex; flex-wrap:wrap; gap:4px; justify-content:space-between; color:#e4f2e9 }
+  .mobileFocus p span { font-weight:600 }
+  .mobileFocus strong { display:block; font-size:1.28rem; line-height:1.25; margin-bottom:4px }
+  .mobileActions { display:flex; flex-wrap:wrap; gap:5px; margin-top:12px }
+  .mobileActions button { flex:1 0 auto; padding:6px; margin:0; font-size:.9rem; color:var(--bs-header); background:white; border:0 }
+  #appError:not(:empty) { position:sticky; top:0; z-index:10; background:#fff0ed; padding:10px; color:var(--bs-error) }
+  #todayList .currentLesson { box-shadow:inset 4px 0 var(--bs-accent); padding-inline-start:6px }
+  #todayList .currentLesson .lessonTime::before { content:"Jetzt "; display:block; font-size:.8rem; color:var(--bs-accent) }
+  #lessonModes,.profileNav,#timerModes,.libSwitch,.libBar { display:flex; flex-wrap:wrap; gap:4px; max-width:100% }
+  #lessonModes button,#timerModes button { flex:1 0 auto; padding:6px; font-size:.9rem; min-height:44px }
+  #lessonModes [aria-pressed=true] { background:var(--bs-accent); color:white }
+  #roster .compactPupil { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px; padding:4px }
+  #roster .compactPupil strong { font-size:1rem }
+  #roster .flags { display:flex; gap:0 }
+  #roster .flags button { width:44px; height:44px; min-height:44px; padding:0; margin:0 }
+  #roster .flags [aria-pressed=true]:not([data-flag=present]) .flagIcon { outline:2px solid currentColor }
+  .mobileStatus { display:block; font-size:.81rem; color:var(--bs-error); font-weight:550 }
+  #reviewDock { position:relative; background:white; z-index:2 }
+  #reviewAttendance { width:100%; min-height:46px }
+  #resultList,.plannerTable,.plannerTree,.profileNav,.libTableWrap { overflow:auto; max-width:100%; overscroll-behavior-inline:contain }
+  #resultList .resultField { display:flex; flex-direction:column; gap:2px; align-items:center }
+  #resultList .resultFieldMeta { display:flex; flex-wrap:wrap; justify-content:center }
+  #resultList .resultInput :is(input,select) { text-align:center; min-height:44px }
+  #resultList :invalid { outline:2px solid var(--bs-error) }
+  #resultStatus:not(:empty) { position:sticky; bottom:var(--bs-mobile-nav); padding:5px; background:white }
+  .mobileKeyboard #resultStatus { bottom:0 }
+  #statisticsChart svg,#profileView canvas,#libraryView img { max-width:100%; height:auto }
+  #profileView .pupilReportActions { display:flex; flex-wrap:wrap; gap:4px }
+  #groupList input.mobileOnly { width:100%; margin-block:8px }
+  :is(#plannerPanel,#standalonePlanner) .teamCards { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)) }
+  :is(#plannerPanel,#standalonePlanner) .plannerMember { min-height:44px; gap:6px }
+  :is(#plannerPanel,#standalonePlanner) .plannerButton,:is(#plannerPanel,#standalonePlanner) .plannerCheck,:is(#plannerPanel,#standalonePlanner) .plannerBar button { min-height:44px; min-width:44px }
+  :is(#plannerPanel,#standalonePlanner) .roundHeading,.plannerBar { flex-wrap:wrap }
+  #timerClock .timerToolbar { display:flex; flex-wrap:wrap; gap:4px }
+  #timerClock #timerDisplay { font-size:clamp(2rem,12vw,5rem); font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-.04em }
+  #timerClock .timerActions { display:flex; flex-wrap:wrap; gap:6px }
+  #timerClock .timerActions button { flex:1 1 auto; min-height:48px }
+  #timerClock #timerToggle { flex-basis:100%; font-size:1.2rem }
+  #timerPresentation #timerDisplay { font-size:min(15vw,24dvh) }
+  #timerPresentation,#hallPresentation { max-height:100dvh; overflow:auto; padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)) }
+  #libGallery { overflow:auto; touch-action:pan-x pan-y pinch-zoom }
+  #libGalleryImage.mobileZoom { width:190%; min-width:190%; height:auto; max-width:none; max-height:none }
+  #libGallery .libGalleryBar { position:sticky; left:0; flex-wrap:wrap; gap:4px }
+  #libFilters .libFilterPanel { max-width:calc(100vw - 36px); max-height:60dvh; overflow:auto }
+  #libraryView .libHeroImage img { object-fit:contain }
+  #hallPresentationScene.mobilePan svg { height:auto !important }
+  #hallEditor .hallLayout { display:flex; flex-direction:column; gap:8px }
+  #hallEditor .hallCenter { order:-1; width:100% }
+  #hallEditor .hallLayout>aside { width:100%; max-height:48dvh; overflow:auto }
+  #hallEditor .hallViewTools { flex-wrap:wrap }
+  #hallEditor :is(.hallDeviceRow button,.hallViewTools button,.hallAsideHeading button) { min-height:44px; min-width:44px }
+  #hallScene.mobilePan,#hallPresentationScene { overflow:auto; max-height:65dvh; touch-action:pan-x pan-y pinch-zoom }
+  #hallPresentationScene svg,#hallScene.mobilePan svg { touch-action:pan-x pan-y pinch-zoom }
+  :is(#hallPresentationScene,#hallScene).mobilePan svg { width:200%; min-width:200%; max-height:none; height:auto }
+  #files :is(button,input) { width:100%; margin-block:4px }
+}
+@media screen and (max-width:370px) {
+  #mobileNavigation button { font-size:.69rem }
+  #moreNavigation .moreLinks { grid-template-columns:1fr }
+  #timerModes button { font-size:.8rem }
+}
+@media screen and (max-width:960px) {
+  #hallView #hallEditor .hallWorkspace button.mobileOnly { min-height:44px }
+  #hallEditor .hallEditorHead { flex-wrap:wrap }
+  #hallEditor #hallTitle { flex:1; width:auto }
+  #hallEditor #hallStatus { order:5; flex-basis:100%; text-align:left; margin-left:4px }
+  #hallView #hallEditor :is(.hallIconButton,#hallEditorMenu summary) { min-width:44px; min-height:44px }
+  #profileView .profileNav { flex-wrap:wrap; overflow:visible }
+  #profileView .profileNav button { min-height:44px; flex:1 0 auto }
+  #timerClock .timerToolbar button { flex:1 1 124px; padding:6px; min-height:44px }
+  #timerClock .timerToolbar { justify-content:center }
+  #timerModes { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  #timerModes button { overflow-wrap:anywhere; min-height:44px }
+  #resultList .resultSticky { overflow-wrap:anywhere }
+}
+@media screen and (max-width:960px) {
+  #moreNavigation .moreLinks button, #performancePanel #addTest,
+  #performancePanel .removeTest, #libraryView #libDurationClear,
+  #groupList .groupProfileLink, #hallEditor #hallSidebar .hallSidebarTabs button,
+  #hallEditor :is(#hallPaletteToggle,#hallInspectorToggle,#hallEditorMenu button),
+  #hallEditor #hallInspector .hallInspectorActions button {
+    min-height:44px;
+    min-width:44px;
+  }
+  #libraryView #libDurationClear { white-space:nowrap; flex-shrink:0 }
+  #groupList .groupProfileLink { max-width:100%; overflow-wrap:anywhere }
+  #hallEditor #hallInspector .hallColors { grid-template-columns:repeat(auto-fit,44px) }
+  #hallEditor #hallInspector .hallColors button { width:44px; height:44px }
+}
+@media screen and (max-width:960px) {
+  #hallView #hallEditor .hallViewTools button:not([data-camera]),
+  #hallView #hallEditor :is(#hallPaletteToggle,#hallInspectorToggle),
+  #hallView #hallEditor .hallSnapIcon {
+    width:44px; height:44px; min-width:44px; min-height:44px;
+  }
+  #libraryView .libSwitch button, #libraryView :is(#libraryClear,#libraryBack,#libraryMore,.libHomeBack),
+  #libraryView .libFilterBar details[name="library-filter"] > summary,
+  #libraryView .libStar { min-height:44px; min-width:44px }
+}
+
+@media screen and (max-width:960px) {
+  #attendanceView #lessonModes, #profileView .profileNav {
+    flex-wrap:nowrap; overflow-x:auto; margin:4px 0 8px; gap:4px; overscroll-behavior-inline:contain;
+  }
+  #lessonModes button,#profileView .profileNav button { flex:0 0 auto; padding:6px 10px; white-space:nowrap }
+  #homeCards [data-home-target="tabHall"], #moreNavigation .moreLinks [data-nav="tabHall"],
+  #libraryView button.libraryHallEditor { display:none }
+  #moreNavigation .moreLinks button { overflow-wrap:anywhere; min-width:0 }
+  #todayList .emptyDay { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; padding-block:5px; min-height:0; color:var(--bs-muted) }
+  #todayList .emptyDay :is(h2,p) { font-size:.84rem; margin:0; padding:0; min-height:0 }
+  #todayList .nextLesson { background:var(--bs-chrome-active) }
+  #todayList .nextLesson .lessonTime::before { content:"Danach "; color:var(--bs-accent) }
+  #roster .compactPupil strong { overflow-wrap:anywhere; hyphens:auto }
+  #groupList .groupIdentity { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center }
+  #groupList .groupIdentity .mobileOnly { grid-column:2; grid-row:1; font-size:.82rem }
+  #groupList .groupMember:not(.mobileExpanded) .fitPerson,
+  #profileOverviewPanel .pupilToolbar:not(.mobileExpanded) :is(#pupilOrder,#pupilFilter,.pupilReportActions),
+  #libraryBrowse .libResultBar:not(.mobileExpanded) .libResultControls { display:none }
+  #profileOverviewPanel .pupilToolbar { display:flex; gap:5px; flex-wrap:wrap; margin:6px 0 }
+  #profileOverviewPanel .pupilToolbar > * { flex:1 1 120px }
+  #peopleView .directoryFilters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  #performancePanel .resultToolbar h2,#performancePanel.singleResult #startedTests,
+  #performancePanel:not(.singleResult) .priorMark { display:none }
+  #performancePanel .resultToolbar button { flex:1; padding-inline:5px }
+  #performancePanel .quickPicker { width:100%; margin-top:6px; font-weight:600 }
+  #performancePanel.singleResult #resultList { max-height:max(230px,calc(100dvh - 385px)); scroll-padding-block:78px 12px }
+  .singleResult .performanceMatrix { min-width:0; width:100% }
+  .singleResult .performanceMatrix colgroup,
+  .singleResult .performanceMatrix tr:not(.resultClass)>:not(:first-child):not(.chosenTest),
+  .singleResult .performanceMatrix .resultClass td,
+  .singleResult .resultTestHead strong { display:none }
+  .singleResult .performanceMatrix .resultClass { background:var(--class-band) }
+  .singleResult .performanceMatrix .resultSticky { width:50%; font-size:.93rem; white-space:normal; line-height:1.28 }
+  .singleResult .performanceMatrix thead { position:sticky; top:0; background:white; z-index:3 }
+  .singleResult .performanceMatrix .resultTestHead select { width:100%; height:44px }
+  .singleResult .performanceMatrix .resultColumnProgress { color:var(--bs-accent); font-size:.85rem; font-weight:600; white-space:normal }
+  #performancePanel.singleResult #resultList .resultField { flex-direction:row; gap:5px }
+  .singleResult .resultInput .resultFieldMeta { flex:none; font-size:.8rem }
+  #performancePanel:not(.singleResult) .quickNext,
+  #resultList:not(:has(.resultInput :focus,.quickNext:focus)) .quickNext { display:none }
+  #resultList .quickNext { padding:3px 8px; width:100%; min-height:44px }
+  .singleResult .resultInput .priorMark { color:var(--bs-muted); font-size:.76rem; font-weight:500; letter-spacing:normal }
+  #performancePanel.singleResult .resultInput { vertical-align:middle }
+  #libraryBrowse .libResultBar { margin:4px 0; gap:4px; justify-content:space-between; flex-wrap:wrap }
+  #libraryBrowse .libTools { padding-bottom:4px }
+  #libraryBrowse .libBar h1 { font-size:1.2rem; margin:4px 0 }
+  #libraryBrowse #libFilters { margin-top:4px; gap:3px }
+  #libraryView #libFilters details[name="library-filter"]>summary { padding:5px 8px; font-size:.8rem }
+  #libraryView .libraryCard[data-area] .libTags span:not(.libFile) { display:none }
+  #libraryView .libraryCard[data-area] .libPreview:not(:has(img)) { height:44px; aspect-ratio:auto }
+  #libraryView .libCardBody { padding:10px; gap:4px }
+  #libraryView .libDetailTools { gap:4px; margin-block:4px }
+  #libraryView .libDetailFacts { gap:6px; margin-block:8px }
+  #timerClock .timerActions { margin-block:8px }
+  #timerClock #timerToggle { background:var(--bs-accent); color:white }
+  :is(#plannerPanel,#standalonePlanner) .plannerBar { gap:4px; margin-block:6px }
+  #hallEditor .hallMobileTools { display:flex; gap:4px; margin:4px 0 }
+  #hallEditor .hallMobileTools button { flex:1; padding-inline:4px; min-height:44px }
+  #hallEditor .hallMobileTools [aria-pressed=true] { color:white; background:var(--bs-accent) }
+  #hallEditor .hallLayout:not([data-pane=hallSidebar]) #hallSidebar,
+  #hallEditor .hallLayout:not([data-pane=hallInspectorPane]) #hallInspectorPane,
+  #hallPresentation #hallExit { display:none }
+  #hallEditor .hallLayout>aside { order:-2; max-height:34dvh }
+  #hallPresentation .hallPresentationBar { gap:5px; justify-content:center }
+  #hallPresentation .hallPresentationBar :is(button,select) { min-width:44px; min-height:44px; padding:6px 9px }
+  #hallPresentation .hallCheck { order:1; font-size:.86rem }
+  #hallPresentation #hallPresentationScene { min-height:0; max-height:none; display:grid; align-items:safe center; grid-template-columns:minmax(0,1fr) }
+  #hallPresentation #hallPresentationScene svg { height:100%!important; max-height:100%; width:100% }
+  #hallPresentation #hallPresentationScene.mobilePan { display:block }
+  #hallPresentation #hallPresentationScene.mobilePan svg { height:auto!important; width:200%; max-height:none; max-width:none }
+}
+@media(max-width: 700px) {
+  #performancePanel.singleResult #resultList .pointResult .resultFieldMeta { display: flex; flex-wrap: wrap; }
+  #performancePanel:not(.singleResult) #resultList .pointResult .resultFieldMeta { display: contents; }
+}

@@ -1,0 +1,108 @@
+#offersView, .offerEditor { font-size:.94rem; overflow-wrap:anywhere; }
+#offersView [hidden] { display:none!important; }
+#offersView h2, .offerEditor h2 { font-size:1.16rem; margin:0 0 .65rem; }
+#offersView :is(.libBar,.offerRow,.offerLinks,.offerChoices) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.4rem;
+}
+.offerRow { display:flex; justify-content:space-between; align-items:center; gap:.55rem; margin:.8rem 0; }
+.offerFields,.offerGrid { display:grid; gap:.7rem; }
+.offerFields { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+.offerGrid { grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr)); }
+.offerPanel { border:1px solid var(--bs-border); border-radius:var(--bs-radius-card); padding:1rem; background:white; min-width:0; }
+#offersView .libCardBody .offerRow { flex-wrap:nowrap; margin:0; }
+#offersView .offerTitle { text-align:left; overflow-wrap:anywhere; padding:0; background:none; border:none; }
+.offerStar { display:grid; place-items:center; flex:none; min-width:44px; min-height:44px; }
+#offersView .offerStar[aria-pressed=true] svg { fill:currentColor; }
+#offersView :is(.offerFilters button[aria-pressed=true],.offerFilters select[data-active=true]) {
+  background:var(--bs-library-tint); color:var(--bs-accent); border-color:var(--bs-accent);
+}
+#offersView a { color:var(--bs-accent); }
+#offersView small { letter-spacing:normal; }
+#offersView .offerFilters {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:stretch;
+}
+@media (max-width:960px) {
+  #offersView .offerFilters {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+  }
+}
+#offersView .offerFilters :is(select,button) {
+  width:100%; min-width:0; border-radius:2rem; color:var(--bs-header); font-size:.86rem;
+}
+#offersView .offerFilters button { justify-content:center; }
+#offersView .libResultControls select { max-width:100%; font-size:.83rem; }
+.offerCount { margin:0; color:var(--bs-muted); }
+#offersView :is(button:has(> svg):not(.offerStar),.offerContactIcon) { display:inline-flex; align-items:center; gap:.4rem; }
+#offersView :is(.offerFilters button,.offerContactIcon,.offerStar):hover { border-color:var(--bs-accent); }
+#offersView :is(a,select,button,input,summary):focus-visible,
+.offerEditor :is(button,input,select,textarea,summary):focus-visible { outline:3px solid var(--bs-header); outline-offset:2px; }
+#offersView .libDetailTools { float:none; margin-bottom:.6rem; }
+#offersView .offerHeading { justify-content:space-between; }
+#offersView .offerHeading h1 { margin:0; }
+.offerLinks { margin-top:auto; }
+.offerLinks button:last-child { margin-left:auto; }
+.offerPanel dl,.offerPanel dd { margin:0; white-space:pre-wrap; }
+.offerPanel dt { margin-top:.55rem; font-size:.8rem; color:var(--bs-muted); }
+.offerPanel output { display:block; font-size:1.1rem; font-weight:650; margin-top:.75rem; }
+.offerPanel p { margin:.3rem 0 0; color:var(--bs-muted); }
+.offerEditor { width:min(94vw,48rem); max-width:94vw; max-height:90dvh; padding:0; overflow:hidden; }
+.offerEditor label,.offerFields label { min-width:0; margin:0; font-size:.86rem; font-weight:500; }
+.offerEditor textarea { font:inherit; border:1px solid var(--bs-control-border); border-radius:8px; padding:.6rem; min-height:5rem; resize:vertical; }
+.offerEditor :is(input:not([type=checkbox]),textarea,select),.offerFields :is(input:not([type=checkbox]),select) {
+  min-width:0; max-width:100%; width:100%; font-size:1rem;
+}
+.offerWide { grid-column:1/-1; }
+.offerChoices { display:flex; flex-wrap:wrap; align-items:center; margin:.35rem 0; gap:.25rem .8rem; }
+.offerEditor .offerCheck { display:flex; align-items:center; min-height:38px; gap:.4rem; }
+:is(#offersView,.offerEditor) input[type=checkbox] { accent-color:var(--bs-header); }
+.offerCheck input { min-height:0; width:1.15rem; height:1.15rem; margin:0; }
+.offerPhoto { width:100%; padding:0; overflow:hidden; border:0; }
+.offerPhoto img { display:block; width:100%; max-height:20rem; object-fit:contain; }
+.libraryCard .offerPhoto { border-radius:0; }
+@media (max-width:600px) {
+  .offerFields { grid-template-columns:minmax(0,1fr); }
+}
+.offerEditor form { display:flex; flex-direction:column; max-height:90dvh; }
+.offerEditor h2 { margin:0; padding:1rem 1rem .5rem; }
+.offerEditorBody { min-height:0; overflow:auto; padding:.25rem 1rem; }
+.offerEditor details { border:1px solid var(--bs-border); border-radius:var(--bs-radius-control); margin-bottom:.65rem; }
+.offerEditor summary { padding:.65rem .75rem; min-height:44px; cursor:pointer; font-weight:650; }
+.offerEditor details > .offerFields { padding:.25rem .75rem .75rem; }
+.offerEditorFooter { border-top:1px solid var(--bs-border); padding:.5rem 1rem; }
+.offerEditorFooter .offerRow { margin:0; }
+.offerEditorFooter p { margin:0 0 .4rem; }
+.offerEditorFooter p:empty { display:none; }
+.offerPhotoField img { display:block; max-width:100%; max-height:10rem; object-fit:contain; margin:.5rem 0; }
+.offerPhotoField [hidden] { display:none; }
+#offersView .libPreview.offerSportIcon { aspect-ratio:auto; height:clamp(3.5rem,5vw,4.25rem); }
+.offerSportGlyph {
+  width:clamp(2.5rem,3.8vw,3rem); height:clamp(2.5rem,3.8vw,3rem);
+  background:currentColor;
+  -webkit-mask:var(--offer-sport-icon) center / contain no-repeat;
+  mask:var(--offer-sport-icon) center / contain no-repeat;
+}
+.offerContactIcon {
+  justify-content:center; width:44px; height:44px;
+  border:1px solid var(--bs-border); border-radius:var(--bs-radius-control);
+}
+.offerSummary dd { margin-inline-start:0; }
+.offerDetail { display:block; columns:2 22rem; column-gap:.75rem; margin-top:.75rem; }
+.offerDetail > section { break-inside:avoid; margin-bottom:.65rem; padding:.7rem; }
+#offersView .offerDetail h2 { margin-bottom:.35rem; }
+.offerCalculator { scroll-margin-top:5rem; }
+.offerCalculator h3 { font-size:1rem; margin:.9rem 0 .4rem; }
+.offerCostRows { display:grid; gap:.45rem; margin-bottom:.5rem; }
+.offerCostRow {
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.7fr) auto auto;
+  align-items:end; gap:.45rem; padding:.5rem; border:1px solid var(--bs-border); border-radius:8px;
+}
+.offerCostRow label { min-width:0; font-size:.86rem; }
+.offerCostRow :is(input:not([type=checkbox]),select) { width:100%; min-width:0; }
+.offerCostRow .offerCheck { display:flex; align-items:center; gap:.35rem; min-height:44px; }
+.offerPriceNote { white-space:pre-wrap; }
+@media (max-width:760px) {
+  .offerCostRow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .offerCostRow label:first-child { grid-column:1/-1; }
+}
